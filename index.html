@@ -51,7 +51,6 @@
       background-color: #B9D8B4;
     }
 
-    /* Full-viewport continuous world stage */
     #stage {
       position: fixed;
       inset: 0;
@@ -60,7 +59,7 @@
       overflow: hidden;
     }
 
-    /* 2px solid edge strips so iOS Safari samples the sky at top and grass/snow at bottom */
+    /* edge strips for safari bar tint */
     #topEdgeTint, #botEdgeTint {
       position: fixed;
       left: 0;
@@ -106,7 +105,7 @@
     .hover-glow { transition: filter 0.25s ease; }
     .clickable:hover .hover-glow { filter: drop-shadow(0 0 8px rgba(232, 195, 122, 0.72)); }
 
-    /* ==================== TOP STORY CAPTION ==================== */
+    /* top caption */
     #sceneCaption {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -163,7 +162,7 @@
     .story-line.visible { opacity: 1; transform: translateY(0); }
     body.night-mode .story-line { color: #EAE4F8; }
 
-    /* ==================== MUSIC TOGGLE ==================== */
+    /* music toggle */
     #musicBtn {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -206,7 +205,7 @@
       50% { height: 12px; }
     }
 
-    /* ==================== BOTTOM HINT & NAVIGATION BAR ==================== */
+    /* bottom hud & nav */
     #bottomHud {
       position: fixed;
       bottom: max(14px, env(safe-area-inset-bottom));
@@ -341,7 +340,7 @@
     body.night-mode .nav-dot { background: rgba(255, 247, 236, 0.28); }
     body.night-mode .nav-dot.active { background: #E8C37A; }
 
-    /* ==================== ANCHORED STATIONERY DISCOVERY CARD ==================== */
+    /* popup card */
     #anchoredBubble {
       position: fixed;
       left: 0;
@@ -417,7 +416,7 @@
       border-top: 1.8px solid rgba(226, 184, 192, 0.92);
     }
 
-    /* ==================== THREE INDEPENDENT PET SPEECH BUBBLES ==================== */
+    /* pet speech bubbles */
     .pet-speech {
       position: fixed;
       left: 0;
@@ -445,7 +444,7 @@
 
     .pet-speech.show { opacity: 1; }
 
-    /* ==================== ZONE 6 PARCHMENT CHRISTMAS LETTER MODAL ==================== */
+    /* christmas letter modal */
     #letterOverlay {
       position: fixed;
       inset: 0;
@@ -468,7 +467,10 @@
       position: relative;
       width: min(540px, 92vw);
       max-height: 85vh;
+      max-height: 84dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       background: linear-gradient(180deg, #FFFBF4 0%, #FDEEE8 100%);
       border: 2px solid #E2BE7C;
       border-radius: 22px;
@@ -568,6 +570,10 @@
       #anchoredTitle { font-size: 0.95rem; margin-bottom: 3px; }
       #anchoredBody { font-size: 0.81rem; line-height: 1.46; }
       .pet-speech { font-size: 0.73rem; padding: 5px 10px; max-width: 180px; }
+      #letterOverlay { padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); }
+      #letterCard { padding: 24px 20px 22px; }
+      #letterClose { top: 12px; right: 12px; width: 34px; height: 34px; }
+      #letterCard p { font-size: 0.95rem; line-height: 1.68; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -578,7 +584,6 @@
 </head>
 <body>
   <div id="stage">
-    <!-- ==================== CONTINUOUS 6000px ILLUSTRATED WORLD ==================== -->
     <svg id="worldSvg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" aria-label="An animated pastel Christmas world for Amarita">
       <defs>
         <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -640,10 +645,9 @@
         </linearGradient>
       </defs>
 
-      <!-- SKY BACKDROP (extended vertically for tall mobile viewports) -->
+      <!-- sky -->
       <rect id="skyRect" x="-1200" y="-600" width="8400" height="2200" fill="url(#skyGrad)" />
 
-      <!-- LAYER 1 (0.25x): CELESTIAL SKY, AURORA, STARS & DRIFTING CLOUDS -->
       <g id="layerSky">
         <ellipse id="auroraWash" cx="1850" cy="210" rx="680" ry="220" fill="url(#auroraGrad)" opacity="0" />
 
@@ -669,25 +673,22 @@
         </g>
       </g>
 
-      <!-- LAYER 2 (0.55x): DISTANT ROLLING PASTEL HILLS -->
+      <!-- hills -->
       <g id="layerBack">
         <path id="farHills" d="M-600 540 Q 200 415 950 515 T 2350 495 T 3650 515 T 4900 480 L 4900 1500 L -600 1500 Z" fill="#D4DFC8" opacity="0.78" />
         <path id="midHills" d="M-600 565 Q 320 455 1120 535 T 2620 525 T 3920 538 T 4900 512 L 4900 1500 L -600 1500 Z" fill="#C4DABF" opacity="0.86" />
       </g>
 
-      <!-- LAYER 3 (1.0x): MAIN INTERACTIVE 6000px WORLD -->
+      <!-- main world -->
       <g id="layerMain">
-        <!-- Main Continuous Meadow Ground -->
-        <path d="M-200 530 Q 500 504 1000 528 T 2000 534 T 3000 526 T 4000 522 T 5000 532 T 6200 520 L 6200 1600 L -200 1600 Z" fill="#B9D8B4" stroke="#5B443E" stroke-opacity="0.22" stroke-width="2.4" />
-        <!-- Soft pastel snow blanket draping smoothly across Zone 6 -->
-        <path d="M4920 532 Q 5210 510 5500 522 T 6200 518 L 6200 1600 L 4920 1600 Z" fill="#EEF3FA" opacity="0.93" />
-        <path d="M4980 564 Q 5280 546 5580 560 T 6200 552 L 6200 1600 L 4980 1600 Z" fill="#FFFBF6" opacity="0.84" />
-        <!-- Winding Soft Cream Footpath -->
-        <path d="M-200 578 Q 550 558 1100 578 T 2200 574 T 3300 582 T 4400 572 T 5500 580 T 6200 574 L 6200 628 Q 5500 634 4400 626 T 3300 636 T 2200 628 T 1100 632 T -200 632 Z" fill="#F6EAD8" opacity="0.88" />
+        <path d="M-400 530 Q 500 504 1000 528 T 2000 534 T 3000 526 T 4000 522 T 5000 532 T 6400 520 L 6400 1600 L -400 1600 Z" fill="#B9D8B4" stroke="#5B443E" stroke-opacity="0.22" stroke-width="2.4" />
+        <g id="zone6SnowGround" opacity="0">
+          <path d="M4720 532 Q 5120 510 5500 522 T 6400 518 L 6400 1600 L 4720 1600 Z" fill="#EEF3FA" opacity="0.94" />
+          <path d="M4760 564 Q 5180 546 5580 560 T 6400 552 L 6400 1600 L 4760 1600 Z" fill="#FFFBF6" opacity="0.86" />
+        </g>
+        <path d="M-400 578 Q 550 558 1100 578 T 2200 574 T 3300 582 T 4400 572 T 5500 580 T 6400 574 L 6400 628 Q 5500 634 4400 626 T 3300 636 T 2200 628 T 1100 632 T -400 632 Z" fill="#F6EAD8" opacity="0.88" />
 
-        <!-- ================================================================
-             ZONE 1 (X = 500): A LITTLE INVITATION
-             ================================================================ -->
+        <!-- zone 1 -->
         <g id="zone1">
           <g transform="translate(695, 435)">
             <rect x="-5" y="0" width="10" height="118" rx="4" fill="#C9A27E" stroke="#5B443E" stroke-width="2.2" />
@@ -726,9 +727,7 @@
           </g>
         </g>
 
-        <!-- ================================================================
-             ZONE 2 (X = 1500): A PEACEFUL ILLUSTRATED MEADOW
-             ================================================================ -->
+        <!-- zone 2 -->
         <g id="zone2">
           <rect id="meadowPlantArea" class="clickable" x="1080" y="520" width="840" height="165" fill="transparent" stroke="none" />
 
@@ -744,16 +743,13 @@
             </g>
           </g>
 
-          <!-- Ambient meadow tulips -->
           <g transform="translate(1370, 566)"><g class="js-sway" data-phase="0.3"><path d="M0 0 Q -2 -16 0 -30" stroke="#7AA378" stroke-width="2.4" fill="none" /><path d="M-6 -30 C -7 -41, 0 -46, 0 -46 C 0 -46, 7 -41, 6 -30 C 4 -25, -4 -25, -6 -30 Z" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.6" /></g></g>
           <g transform="translate(1445, 574)"><g class="js-sway" data-phase="1.1"><path d="M0 0 Q 2 -14 0 -27" stroke="#7AA378" stroke-width="2.4" fill="none" /><path d="M-6 -27 C -7 -37, 0 -42, 0 -42 C 0 -42, 7 -37, 6 -27 C 4 -22, -4 -22, -6 -27 Z" fill="#D8CCF2" stroke="#5B443E" stroke-width="1.6" /></g></g>
           <g transform="translate(1605, 570)"><g class="js-sway" data-phase="2.0"><path d="M0 0 Q -2 -16 0 -31" stroke="#7AA378" stroke-width="2.4" fill="none" /><path d="M-6 -31 C -7 -42, 0 -47, 0 -47 C 0 -47, 7 -42, 6 -31 C 4 -26, -4 -26, -6 -31 Z" fill="#FFE6A7" stroke="#5B443E" stroke-width="1.6" /></g></g>
           <g transform="translate(1735, 564)"><g class="js-sway" data-phase="2.8"><path d="M0 0 Q 3 -15 1 -29" stroke="#7AA378" stroke-width="2.4" fill="none" /><path d="M-5 -29 C -6 -39, 1 -44, 1 -44 C 1 -44, 8 -39, 7 -29 C 5 -24, -3 -24, -5 -29 Z" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.6" /></g></g>
 
-          <!-- User-planted tulips container -->
           <g id="plantedTulips"></g>
 
-          <!-- Two Interactive Meadow Butterflies -->
           <g id="propBfly1" class="clickable" transform="translate(1440, 415)">
             <g class="hover-glow">
               <circle cx="0" cy="0" r="34" fill="transparent" stroke="none" />
@@ -781,19 +777,15 @@
           </g>
         </g>
 
-        <!-- ================================================================
-             ZONE 3 (X = 2500): THE CONCRETE TULIP BLOOM (10-STAGE ANIMATION)
-             ================================================================ -->
+        <!-- zone 3 -->
         <g id="zone3">
           <polygon id="tulipSunbeam" points="2220,90 2450,90 2640,595 2345,595" fill="url(#sunbeamGrad)" opacity="0" />
 
-          <!-- Perch for Mango in Zone 3 -->
           <g transform="translate(2632, 470)">
             <rect x="-4" y="0" width="8" height="90" rx="3" fill="#C9A27E" stroke="#5B443E" stroke-width="2" />
             <rect x="-20" y="-5" width="40" height="9" rx="4" fill="#D9B491" stroke="#5B443E" stroke-width="2" />
           </g>
 
-          <!-- Weathered Concrete Slab -->
           <g transform="translate(2500, 560)">
             <path d="M-158 10 L 158 10 L 172 44 L -172 44 Z" fill="url(#concreteGrad)" stroke="#5B443E" stroke-width="2.6" stroke-linejoin="round" />
             <path d="M-172 44 L 172 44 L 166 56 L -166 56 Z" fill="#928D95" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
@@ -802,16 +794,13 @@
             <circle cx="-46" cy="34" r="1.8" fill="#7D7880" />
             <circle cx="122" cy="22" r="2" fill="#7D7880" />
 
-            <!-- Soft ground shadow that widens with bloom -->
             <ellipse id="tulipShadow" cx="0" cy="28" rx="8" ry="3.5" fill="#5B443E" opacity="0.14" />
 
-            <!-- Subsurface Glowing Seed / Bulb -->
             <g id="tulipSeedGroup" opacity="0">
               <circle cx="0" cy="32" r="18" fill="url(#lanternHaloGrad)" opacity="0.7" />
               <path d="M0 24 C -7 28, -8 37, 0 39 C 8 37, 7 28, 0 24 Z" fill="#E8C37A" stroke="#5B443E" stroke-width="1.8" />
             </g>
 
-            <!-- Crack & Dust Pebbles -->
             <path id="crackMain" d="M0 26 L 0 26" stroke="#5B443E" stroke-width="2.6" stroke-linecap="round" fill="none" />
             <path id="crackBranchL" d="M0 26 L 0 26" stroke="#5B443E" stroke-width="2" stroke-linecap="round" fill="none" />
             <path id="crackBranchR" d="M0 26 L 0 26" stroke="#5B443E" stroke-width="2" stroke-linecap="round" fill="none" />
@@ -821,17 +810,14 @@
               <circle id="pebble3" cx="-2" cy="22" r="1.9" fill="#9B969E" stroke="#5B443E" stroke-width="1.1" />
             </g>
 
-            <!-- Tender First Sprouts -->
             <g id="sproutGroup" transform="translate(0, 26) scale(0)">
               <path d="M0 0 C -8 -10, -18 -12, -20 -5 C -16 1, -6 2, 0 0 Z" fill="#A9CDA6" stroke="#5B443E" stroke-width="1.8" />
               <path d="M0 0 C 8 -10, 18 -12, 20 -5 C 16 1, 6 2, 0 0 Z" fill="#B8DAB4" stroke="#5B443E" stroke-width="1.8" />
             </g>
 
-            <!-- Cohesive Breeze-Swaying Tulip Assembly -->
             <g id="tulipSwayGroup">
               <path id="tulipStem" d="M0 26 Q 0 26 0 26" stroke="#7AA378" stroke-width="4.2" stroke-linecap="round" fill="none" />
 
-              <!-- Two Embracing Tulip Leaves -->
               <g id="tulipLeafL" transform="translate(0, 10) scale(0)">
                 <path d="M0 0 C -26 -24, -36 -74, -22 -106 C -8 -80, -2 -38, 0 0 Z" fill="#9BC297" stroke="#5B443E" stroke-width="2.2" stroke-linejoin="round" />
                 <path d="M-2 -8 C -14 -36, -20 -66, -18 -88" stroke="#769E73" stroke-width="1.4" stroke-linecap="round" fill="none" />
@@ -841,14 +827,11 @@
                 <path d="M2 -8 C 16 -38, 22 -68, 20 -92" stroke="#7FA67C" stroke-width="1.4" stroke-linecap="round" fill="none" />
               </g>
 
-              <!-- Tulip Flower Head (tracks exact Bezier tip) -->
               <g id="tulipHead" class="clickable" transform="translate(0, 26)">
                 <circle cx="0" cy="-26" r="46" fill="transparent" stroke="none" />
                 <circle id="tulipHalo" cx="0" cy="-24" r="54" fill="url(#lanternHaloGrad)" opacity="0" />
-                <!-- Back Lavender-Blush Petals -->
                 <g id="petalBackL" transform="scale(0)"><path d="M0 0 C -18 -8, -28 -36, -12 -52 C -2 -42, 2 -18, 0 0 Z" fill="url(#tulipLavPetal)" stroke="#5B443E" stroke-width="2" /></g>
                 <g id="petalBackR" transform="scale(0)"><path d="M0 0 C 18 -8, 28 -36, 12 -52 C 2 -42, -2 -18, 0 0 Z" fill="url(#tulipLavPetal)" stroke="#5B443E" stroke-width="2" /></g>
-                <!-- Golden Inner Glow & Stamens -->
                 <g id="tulipHeart" transform="scale(0)">
                   <ellipse cx="0" cy="-24" rx="10" ry="15" fill="#FFE8A3" opacity="0.88" />
                   <line x1="-4" y1="-10" x2="-6" y2="-32" stroke="#D9A84E" stroke-width="1.6" stroke-linecap="round" />
@@ -858,15 +841,12 @@
                   <circle cx="0" cy="-37" r="2.4" fill="#E8B85B" />
                   <circle cx="6" cy="-33" r="2.2" fill="#E8B85B" />
                 </g>
-                <!-- Outer Sculptural Blush Petals -->
                 <g id="petalOuterL" transform="scale(0)"><path d="M0 0 C -26 -6, -34 -38, -20 -58 C -6 -48, -2 -20, 0 0 Z" fill="url(#tulipOuterPetal)" stroke="#5B443E" stroke-width="2.2" stroke-linejoin="round" /></g>
                 <g id="petalOuterR" transform="scale(0)"><path d="M0 0 C 26 -6, 34 -38, 20 -58 C 6 -48, 2 -20, 0 0 Z" fill="url(#tulipOuterPetal)" stroke="#5B443E" stroke-width="2.2" stroke-linejoin="round" /></g>
-                <!-- Center Embracing Cream-Blush Petal -->
                 <g id="petalCenter" transform="scale(0)">
                   <path d="M0 2 C -20 -4, -22 -42, 0 -58 C 22 -42, 20 -4, 0 2 Z" fill="url(#tulipCenterPetal)" stroke="#5B443E" stroke-width="2.2" stroke-linejoin="round" />
                   <ellipse id="tulipDew" cx="7" cy="-32" rx="2.8" ry="4" fill="#FFFFFF" opacity="0.85" />
                 </g>
-                <!-- Closed Bud Overlay (fades out as petals open) -->
                 <g id="tulipBud" transform="scale(0)">
                   <path d="M0 2 C -12 -4, -12 -24, 0 -32 C 12 -24, 12 -4, 0 2 Z" fill="#F4B2C7" stroke="#5B443E" stroke-width="2" />
                   <path d="M-8 -4 C -10 -12, -4 -18, 0 -22" stroke="#9BC297" stroke-width="2.4" stroke-linecap="round" fill="none" />
@@ -874,7 +854,6 @@
                 </g>
               </g>
 
-              <!-- Visiting Butterfly -->
               <g id="tulipVisitorBfly" opacity="0" transform="translate(80, -180)">
                 <g id="tulipVisitorInner">
                   <ellipse cx="-7" cy="-3" rx="8" ry="6" fill="#FFE6A7" stroke="#5B443E" stroke-width="1.5" />
@@ -886,22 +865,18 @@
           </g>
         </g>
 
-        <!-- ================================================================
-             ZONE 4 (X = 3500): FIVE TRUE THINGS ABOUT YOU (SPACIOUS LAYOUT)
-             ================================================================ -->
+        <!-- zone 4 -->
         <g id="zone4">
           <ellipse cx="3340" cy="604" rx="22" ry="8" fill="#E8DCCB" stroke="#5B443E" stroke-opacity="0.32" stroke-width="1.6" />
           <ellipse cx="3445" cy="608" rx="24" ry="8" fill="#E8DCCB" stroke="#5B443E" stroke-opacity="0.32" stroke-width="1.6" />
           <ellipse cx="3555" cy="605" rx="22" ry="8" fill="#E8DCCB" stroke="#5B443E" stroke-opacity="0.32" stroke-width="1.6" />
           <ellipse cx="3660" cy="608" rx="24" ry="8" fill="#E8DCCB" stroke="#5B443E" stroke-opacity="0.32" stroke-width="1.6" />
 
-          <!-- Mango's center garden stump (well clear of all 5 keepsakes) -->
           <g transform="translate(3500, 560)">
             <rect x="-4" y="0" width="8" height="44" rx="3" fill="#C9A27E" stroke="#5B443E" stroke-width="2" />
             <rect x="-18" y="-5" width="36" height="8" rx="4" fill="#D9B491" stroke="#5B443E" stroke-width="2" />
           </g>
 
-          <!-- 1. Birdhouse ("Your resilience") -->
           <g id="propBirdhouse" class="clickable" transform="translate(3285, 455)">
             <g class="hover-glow">
               <rect x="-38" y="-54" width="76" height="122" fill="transparent" stroke="none" />
@@ -918,7 +893,6 @@
             </g>
           </g>
 
-          <!-- 2. Watering Can ("Your humor") -->
           <g id="propWaterCan" class="clickable" transform="translate(3392, 495)">
             <g class="hover-glow">
               <rect x="-42" y="-38" width="90" height="84" fill="transparent" stroke="none" />
@@ -943,7 +917,6 @@
             </g>
           </g>
 
-          <!-- 3. Golden Sun Jar ("Your light") -->
           <g id="propSunJar" class="clickable" transform="translate(3500, 425)">
             <g class="hover-glow">
               <rect x="-38" y="-44" width="76" height="96" fill="transparent" stroke="none" />
@@ -959,7 +932,6 @@
             </g>
           </g>
 
-          <!-- 4. Mailbox ("Your community") -->
           <g id="propMailbox" class="clickable" transform="translate(3608, 470)">
             <g class="hover-glow">
               <rect x="-38" y="-40" width="76" height="106" fill="transparent" stroke="none" />
@@ -977,7 +949,6 @@
             </g>
           </g>
 
-          <!-- 5. Cozy Folded Blanket & Crescent Moon Pillow ("Your pace") -->
           <g id="propBlanket" class="clickable" transform="translate(3718, 512)">
             <g class="hover-glow">
               <rect x="-46" y="-48" width="92" height="76" fill="transparent" stroke="none" />
@@ -999,59 +970,46 @@
           </g>
         </g>
 
-        <!-- ================================================================
-             ZONE 5 (X = 4500): FOR THE DAYS AHEAD (5 WISH STARS & COTTAGE)
-             ================================================================ -->
+        <!-- zone 5 -->
         <g id="zone5">
-          <!-- Tap open twilight sky to wake extra fireflies -->
           <rect id="twilightSkyTap" class="clickable" x="4050" y="90" width="900" height="390" fill="transparent" stroke="none" />
 
-          <!-- Shooting star (flies across when all 5 wishes are found) -->
           <g id="shootingStar" opacity="0" transform="translate(4150, 180)">
             <line x1="-65" y1="-18" x2="0" y2="0" stroke="#FFF4C2" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
             <path d="M0 -9 L 2.5 -2.5 L 9 0 L 2.5 2.5 L 0 9 L -2.5 2.5 L -9 0 L -2.5 -2.5 Z" fill="#FFFDF4" />
           </g>
 
-          <!-- 5 Interactive Twinkling Wish Stars (bright, larger & framed by pulsing magic rings) -->
+          <!-- wish stars -->
           <g id="wishStar0" class="clickable wish-star" data-idx="0" transform="translate(4270, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="24" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="0.2"><path d="M-9 -9 L 9 9 M9 -9 L -9 9" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -21 L 5.6 -5.6 L 21 0 L 5.6 5.6 L 0 21 L -5.6 5.6 L -21 0 L -5.6 -5.6 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.2" fill="#FFFFFF" /></g></g></g>
           <g id="wishStar1" class="clickable wish-star" data-idx="1" transform="translate(4380, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="23" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="1.1"><path d="M-8.5 -8.5 L 8.5 8.5 M8.5 -8.5 L -8.5 8.5" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -20 L 5.4 -5.4 L 20 0 L 5.4 5.4 L 0 20 L -5.4 5.4 L -20 0 L -5.4 -5.4 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4" fill="#FFFFFF" /></g></g></g>
           <g id="wishStar2" class="clickable wish-star" data-idx="2" transform="translate(4500, 210)"><g class="hover-glow"><circle cx="0" cy="0" r="40" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="42" fill="url(#lanternHaloGrad)" opacity="0.58" /><circle class="wish-ring" cx="0" cy="0" r="26" fill="none" stroke="#FFF4C2" stroke-width="1.7" stroke-dasharray="4 5" opacity="0.76" /><g class="js-cue" data-phase="2.0"><path d="M-10 -10 L 10 10 M10 -10 L -10 10" stroke="#FFF7D4" stroke-width="1.7" stroke-linecap="round" opacity="0.75" /><path d="M0 -23 L 6.2 -6.2 L 23 0 L 6.2 6.2 L 0 23 L -6.2 6.2 L -23 0 L -6.2 -6.2 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.7" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.6" fill="#FFFFFF" /></g></g></g>
           <g id="wishStar3" class="clickable wish-star" data-idx="3" transform="translate(4620, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="23" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="2.9"><path d="M-8.5 -8.5 L 8.5 8.5 M8.5 -8.5 L -8.5 8.5" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -20 L 5.4 -5.4 L 20 0 L 5.4 5.4 L 0 20 L -5.4 5.4 L -20 0 L -5.4 -5.4 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4" fill="#FFFFFF" /></g></g></g>
           <g id="wishStar4" class="clickable wish-star" data-idx="4" transform="translate(4730, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="24" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="3.7"><path d="M-9 -9 L 9 9 M9 -9 L -9 9" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -21 L 5.6 -5.6 L 21 0 L 5.6 5.6 L 0 21 L -5.6 5.6 L -21 0 L -5.6 -5.6 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.2" fill="#FFFFFF" /></g></g></g>
 
-          <!-- Cozy Twilight Cottage (tap to toggle warm lights ON / OFF) -->
+          <!-- cottage -->
           <g id="propCottage" class="clickable" transform="translate(4500, 488)">
             <g class="hover-glow">
               <rect x="-112" y="-110" width="224" height="198" fill="transparent" stroke="none" />
-              <!-- Chimney smoke puffs -->
               <g id="cottageSmoke" opacity="0.85">
                 <circle class="smoke-puff" cx="56" cy="-112" r="8" fill="#EAE4F8" opacity="0.55" />
                 <circle class="smoke-puff" cx="63" cy="-130" r="10" fill="#EAE4F8" opacity="0.4" />
                 <circle class="smoke-puff" cx="58" cy="-152" r="12" fill="#EAE4F8" opacity="0.25" />
               </g>
-              <!-- Chimney -->
               <rect x="44" y="-96" width="22" height="44" rx="4" fill="#B59388" stroke="#5B443E" stroke-width="2.4" />
-              <!-- Grass light spills -->
               <g id="cottageLightSpill" opacity="0.9">
                 <ellipse cx="-46" cy="76" rx="34" ry="9" fill="#FFE69A" opacity="0.34" />
                 <ellipse cx="46" cy="76" rx="34" ry="9" fill="#FFE69A" opacity="0.34" />
                 <ellipse cx="0" cy="78" rx="28" ry="8" fill="#FFE69A" opacity="0.28" />
               </g>
-              <!-- Cottage walls -->
               <rect x="-86" y="-22" width="172" height="94" rx="10" fill="#FFF3E6" stroke="#5B443E" stroke-width="2.8" />
-              <!-- Roof -->
               <polygon points="-104,-20 0,-98 104,-20" fill="#A996C8" stroke="#5B443E" stroke-width="2.8" stroke-linejoin="round" />
-              <!-- Attic Round Window -->
               <circle id="cottageAtticWin" cx="0" cy="-46" r="12" fill="#FFE28A" stroke="#5B443E" stroke-width="2.2" />
-              <!-- Door -->
               <path d="M-18 72 L -18 22 Q -18 8 0 8 Q 18 8 18 22 L 18 72 Z" fill="#C29674" stroke="#5B443E" stroke-width="2.4" />
               <circle cx="9" cy="44" r="2.6" fill="#FFE69A" stroke="#5B443E" stroke-width="1.2" />
-              <!-- Porch Lantern -->
               <g transform="translate(26, 26)">
                 <circle id="porchHalo" cx="0" cy="0" r="16" fill="url(#lanternHaloGrad)" opacity="0.85" />
                 <rect id="porchLamp" x="-5" y="-7" width="10" height="14" rx="3" fill="#FFE69A" stroke="#5B443E" stroke-width="1.8" />
               </g>
-              <!-- Left & Right Windows -->
               <g transform="translate(-52, 22)">
                 <rect id="cottageWinL" x="-18" y="-14" width="36" height="28" rx="5" fill="#FFE28A" stroke="#5B443E" stroke-width="2.2" />
                 <line x1="0" y1="-14" x2="0" y2="14" stroke="#5B443E" stroke-width="1.8" />
@@ -1066,34 +1024,25 @@
           </g>
         </g>
 
-        <!-- ================================================================
-             ZONE 6 (X = 5500): MERRY CHRISTMAS, AMARITA
-             ================================================================ -->
+        <!-- zone 6 -->
         <g id="zone6">
-          <!-- Warm Holiday Aura Behind Tree -->
           <circle cx="5500" cy="445" r="195" fill="url(#lanternHaloGrad)" opacity="0.28" />
-          <!-- Snowy Clearing Mat -->
           <ellipse cx="5500" cy="574" rx="220" ry="30" fill="#FFFBF6" opacity="0.92" />
 
-          <!-- Crisp 4-Tier Snow-Dusted Christmas Tree -->
+          <!-- christmas tree -->
           <g transform="translate(5500, 565)">
             <ellipse cx="0" cy="4" rx="64" ry="15" fill="#F6C6D4" stroke="#5B443E" stroke-width="2.2" />
             <ellipse cx="0" cy="3" rx="48" ry="10" fill="#FFF7EC" />
             <rect x="-15" y="-26" width="30" height="30" rx="4" fill="#A67C5E" stroke="#5B443E" stroke-width="2.4" />
 
-            <!-- Tier 4 (Bottom) -->
             <path d="M-126 -24 Q 0 -10 126 -24 L 84 -102 Q 0 -90 -84 -102 Z" fill="#7EA986" stroke="#5B443E" stroke-width="2.6" stroke-linejoin="round" />
             <path d="M-114 -36 Q 0 -22 114 -36" fill="none" stroke="#E8C37A" stroke-width="2.6" stroke-linecap="round" />
-            <!-- Tier 3 -->
             <path d="M-104 -96 Q 0 -84 104 -96 L 66 -166 Q 0 -156 -66 -166 Z" fill="#89B590" stroke="#5B443E" stroke-width="2.6" stroke-linejoin="round" />
             <path d="M-92 -106 Q 0 -94 92 -106" fill="none" stroke="#E8C37A" stroke-width="2.4" stroke-linecap="round" />
-            <!-- Tier 2 -->
             <path d="M-78 -160 Q 0 -150 78 -160 L 46 -222 Q 0 -214 -46 -222 Z" fill="#94C09B" stroke="#5B443E" stroke-width="2.6" stroke-linejoin="round" />
             <path d="M-66 -169 Q 0 -160 66 -169" fill="none" stroke="#E8C37A" stroke-width="2.2" stroke-linecap="round" />
-            <!-- Tier 1 (Top) -->
             <path d="M-50 -216 Q 0 -208 50 -216 L 0 -286 Z" fill="#9FCBA5" stroke="#5B443E" stroke-width="2.6" stroke-linejoin="round" />
 
-            <!-- Pastel Ornaments & Fairy Lights -->
             <g id="treeLights">
               <circle class="tree-light" cx="-62" cy="-54" r="6.5" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.6" />
               <circle class="tree-light" cx="-16" cy="-48" r="6" fill="#FFE69A" stroke="#5B443E" stroke-width="1.6" />
@@ -1107,7 +1056,6 @@
             </g>
           </g>
 
-          <!-- Clickable Golden Tree Star Topper -->
           <g id="propTreeStar" class="clickable" transform="translate(5500, 270)">
             <g class="hover-glow">
               <circle cx="0" cy="0" r="36" fill="transparent" stroke="none" />
@@ -1118,7 +1066,6 @@
             </g>
           </g>
 
-          <!-- Hanging Glowing Christmas Letter on Upper-Center Tier of Tree -->
           <g id="propTreeLetter" class="clickable" transform="translate(5500, 355)">
             <g class="hover-glow">
               <circle cx="0" cy="0" r="46" fill="transparent" stroke="none" />
@@ -1135,11 +1082,10 @@
             </g>
           </g>
 
-          <!-- Gift 1 (Left): Warm Chocolate Chip Cookies -->
+          <!-- cookies gift -->
           <g id="propGiftCookies" class="clickable" transform="translate(5388, 535)">
             <g class="hover-glow">
               <rect x="-44" y="-58" width="88" height="92" fill="transparent" stroke="none" />
-              <!-- Pop-out Cookies Plate -->
               <g id="cookiesPop" transform="translate(0, 6) scale(0)" opacity="0">
                 <circle cx="0" cy="-12" r="34" fill="url(#lanternHaloGrad)" opacity="0.72" />
                 <ellipse cx="0" cy="4" rx="28" ry="8" fill="#FFFBF6" stroke="#5B443E" stroke-width="2" />
@@ -1153,10 +1099,8 @@
                 <path d="M-8 -28 Q -11 -35 -6 -40" fill="none" stroke="#FFFBF6" stroke-width="2" stroke-linecap="round" opacity="0.85" />
                 <path d="M6 -29 Q 3 -36 8 -41" fill="none" stroke="#FFFBF6" stroke-width="2" stroke-linecap="round" opacity="0.85" />
               </g>
-              <!-- Gift Box Base -->
               <rect x="-26" y="-4" width="52" height="36" rx="6" fill="#F6C6D4" stroke="#5B443E" stroke-width="2.4" />
               <rect x="-6" y="-4" width="12" height="36" fill="#FFE69A" stroke="#5B443E" stroke-width="1.8" />
-              <!-- Gift Lid (slides cleanly left when opened) -->
               <g id="cookiesLid" transform="translate(0, 0) rotate(0)">
                 <rect x="-30" y="-14" width="60" height="13" rx="5" fill="#F9D5E0" stroke="#5B443E" stroke-width="2.3" />
                 <path d="M0 -14 C -10 -24, -18 -18, -8 -12 M0 -14 C 10 -24, 18 -18, 8 -12" fill="#FFE69A" stroke="#5B443E" stroke-width="1.8" />
@@ -1167,32 +1111,26 @@
             </g>
           </g>
 
-          <!-- Gift 2 (Right): In-N-Out Feast -->
+          <!-- in-n-out gift -->
           <g id="propGiftInNOut" class="clickable" transform="translate(5612, 535)">
             <g class="hover-glow">
               <rect x="-44" y="-58" width="88" height="92" fill="transparent" stroke="none" />
-              <!-- Pop-out In-N-Out Tray -->
               <g id="innoutPop" transform="translate(0, 6) scale(0)" opacity="0">
                 <circle cx="0" cy="-12" r="36" fill="url(#lanternHaloGrad)" opacity="0.72" />
                 <rect x="-30" y="0" width="60" height="9" rx="4" fill="#FFFBF6" stroke="#5B443E" stroke-width="1.8" />
-                <!-- Fries -->
                 <rect x="-25" y="-16" width="15" height="17" rx="3" fill="#FFF8E2" stroke="#5B443E" stroke-width="1.6" />
                 <line x1="-21" y1="-16" x2="-22" y2="-25" stroke="#F4C753" stroke-width="2.6" stroke-linecap="round" />
                 <line x1="-17" y1="-16" x2="-17" y2="-27" stroke="#F4C753" stroke-width="2.6" stroke-linecap="round" />
                 <line x1="-13" y1="-16" x2="-12" y2="-24" stroke="#F4C753" stroke-width="2.6" stroke-linecap="round" />
-                <!-- Burger -->
                 <path d="M-8 -10 C -8 -22, 14 -22, 14 -10 Z" fill="#E6AE6E" stroke="#5B443E" stroke-width="1.7" />
                 <rect x="-9" y="-10" width="24" height="4" rx="2" fill="#9BC297" />
                 <rect x="-9" y="-6" width="24" height="4.5" rx="2" fill="#8C563D" />
                 <rect x="-8" y="-1.5" width="22" height="5" rx="2.5" fill="#E6AE6E" stroke="#5B443E" stroke-width="1.6" />
-                <!-- Drink Cup -->
                 <polygon points="16,-22 28,-22 26,0 18,0" fill="#FFFBF6" stroke="#5B443E" stroke-width="1.6" />
                 <line x1="22" y1="-22" x2="25" y2="-32" stroke="#E0635A" stroke-width="2" stroke-linecap="round" />
               </g>
-              <!-- Gift Box Base -->
               <rect x="-26" y="-4" width="52" height="36" rx="6" fill="#FFFBF6" stroke="#5B443E" stroke-width="2.4" />
               <rect x="-6" y="-4" width="12" height="36" fill="#E88484" stroke="#5B443E" stroke-width="1.8" />
-              <!-- Gift Lid (slides cleanly right when opened) -->
               <g id="innoutLid" transform="translate(0, 0) rotate(0)">
                 <rect x="-30" y="-14" width="60" height="13" rx="5" fill="#FFF4EC" stroke="#5B443E" stroke-width="2.3" />
                 <path d="M0 -14 C -10 -24, -18 -18, -8 -12 M0 -14 C 10 -24, 18 -18, 8 -12" fill="#E88484" stroke="#5B443E" stroke-width="1.8" />
@@ -1204,56 +1142,40 @@
           </g>
         </g>
 
-        <!-- ================================================================
-             ARTICULATED CHARACTERS: FLUFFY, CHEWY & MANGO
-             ================================================================ -->
-        <!-- FLUFFY -->
+        <!-- fluffy -->
         <g id="charFluffy" class="clickable" transform="translate(360, 565)">
           <g class="hover-glow" transform="translate(0, 5) scale(1.12) translate(0, -5)">
             <circle cx="0" cy="-30" r="50" fill="transparent" stroke="none" />
             <ellipse cx="0" cy="5" rx="25" ry="6.5" fill="#5B443E" opacity="0.14" />
             <g id="fluffyBody">
-              <!-- Fluffy Curled Tail -->
               <g id="fluffyTail" transform="translate(20, -14)">
                 <path d="M-2 2 C 11 2, 18 -9, 13 -20 C 9 -14, 5 -10, -2 -8 Z" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
               </g>
-              <!-- Fluffy Body -->
               <path d="M-16 -26 L 16 -26 C 21 -15, 22 -3, 19 2 L -19 2 C -22 -3, -21 -15, -16 -26 Z" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
               <ellipse cx="0" cy="-20" rx="11" ry="7.5" fill="#FFFBF2" />
-              <!-- Big Glossy Pink Heart -->
               <path d="M0 2 C -15 -7, -17 -20, -7 -21 C -2.5 -21.5, 0 -18, 0 -15.5 C 0 -18, 2.5 -21.5, 7 -21 C 17 -20, 15 -7, 0 2 Z" fill="#F56A8B" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
               <ellipse cx="-6.5" cy="-15" rx="3.4" ry="2" transform="rotate(-28 -6.5 -15)" fill="#FFB8C9" opacity="0.88" />
-              <!-- Hugging Paws & Bottom Feet -->
               <ellipse cx="-10" cy="-6.5" rx="6.2" ry="4.4" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="10" cy="-6.5" rx="6.2" ry="4.4" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="-10" cy="3" rx="7" ry="4.6" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="10" cy="3" rx="7" ry="4.6" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.3" />
-              <!-- Head Group (lifted cleanly to y = -45) -->
               <g id="fluffyHead" transform="translate(0, -45)">
-                <!-- Big Fluffy 3-Scallop Wavy Ears -->
                 <path d="M-17 -10 C -30 -14, -37 0, -37 6 C -42 8, -41 14, -35 15 C -38 22, -30 26, -24 22 C -21 26, -15 22, -16 11 Z" fill="#F9DBA8" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
                 <path d="M-24 -4 C -29 2, -30 10, -25 16" fill="none" stroke="#E2BE86" stroke-width="2" stroke-linecap="round" />
                 <path d="M17 -10 C 30 -14, 37 0, 37 6 C 42 8, 41 14, 35 15 C 38 22, 30 26, 24 22 C 21 26, 15 22, 16 11 Z" fill="#F9DBA8" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
                 <path d="M24 -4 C 29 2, 30 10, 25 16" fill="none" stroke="#E2BE86" stroke-width="2" stroke-linecap="round" />
-                <!-- Round Head -->
                 <ellipse cx="0" cy="0" rx="22" ry="20" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.5" />
-                <!-- Crisp White Muzzle Oval -->
                 <ellipse cx="0" cy="8.5" rx="11.5" ry="8" fill="#FFFDF8" />
-                <!-- Rosy Blush Cheeks -->
                 <ellipse cx="-14.5" cy="5.5" rx="5.2" ry="3.2" fill="#F596A6" opacity="0.88" />
                 <ellipse cx="14.5" cy="5.5" rx="5.2" ry="3.2" fill="#F596A6" opacity="0.88" />
-                <!-- Warm Curved Eyebrows -->
                 <path d="M-12 -11.8 Q -8.5 -14.6 -5 -11.5" fill="none" stroke="#9C7150" stroke-width="1.8" stroke-linecap="round" />
                 <path d="M5 -11.5 Q 8.5 -14.6 12 -11.8" fill="none" stroke="#9C7150" stroke-width="1.8" stroke-linecap="round" />
-                <!-- Locked-in Glossy Two-Tone Eyes with Double Lashes -->
                 <g transform="translate(-8.5, -2)"><g id="fluffyEyeL" transform="scale(1, 1)"><circle cx="0" cy="0" r="5.3" fill="#47291E" /><circle cx="0.6" cy="1.8" r="2.8" fill="#7D4C35" /><circle cx="-1.7" cy="-1.7" r="1.9" fill="#FFFFFF" /><circle cx="1.7" cy="1.7" r="0.95" fill="#FFFFFF" /><path d="M-4.4 -2 L -7.8 -3.8 M-3.8 -4 L -6.4 -6.4" stroke="#47291E" stroke-width="1.65" stroke-linecap="round" /></g></g>
                 <g transform="translate(8.5, -2)"><g id="fluffyEyeR" transform="scale(1, 1)"><circle cx="0" cy="0" r="5.3" fill="#47291E" /><circle cx="-0.6" cy="1.8" r="2.8" fill="#7D4C35" /><circle cx="-1.7" cy="-1.7" r="1.9" fill="#FFFFFF" /><circle cx="1.7" cy="1.7" r="0.95" fill="#FFFFFF" /><path d="M4.4 -2 L 7.8 -3.8 M3.8 -4 L 6.4 -6.4" stroke="#47291E" stroke-width="1.65" stroke-linecap="round" /></g></g>
-                <!-- Nose, Happy Smile & Little Pink Tongue -->
                 <ellipse cx="0" cy="4.2" rx="3.8" ry="2.6" fill="#543022" />
                 <ellipse cx="-1" cy="3.4" rx="1.1" ry="0.6" fill="#8C6252" opacity="0.6" />
                 <path d="M-7 7.6 Q 0 13.4 7 7.6" fill="none" stroke="#5B443E" stroke-width="2.1" stroke-linecap="round" />
                 <path d="M-3.2 10.2 Q 0 15.6 3.2 10.2 Z" fill="#F47A92" stroke="#5B443E" stroke-width="1.4" stroke-linejoin="round" />
-                <!-- Holiday Blush Bow (shown in Zone 6) -->
                 <g id="fluffyHolidayBow" opacity="0" transform="translate(0, -20)">
                   <path d="M0 0 C -9 -7, -14 2, -4 4 Z" fill="#F49CB5" stroke="#5B443E" stroke-width="1.6" />
                   <path d="M0 0 C 9 -7, 14 2, 4 4 Z" fill="#F49CB5" stroke="#5B443E" stroke-width="1.6" />
@@ -1264,48 +1186,36 @@
           </g>
         </g>
 
-        <!-- CHEWY -->
+        <!-- chewy -->
         <g id="charChewy" class="clickable" transform="translate(640, 565)">
           <g class="hover-glow" transform="translate(0, 5) scale(1.12) translate(0, -5)">
             <circle cx="0" cy="-30" r="50" fill="transparent" stroke="none" />
             <ellipse cx="0" cy="5" rx="25" ry="6.5" fill="#5B443E" opacity="0.14" />
             <g id="chewyBody">
-              <!-- Upright Fluffy Wagging Tail -->
               <g id="chewyTail" transform="translate(19, -12)">
                 <path d="M-2 2 C 13 -1, 21 -14, 17 -26 C 9 -19, 2 -12, -3 -5 Z" fill="#F1A74B" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
               </g>
-              <!-- Plump Oval Body -->
               <ellipse cx="0" cy="-11" rx="20.5" ry="18.5" fill="#F1A74B" stroke="#5B443E" stroke-width="2.5" />
-              <!-- Rounded Slate-Blue Collar -->
               <path d="M-17 -25 Q 0 -17.5 17 -25" fill="none" stroke="#5B85A8" stroke-width="8.5" stroke-linecap="round" />
               <path d="M-16.5 -25 Q 0 -17.5 16.5 -25" fill="none" stroke="#5B443E" stroke-width="2.1" stroke-linecap="round" />
               <circle id="chewyHolidayCharm" cx="0" cy="-17" r="3.4" fill="#FFE066" stroke="#5B443E" stroke-width="1.4" opacity="0" />
-              <!-- Big Glossy Coral-Red Heart -->
               <path d="M0 2 C -15 -7, -17 -19.5, -7 -20.5 C -2.5 -21, 0 -17.5, 0 -15 C 0 -17.5, 2.5 -21, 7 -20.5 C 17 -19.5, 15 -7, 0 2 Z" fill="#E84D35" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
               <ellipse cx="-6.8" cy="-14.8" rx="3.4" ry="2.1" transform="rotate(-28 -6.8 -14.8)" fill="#F79B8B" opacity="0.88" />
               <circle cx="-6.6" cy="-10.3" r="1.7" fill="#F79B8B" opacity="0.85" />
-              <!-- Cream Hugging Paws & Bottom Feet -->
               <ellipse cx="-10" cy="-6" rx="6.2" ry="4.4" fill="#FDE9C4" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="10" cy="-6" rx="6.2" ry="4.4" fill="#FDE9C4" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="-10" cy="3" rx="7" ry="4.6" fill="#FDE9C4" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="10" cy="3" rx="7" ry="4.6" fill="#FDE9C4" stroke="#5B443E" stroke-width="2.3" />
-              <!-- Head Group (lifted cleanly to y = -46) -->
               <g id="chewyHead" transform="translate(0, -46)">
-                <!-- Soft Rounded Caramel-Orange Folded Ears -->
                 <path d="M-17 -11 C -31 -12, -36 0, -32 11 C -29 17, -20 15, -18 6 Z" fill="#DE8B2C" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
                 <path d="M17 -11 C 31 -12, 36 0, 32 11 C 29 17, 20 15, 18 6 Z" fill="#DE8B2C" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
-                <!-- Round Honey-Orange Head -->
                 <ellipse cx="0" cy="0" rx="22" ry="20" fill="#F1A74B" stroke="#5B443E" stroke-width="2.5" />
-                <!-- Tapered Cream Forehead Blaze & Round Cream Muzzle -->
                 <path d="M-3.5 -19 L 3.5 -19 L 6.5 2 L -6.5 2 Z" fill="#FFF3D6" />
                 <ellipse cx="0" cy="8.5" rx="13.5" ry="9" fill="#FFF3D6" />
-                <!-- Soft Cream Oval Eyebrows -->
                 <ellipse cx="-9.5" cy="-10.8" rx="3.9" ry="1.9" fill="#FBE1B2" />
                 <ellipse cx="9.5" cy="-10.8" rx="3.9" ry="1.9" fill="#FBE1B2" />
-                <!-- Locked-in Glossy Two-Tone Puppy Eyes -->
                 <g transform="translate(-8.5, -2)"><g id="chewyEyeL" transform="scale(1, 1)"><circle cx="0" cy="0" r="5.3" fill="#47291E" /><circle cx="0.6" cy="1.8" r="2.8" fill="#7D4C35" /><circle cx="-1.7" cy="-1.7" r="1.9" fill="#FFFFFF" /><circle cx="1.7" cy="1.7" r="0.95" fill="#FFFFFF" /></g></g>
                 <g transform="translate(8.5, -2)"><g id="chewyEyeR" transform="scale(1, 1)"><circle cx="0" cy="0" r="5.3" fill="#47291E" /><circle cx="-0.6" cy="1.8" r="2.8" fill="#7D4C35" /><circle cx="-1.7" cy="-1.7" r="1.9" fill="#FFFFFF" /><circle cx="1.7" cy="1.7" r="0.95" fill="#FFFFFF" /></g></g>
-                <!-- Dark Brown Nose & Gentle Smile -->
                 <ellipse cx="0" cy="4.4" rx="4.2" ry="2.8" fill="#543022" />
                 <ellipse cx="-1.2" cy="3.5" rx="1.2" ry="0.6" fill="#8C6252" opacity="0.6" />
                 <path d="M-7.5 8.8 Q 0 13.8 7.5 8.8" fill="none" stroke="#5B443E" stroke-width="2.2" stroke-linecap="round" />
@@ -1314,38 +1224,29 @@
           </g>
         </g>
 
-        <!-- MANGO (Sun Conure Parrot in a Cozy Plush Mango Kigurumi Suit) -->
+        <!-- mango -->
         <g id="charMango" class="clickable" transform="translate(695, 428)">
           <g class="hover-glow">
             <circle cx="0" cy="-22" r="42" fill="transparent" stroke="none" />
             <g id="mangoBody">
-              <!-- Tapered Olive-Teal Tail Feathers -->
               <path d="M-12 -8 L -28 16 L -19 19 L -6 -2 Z" fill="#529B6B" stroke="#5B443E" stroke-width="2" stroke-linejoin="round" />
               <path d="M-10 -6 L -22 14" stroke="#3D7D8C" stroke-width="2.2" stroke-linecap="round" />
-              <!-- Little Feet -->
               <path d="M-7 0 L -7 5 M-10 5 L -4 5" stroke="#8C6D63" stroke-width="2.2" stroke-linecap="round" />
               <path d="M7 0 L 7 5 M4 5 L 10 5" stroke="#8C6D63" stroke-width="2.2" stroke-linecap="round" />
-              <!-- Plump Ripe-Mango Kigurumi Suit Body & Hood -->
               <path d="M0 -48 C 19 -48, 25 -30, 23 -14 C 21 0, 12 4, 0 4 C -14 4, -22 -4, -22 -20 C -22 -36, -15 -48, 0 -48 Z" fill="url(#mangoSuitGrad)" stroke="#5B443E" stroke-width="2.4" />
-              <!-- Mango Stem & Two Sage Leaves on Hood -->
               <path d="M0 -48 Q 1 -55 4 -57" fill="none" stroke="#6E4E3D" stroke-width="2.8" stroke-linecap="round" />
               <path d="M1 -51 C -8 -57, -15 -54, -12 -48 C -9 -46, -2 -48, 1 -51 Z" fill="#7FB878" stroke="#5B443E" stroke-width="1.6" />
               <path d="M2 -52 C 11 -58, 17 -54, 14 -48 C 11 -46, 5 -48, 2 -52 Z" fill="#9BC98F" stroke="#5B443E" stroke-width="1.6" />
-              <!-- Holiday Holly Berry Accent (Zone 6) -->
               <g id="mangoHolidayBerry" opacity="0" transform="translate(1, -50)">
                 <circle cx="-3" cy="0" r="2.6" fill="#E05A5A" stroke="#5B443E" stroke-width="1" />
                 <circle cx="3" cy="1" r="2.6" fill="#E05A5A" stroke="#5B443E" stroke-width="1" />
               </g>
-              <!-- Soft Warm-Cream Fleece Hood Rim & Sun Conure Face -->
               <g id="mangoHead">
                 <circle cx="6" cy="-28" r="14.5" fill="#FF8C3B" stroke="#FFF4D8" stroke-width="3.2" />
                 <ellipse cx="1" cy="-22" rx="4.5" ry="2.8" fill="#FF6B4A" opacity="0.55" />
-                <!-- Gentle Eye with Soft Cream Highlight -->
                 <g transform="translate(8, -30)"><g id="mangoEye" transform="scale(1, 1)"><circle cx="0" cy="0" r="4.2" fill="#FFF7E8" /><circle cx="0.2" cy="0" r="2.8" fill="#3B2B28" /><circle cx="-0.8" cy="-1" r="1.1" fill="#FFFFFF" /></g></g>
-                <!-- Curved Charcoal Parrot Beak -->
                 <path d="M16 -28 C 24 -27, 25 -20, 19 -17 C 17 -20, 16 -22, 14 -23 Z" fill="#524A4C" stroke="#3B2B28" stroke-width="1.7" stroke-linejoin="round" />
               </g>
-              <!-- Sunny-Yellow / Forest-Green Flapping Wing -->
               <g id="mangoWing" transform="translate(-8, -17) rotate(0)">
                 <path d="M0 0 C -12 2, -16 14, -4 18 C 6 20, 12 12, 8 2 Z" fill="#FFE052" stroke="#5B443E" stroke-width="2" stroke-linejoin="round" />
                 <path d="M-9 12 C -6 17, 4 18, 7 12 C 3 12, -3 11, -9 12 Z" fill="#4E965F" />
@@ -1355,7 +1256,6 @@
         </g>
       </g>
 
-      <!-- LAYER 4 (1.22x): SOFT FOREGROUND GRASS BLADES -->
       <g id="layerFore" pointer-events="none">
         <g transform="translate(150, 725)"><g class="js-sway" data-phase="0.2"><path d="M0 0 Q -12 -52 -4 -95 Q 6 -48 14 0 Z" fill="#8FB88B" opacity="0.52" /></g></g>
         <g transform="translate(1320, 725)"><g class="js-sway" data-phase="1.4"><path d="M0 0 Q -10 -48 2 -88 Q 10 -44 16 0 Z" fill="#8FB88B" opacity="0.48" /></g></g>
@@ -1364,22 +1264,18 @@
       </g>
     </svg>
 
-    <!-- AMBIENT PARTICLES CANVAS (POLLEN, FIREFLIES & SWIRLING SNOW) -->
     <canvas id="fxCanvas"></canvas>
     <div id="vignette"></div>
   </div>
 
-  <!-- Solid edge samplers for iOS Safari top & bottom chrome tinting -->
   <div id="topEdgeTint" aria-hidden="true"></div>
   <div id="botEdgeTint" aria-hidden="true"></div>
 
-  <!-- TOP STORY CAPTION -->
   <header id="sceneCaption" aria-live="polite">
     <h1 id="storyTitle">A quiet surprise for you</h1>
     <div id="storyLines"></div>
   </header>
 
-  <!-- MUSIC TOGGLE (ON BY DEFAULT, AUTO-UNLOCKS ON FIRST TAP) -->
   <button id="musicBtn" class="on" type="button" aria-label="Toggle winter lullaby music">
     <span class="eq-bars" aria-hidden="true">
       <span class="eq-bar"></span>
@@ -1389,7 +1285,6 @@
     <span id="musicLabel">Music on</span>
   </button>
 
-  <!-- ANCHORED DISCOVERY CARD (ROCK-SOLID STILL) -->
   <div id="anchoredBubble" role="dialog" aria-modal="false">
     <button id="anchoredClose" type="button" aria-label="Close note">&times;</button>
     <div id="anchoredTitle"></div>
@@ -1397,12 +1292,10 @@
     <div id="anchoredArrow"></div>
   </div>
 
-  <!-- THREE INDEPENDENT PET SPEECH BUBBLES -->
   <div id="petBubbleFluffy" class="pet-speech"></div>
   <div id="petBubbleChewy" class="pet-speech"></div>
   <div id="petBubbleMango" class="pet-speech"></div>
 
-  <!-- BOTTOM HUD & NAVIGATION -->
   <footer id="bottomHud">
     <div id="hintRow">
       <div id="hintPill">Tap the wax seal to step inside</div>
@@ -1429,7 +1322,6 @@
     </nav>
   </footer>
 
-  <!-- ZONE 6 PARCHMENT CHRISTMAS LETTER MODAL -->
   <div id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
     <article id="letterCard">
       <button id="letterClose" type="button" aria-label="Close Christmas letter">&times;</button>
@@ -1462,9 +1354,7 @@
     (() => {
       'use strict';
 
-      /* =====================================================================
-         1. STORY DATA, SKY PALETTES & CHARACTER TARGET POSITIONS
-         ===================================================================== */
+      // scene config & copy
       const ZONE_CENTERS = [500, 1500, 2500, 3500, 4500, 5500];
 
       const STORIES = [
@@ -1595,9 +1485,7 @@
         ]
       };
 
-      /* =====================================================================
-         2. DOM REFERENCES & STATE
-         ===================================================================== */
+      // dom refs & state
       const worldSvg = document.getElementById('worldSvg');
       const stageEl = document.getElementById('stage');
       const fxCanvas = document.getElementById('fxCanvas');
@@ -1648,17 +1536,25 @@
       const themeColorMeta = document.getElementById('themeColorMeta');
       const topEdgeTint = document.getElementById('topEdgeTint');
       const botEdgeTint = document.getElementById('botEdgeTint');
+      const zone6SnowGround = document.getElementById('zone6SnowGround');
 
-      // Populate ambient twilight & night stars
       const svgNS = 'http://www.w3.org/2000/svg';
-      for (let i = 0; i < 65; i++) {
+      const starNodes = [];
+      for (let i = 0; i < 85; i++) {
         const c = document.createElementNS(svgNS, 'circle');
-        c.setAttribute('cx', (1050 + ((i * 137) % 1350)).toFixed(1));
-        c.setAttribute('cy', (30 + ((i * 71) % 340)).toFixed(1));
-        c.setAttribute('r', (1.1 + (i % 3) * 0.75).toFixed(1));
+        const baseOp = 0.42 + (i % 5) * 0.12;
+        c.setAttribute('cx', (780 + ((i * 149) % 1900)).toFixed(1));
+        c.setAttribute('cy', (24 + ((i * 73) % 345)).toFixed(1));
+        c.setAttribute('r', (1.05 + (i % 3) * 0.75).toFixed(1));
         c.setAttribute('fill', i % 4 === 0 ? '#FFE9A8' : '#FFFBF6');
-        c.setAttribute('opacity', (0.45 + (i % 5) * 0.11).toFixed(2));
+        c.setAttribute('opacity', baseOp.toFixed(2));
         ambientStars.appendChild(c);
+        starNodes.push({
+          el: c,
+          baseOp,
+          speed: 1.1 + (i % 7) * 0.42,
+          phase: (i * 1.37) % (Math.PI * 2)
+        });
       }
 
       let currentZone = 0;
@@ -1674,7 +1570,6 @@
       let lastChromeKey = '';
       let loopStarted = false;
 
-      // Pet state (positions, travel animations, independent bubbles, blinks, hops)
       const pets = {
         fluffy: {
           el: document.getElementById('charFluffy'),
@@ -1685,7 +1580,7 @@
           bubble: document.getElementById('petBubbleFluffy'),
           x: 360, y: 565, fromX: 360, fromY: 565, toX: 360, toY: 565,
           travelStart: 0, travelDur: 3000, traveling: false,
-          hopUntil: 0, nextBlink: 1.8, blinkEnd: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, nextBlink: 1.8, blinkEnd: 0, nextIdle: 4.2, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
         },
         chewy: {
           el: document.getElementById('charChewy'),
@@ -1696,7 +1591,7 @@
           bubble: document.getElementById('petBubbleChewy'),
           x: 640, y: 565, fromX: 640, fromY: 565, toX: 640, toY: 565,
           travelStart: 0, travelDur: 2900, traveling: false,
-          hopUntil: 0, nextBlink: 2.6, blinkEnd: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, nextBlink: 2.6, blinkEnd: 0, nextIdle: 3.5, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
         },
         mango: {
           el: document.getElementById('charMango'),
@@ -1707,7 +1602,7 @@
           bubble: document.getElementById('petBubbleMango'),
           x: 695, y: 428, fromX: 695, fromY: 428, toX: 695, toY: 428,
           travelStart: 0, travelDur: 2800, traveling: false,
-          hopUntil: 0, nextBlink: 2.1, blinkEnd: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, nextBlink: 2.1, blinkEnd: 0, nextIdle: 3.1, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
         }
       };
 
@@ -1722,15 +1617,10 @@
       let wateringUntil = 0;
       let plantedTulipCount = 0;
 
-      // Active anchored card state
-      let activeCard = null; // { id, x, y, below, title, body, isGift }
-
-      // Analytical 10-stage tulip bloom state
+      let activeCard = null;
       const bloom = { active: false, startedOnce: false, startMs: 0, durationMs: 13800, progress: 0 };
 
-      /* =====================================================================
-         3. PROCEDURAL WINTER LULLABY & INTERACTION CHIMES (WEB AUDIO)
-         ===================================================================== */
+      // background music & chimes
       let audioEnabled = true;
       let audioCtx = null;
       let masterGain = null;
@@ -1843,9 +1733,7 @@
         }
       });
 
-      /* =====================================================================
-         4. COORDINATE MAPPING, RESPONSIVE VIEWBOX & BROWSER CHROME SYNC
-         ===================================================================== */
+      // math & viewport helpers
       function lerp(a, b, t) { return a + (b - a) * t; }
       function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
       function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -1868,7 +1756,7 @@
         fxCanvas.height = h;
 
         if (aspect < 0.85) {
-          // Portrait mobile: keep 600px horizontal framing so both dogs & props fit cleanly
+          // keep 600px width on portrait screens so pets don't get cut off
           viewW = 600;
           viewH = viewW / aspect;
           viewTop = 395 - viewH * 0.52;
@@ -1932,9 +1820,7 @@
       window.addEventListener('resize', updateViewportMetrics);
       updateViewportMetrics();
 
-      /* =====================================================================
-         5. AMBIENT PARTICLES & BURST EFFECTS (POLLEN, FIREFLIES & SNOW)
-         ===================================================================== */
+      // canvas particles
       const ambientParticles = [];
       const burstParticles = [];
       const extraFireflies = [];
@@ -1968,9 +1854,7 @@
         }
       }
 
-      /* =====================================================================
-         6. ANCHORED DISCOVERY CARDS & INDEPENDENT PET SPEECH BUBBLES
-         ===================================================================== */
+      // popups & pet bubbles
       function openAnchoredCard(config) {
         if (activeCard && activeCard.id === config.id) {
           closeAnchoredCard();
@@ -1995,7 +1879,7 @@
         let anchorY = activeCard.y;
         let placeBelow = Boolean(activeCard.below);
 
-        // On narrow phones, dock Zone 6 gift cards cleanly in the open snow below the box
+        // dock gift cards below the box on mobile so the tree stays clear
         if (activeCard.isGift && isMobile) {
           placeBelow = true;
           anchorY = 576;
@@ -2039,9 +1923,7 @@
         p.bubble.style.top = `${clampedY.toFixed(1)}px`;
       }
 
-      /* =====================================================================
-         7. STORY NAVIGATION, CAPTION TRANSITIONS & PET TRAVEL
-         ===================================================================== */
+      // scene navigation
       function renderStoryCaption(zoneIdx) {
         const st = STORIES[zoneIdx];
         document.body.classList.toggle('night-mode', st.night);
@@ -2060,7 +1942,6 @@
         nextBtn.disabled = zoneIdx === STORIES.length - 1;
         navDots.forEach((d, idx) => d.classList.toggle('active', idx === zoneIdx));
 
-        // Holiday accessories in Zone 6
         const showHoliday = zoneIdx === 5 ? '1' : '0';
         document.getElementById('fluffyHolidayBow').setAttribute('opacity', showHoliday);
         document.getElementById('chewyHolidayCharm').setAttribute('opacity', showHoliday);
@@ -2101,7 +1982,6 @@
           camAnim = { active: true, from: camX, to: targetX, start: now, dur: 2800 };
         }
 
-        // Staggered pet travel to their new zone spots
         const targets = PET_TARGETS[clamped];
         const delays = { fluffy: 0, chewy: 140, mango: 240 };
         Object.keys(pets).forEach((k) => {
@@ -2138,9 +2018,7 @@
         });
       });
 
-      /* =====================================================================
-         8. 10-STAGE ANALYTICAL BEZIER CONCRETE TULIP BLOOM (ZONE 3)
-         ===================================================================== */
+      // zone 3 tulip bloom
       const elTulipSunbeam = document.getElementById('tulipSunbeam');
       const elTulipShadow = document.getElementById('tulipShadow');
       const elTulipSeed = document.getElementById('tulipSeedGroup');
@@ -2186,7 +2064,6 @@
       }
 
       function renderTulipBloom(p, tSec) {
-        // Stage label & progress bar
         bloomBarFill.style.width = `${(p * 100).toFixed(1)}%`;
         for (let i = 0; i < BLOOM_STAGES.length; i++) {
           if (p <= BLOOM_STAGES[i][0]) {
@@ -2195,17 +2072,14 @@
           }
         }
 
-        // 1. Sunbeam & ground shadow
         const sunP = clamp((p - 0.04) / 0.35, 0, 1);
         elTulipSunbeam.setAttribute('opacity', (sunP * 0.78).toFixed(3));
         elTulipShadow.setAttribute('rx', lerp(8, 34, p).toFixed(1));
 
-        // 2. Subsurface glowing seed
         const seedIn = clamp(p / 0.14, 0, 1);
         const seedOut = clamp((p - 0.28) / 0.14, 0, 1);
         elTulipSeed.setAttribute('opacity', (seedIn * (1 - seedOut)).toFixed(3));
 
-        // 3. Concrete crack & pebbles
         const crackP = clamp((p - 0.14) / 0.18, 0, 1);
         const cLen = 34 * crackP;
         elCrackMain.setAttribute('d', `M ${(-cLen).toFixed(1)} 28 L ${(-cLen * 0.35).toFixed(1)} 24 L ${(cLen * 0.35).toFixed(1)} 27 L ${cLen.toFixed(1)} 25`);
@@ -2213,12 +2087,10 @@
         elCrackR.setAttribute('d', `M ${(cLen * 0.35).toFixed(1)} 27 L ${(cLen * 0.78).toFixed(1)} ${(27 + 9 * crackP).toFixed(1)}`);
         elPebbles.setAttribute('opacity', clamp((p - 0.18) / 0.14, 0, 1).toFixed(3));
 
-        // 4. First tender sprout
         const sproutIn = clamp((p - 0.26) / 0.16, 0, 1);
         const sproutS = easeOutBack(sproutIn);
         elSprout.setAttribute('transform', `translate(0, 26) scale(${sproutS.toFixed(3)})`);
 
-        // 5. Analytical Quadratic Bezier stem & exact tip tracking
         const stemP = easeInOutCubic(clamp((p - 0.36) / 0.30, 0, 1));
         const tipX = 14 * stemP;
         const tipY = 26 - 196 * stemP;
@@ -2226,19 +2098,16 @@
         const ctrlY = 26 - 98 * stemP;
         elTulipStem.setAttribute('d', `M 0 26 Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`);
 
-        // Tangent angle at t=1 for quadratic Bezier: P2 - P1
         const dx = tipX - ctrlX;
         const dy = tipY - ctrlY;
         const tipAngle = stemP > 0.02 ? (Math.atan2(dy, dx) * 180 / Math.PI + 90) * 0.45 : 0;
         elTulipHead.setAttribute('transform', `translate(${tipX.toFixed(1)}, ${tipY.toFixed(1)}) rotate(${tipAngle.toFixed(2)})`);
 
-        // 6. Embracing tulip leaves
         const leafLP = easeOutBack(clamp((p - 0.50) / 0.20, 0, 1));
         const leafRP = easeOutBack(clamp((p - 0.56) / 0.20, 0, 1));
         elLeafL.setAttribute('transform', `translate(-2, 16) scale(${leafLP.toFixed(3)})`);
         elLeafR.setAttribute('transform', `translate(2, 12) scale(${leafRP.toFixed(3)})`);
 
-        // 7. Closed bud -> unfurling petals
         const budIn = clamp((p - 0.62) / 0.12, 0, 1);
         const openP = easeInOutCubic(clamp((p - 0.72) / 0.22, 0, 1));
         const budScale = budIn * (1 - openP * 0.92);
@@ -2257,11 +2126,9 @@
         elTulipHeart.setAttribute('transform', `scale(${heartS.toFixed(3)})`);
         elTulipHalo.setAttribute('opacity', (heartS * 0.62).toFixed(3));
 
-        // 8. Gentle breeze sway once stem grows
         const swayDeg = Math.sin(tSec * 1.35) * 2.2 * stemP;
         elTulipSway.setAttribute('transform', `rotate(${swayDeg.toFixed(2)} 0 26)`);
 
-        // 9. Visiting golden butterfly lands gently on the full bloom
         const visitP = clamp((p - 0.86) / 0.14, 0, 1);
         if (visitP > 0) {
           const bx = lerp(95, tipX + 26, easeInOutCubic(visitP));
@@ -2288,10 +2155,7 @@
         spawnBurst(2514, 385, 20, ['#FFE69A', '#F6C6D4', '#FFFBF6', '#D8CCF2']);
       });
 
-      /* =====================================================================
-         9. INTERACTIVE PROPS ACROSS ALL 6 ZONES
-         ===================================================================== */
-      // Zone 1: Wax-sealed Envelope
+      // interactions
       const propEnvelope = document.getElementById('propEnvelope');
       const envFlap = document.getElementById('envFlap');
       const envLetter = document.getElementById('envLetter');
@@ -2319,7 +2183,6 @@
         }, 720);
       });
 
-      // Zone 2: Tap meadow grass to plant pastel tulips
       const plantedTulipsGroup = document.getElementById('plantedTulips');
       const TULIP_COLORS = ['#F6C6D4', '#D8CCF2', '#FFE6A7', '#F9B8C9', '#C5E0F5'];
 
@@ -2346,7 +2209,6 @@
         spawnBurst(tx, ty - h, 8, [color, '#FFFBF6']);
       });
 
-      // Zone 2: Butterflies
       ['propBfly1', 'propBfly2'].forEach((id, idx) => {
         document.getElementById(id).addEventListener('click', (e) => {
           e.stopPropagation();
@@ -2356,7 +2218,6 @@
         });
       });
 
-      // Zone 4: 5 Garden Keepsakes
       function handleZone4Keepsake(key, elId) {
         const card = ZONE4_CARDS[key];
         const firstDiscovery = !discoveredZ4.has(key);
@@ -2389,7 +2250,6 @@
       document.getElementById('propMailbox').addEventListener('click', (e) => { e.stopPropagation(); handleZone4Keepsake('mailbox'); });
       document.getElementById('propBlanket').addEventListener('click', (e) => { e.stopPropagation(); handleZone4Keepsake('blanket'); });
 
-      // Zone 5: 5 Wish Stars
       document.querySelectorAll('.wish-star').forEach((starEl) => {
         starEl.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -2398,7 +2258,6 @@
           const firstDiscovery = !discoveredWishes.has(idx);
           discoveredWishes.add(idx);
 
-          // Settle discovered star ring into a soft steady halo
           const ring = starEl.querySelector('.wish-ring');
           const halo = starEl.querySelector('.wish-halo');
           if (ring) ring.setAttribute('opacity', '0.18');
@@ -2407,7 +2266,6 @@
           playChime([587.33 + idx * 45, 880 + idx * 55], 0.06);
           spawnBurst(wish.x, wish.y - 24, 14, ['#FFE98A', '#FFFBF6', '#D8CCF2']);
 
-          // Anchor below the star arc so all 5 stars stay visible and clickable
           openAnchoredCard({
             id: `wish-${idx}`,
             x: wish.x,
@@ -2425,7 +2283,6 @@
         });
       });
 
-      // Zone 5: Cottage Lights Toggle
       document.getElementById('propCottage').addEventListener('click', (e) => {
         e.stopPropagation();
         cottageLightsOn = !cottageLightsOn;
@@ -2449,7 +2306,6 @@
         }
       });
 
-      // Zone 5: Tap open twilight sky to wake extra floating fireflies
       document.getElementById('twilightSkyTap').addEventListener('click', (e) => {
         e.stopPropagation();
         if (activeCard) {
@@ -2469,7 +2325,6 @@
         playChime([783.99, 1046.5], 0.05);
       });
 
-      // Zone 6: Tree Star Topper Twinkle Cascade
       document.getElementById('propTreeStar').addEventListener('click', (e) => {
         e.stopPropagation();
         treeCascadeUntil = performance.now() + 2600;
@@ -2477,7 +2332,6 @@
         spawnBurst(5500, 270, 24, ['#FFE066', '#FFFBF6', '#F6C6D4']);
       });
 
-      // Zone 6: Gift 1 (Cookies) & Gift 2 (In-N-Out)
       const cookiesLid = document.getElementById('cookiesLid');
       const cookiesPop = document.getElementById('cookiesPop');
       const innoutLid = document.getElementById('innoutLid');
@@ -2537,7 +2391,6 @@
         });
       });
 
-      // Zone 6: Parchment Christmas Letter Modal
       function openLetterModal() {
         closeAnchoredCard();
         letterOverlay.classList.add('open');
@@ -2565,7 +2418,6 @@
         if (e.target === letterOverlay) closeLetterModal();
       });
 
-      // Pet Click Reactions (Fluffy, Chewy, Mango)
       Object.keys(pets).forEach((key) => {
         pets[key].el.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -2580,12 +2432,10 @@
         });
       });
 
-      // Tap anywhere outside anchored card to dismiss it
       worldSvg.addEventListener('click', () => {
         if (activeCard) closeAnchoredCard();
       });
 
-      // Pointer parallax & Zone 6 snow swirl
       window.addEventListener('pointermove', (e) => {
         const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
         const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
@@ -2596,7 +2446,6 @@
         }
       }, { passive: true });
 
-      // Keyboard navigation
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeLetterModal();
@@ -2608,7 +2457,6 @@
         else if (e.key === 'ArrowLeft') goToZone(currentZone - 1);
       });
 
-      // Mobile horizontal swipe navigation (safely locked while letter modal is open)
       let touchStartX = 0;
       let touchStartY = 0;
       window.addEventListener('touchstart', (e) => {
@@ -2628,9 +2476,7 @@
         }
       }, { passive: true });
 
-      /* =====================================================================
-         10. MAIN 60FPS ANIMATION LOOP
-         ===================================================================== */
+      // main animation loop
       const swayNodes = Array.from(document.querySelectorAll('.js-sway'));
       const cueNodes = Array.from(document.querySelectorAll('.js-cue'));
       const treeLightNodes = Array.from(document.querySelectorAll('.tree-light'));
@@ -2646,7 +2492,6 @@
         lastTime = now;
         const t = now * 0.001;
 
-        // 1. Camera glide
         if (camAnim.active) {
           const p = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
           camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(p));
@@ -2654,7 +2499,6 @@
         }
         applyViewBox();
 
-        // 2. Parallax layers & gently drifting clouds
         const camOffset = camX - 500;
         const skyShiftX = camOffset * 0.75 + pointerNormX * 8;
         const backShiftX = camOffset * 0.45 + pointerNormX * 14;
@@ -2669,7 +2513,6 @@
           cw.el.setAttribute('transform', `translate(${(cw.baseX + drift).toFixed(1)}, ${cw.baseY})`);
         }
 
-        // 3. Continuous sky palette interpolation across the 6000px world
         const zFloat = clamp((camX - 500) / 1000, 0, 5);
         const z0 = Math.floor(zFloat);
         const z1 = Math.min(5, z0 + 1);
@@ -2689,12 +2532,22 @@
 
         celestialSun.setAttribute('opacity', lerp(p0.sun, p1.sun, zt).toFixed(2));
         celestialMoon.setAttribute('opacity', lerp(p0.moon, p1.moon, zt).toFixed(2));
-        ambientStars.setAttribute('opacity', lerp(p0.stars, p1.stars, zt).toFixed(2));
+        const starsGroupOp = lerp(p0.stars, p1.stars, zt);
+        ambientStars.setAttribute('opacity', starsGroupOp.toFixed(2));
+        if (starsGroupOp > 0.02) {
+          for (let i = 0; i < starNodes.length; i++) {
+            const st = starNodes[i];
+            const tw = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+            st.el.setAttribute('opacity', (st.baseOp * tw).toFixed(2));
+          }
+        }
         auroraWash.setAttribute('opacity', lerp(p0.aurora, p1.aurora, zt).toFixed(2));
+
+        const snowGroundOp = clamp((zFloat - 4.18) / 0.72, 0, 1);
+        zone6SnowGround.setAttribute('opacity', snowGroundOp.toFixed(3));
 
         syncBrowserChrome(topHex, zFloat > 4.5);
 
-        // 4. Swaying foliage, planted tulip spring-ups & pulsing sparkle cues
         const allSway = document.querySelectorAll('.js-sway');
         for (let i = 0; i < allSway.length; i++) {
           const el = allSway[i];
@@ -2716,13 +2569,11 @@
           el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
         }
 
-        // 5. Meadow butterflies flutter
         const b1 = document.getElementById('bfly1Inner');
         const b2 = document.getElementById('bfly2Inner');
         b1.setAttribute('transform', `translate(${(Math.sin(t * 1.4) * 14).toFixed(1)}, ${(Math.cos(t * 2.2) * 8).toFixed(1)}) scale(${(0.65 + Math.abs(Math.sin(t * 7)) * 0.35).toFixed(2)}, 1)`);
         b2.setAttribute('transform', `translate(${(Math.cos(t * 1.2) * 16).toFixed(1)}, ${(Math.sin(t * 1.9) * 9).toFixed(1)}) scale(${(0.65 + Math.abs(Math.cos(t * 6.5)) * 0.35).toFixed(2)}, 1)`);
 
-        // 6. Concrete tulip 10-stage bloom update
         if (bloom.active && now >= bloom.startMs) {
           bloom.progress = clamp((now - bloom.startMs) / bloom.durationMs, 0, 1);
           renderTulipBloom(bloom.progress, t);
@@ -2731,7 +2582,6 @@
           renderTulipBloom(bloom.progress, t);
         }
 
-        // 7. Zone 4 watering can tilt & drops
         if (now < wateringUntil) {
           const wp = 1 - (wateringUntil - now) / 1800;
           const tilt = Math.sin(wp * Math.PI) * 24;
@@ -2743,7 +2593,6 @@
           elWaterDrops.setAttribute('opacity', '0');
         }
 
-        // 8. Zone 5 chimney smoke & shooting star
         for (let i = 0; i < smokePuffs.length; i++) {
           const sp = (t * 0.45 + i * 0.33) % 1;
           smokePuffs[i].setAttribute('cy', (-110 - sp * 46).toFixed(1));
@@ -2764,7 +2613,6 @@
           }
         }
 
-        // 9. Zone 6 tree lights twinkle cascade
         for (let i = 0; i < treeLightNodes.length; i++) {
           let op = 0.78 + Math.sin(t * 2.8 + i * 0.9) * 0.22;
           if (now < treeCascadeUntil) {
@@ -2774,7 +2622,6 @@
           treeLightNodes[i].setAttribute('opacity', op.toFixed(2));
         }
 
-        // 10. Articulated pets (travel, hops, locked-in blinks, tail wags, head positions)
         Object.keys(pets).forEach((key, idx) => {
           const p = pets[key];
           let hopY = 0;
@@ -2789,30 +2636,46 @@
             } else {
               hopY = -Math.abs(Math.sin(tp * Math.PI * 7)) * 14;
             }
-            if (tp >= 1) p.traveling = false;
+            if (tp >= 1) {
+              p.traveling = false;
+              p.hopUntil = now + 460;
+            }
           } else if (now < p.hopUntil) {
             hopY = -Math.abs(Math.sin(t * 11 + idx)) * 12;
           }
 
-          p.el.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${(p.y + hopY).toFixed(1)})`);
+          if (t >= p.nextIdle) {
+            p.idleUntil = t + (key === 'mango' ? 0.8 : 1.05);
+            p.nextIdle = t + 4.2 + Math.random() * 3.6;
+          }
+          const idling = !p.traveling && t < p.idleUntil;
+          const breatheY = Math.sin(t * 2.1 + idx * 1.4) * 1.1;
 
-          // Gentle breathing & tail/wing animation (keeping Fluffy at -45 and Chewy at -46!)
+          p.el.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${(p.y + hopY).toFixed(1)})`);
+          p.body.setAttribute('transform', `translate(0, ${breatheY.toFixed(2)})`);
+
           if (key === 'fluffy') {
-            const wag = Math.sin(t * (now < p.hopUntil ? 16 : 6.5)) * 14;
+            const wagSpeed = (now < p.hopUntil || idling) ? 16 : 6.5;
+            const wag = Math.sin(t * wagSpeed) * (idling ? 17 : 14);
+            const headRot = idling ? Math.sin(t * 13) * 5.2 : Math.sin(t * 1.9) * 2.4;
             p.tail.setAttribute('transform', `translate(20, -14) rotate(${wag.toFixed(1)})`);
-            p.head.setAttribute('transform', `translate(0, -45) rotate(${(Math.sin(t * 1.9) * 2.4).toFixed(2)})`);
+            p.head.setAttribute('transform', `translate(0, -45) rotate(${headRot.toFixed(2)})`);
           } else if (key === 'chewy') {
-            const wag = Math.sin(t * (now < p.hopUntil ? 17 : 7.2) + 1) * 16;
+            const wagSpeed = (now < p.hopUntil || idling) ? 18 : 7.2;
+            const wag = Math.sin(t * wagSpeed + 1) * (idling ? 20 : 16);
+            const lookAtFlower = (currentZone === 2 && !p.traveling) ? -5.5 : 0;
+            const headRot = lookAtFlower + Math.sin(t * 2.1 + 1.2) * 2.4;
             p.tail.setAttribute('transform', `translate(19, -12) rotate(${wag.toFixed(1)})`);
-            p.head.setAttribute('transform', `translate(0, -46) rotate(${(Math.sin(t * 2.1 + 1.2) * 2.4).toFixed(2)})`);
+            p.head.setAttribute('transform', `translate(0, -46) rotate(${headRot.toFixed(2)})`);
           } else if (key === 'mango') {
-            const flap = (p.traveling || now < p.hopUntil) ? Math.sin(t * 24) * 26 : Math.sin(t * 2.4) * 4;
+            let flap = Math.sin(t * 2.4) * 4;
+            if (p.traveling || now < p.hopUntil) flap = Math.sin(t * 24) * 26;
+            else if (idling) flap = Math.sin(t * 22) * 17;
             p.wing.setAttribute('transform', `translate(-8, -17) rotate(${flap.toFixed(1)})`);
-            const tilt = now < p.hopUntil ? Math.sin(t * 10) * 6 : Math.sin(t * 1.6) * 2;
+            const tilt = (now < p.hopUntil || idling) ? Math.sin(t * 10) * 6.5 : Math.sin(t * 1.6) * 2;
             p.head.setAttribute('transform', `rotate(${tilt.toFixed(1)} 6 -28)`);
           }
 
-          // Locked-in blinking
           if (t >= p.nextBlink) {
             p.blinkEnd = t + 0.14;
             p.nextBlink = t + 3.2 + Math.random() * 2.8;
@@ -2822,7 +2685,6 @@
             p.eyes[e].setAttribute('transform', `scale(1, ${eyeScaleY})`);
           }
 
-          // Independent pet bubble lifecycle
           if (p.bubble.classList.contains('show')) {
             if (now > p.bubbleUntil) {
               p.bubble.classList.remove('show');
@@ -2832,10 +2694,8 @@
           }
         });
 
-        // Keep anchored card rock-solid if resizing or gliding
         if (activeCard) positionAnchoredCard();
 
-        // 11. Ambient particles canvas (Pollen -> Fireflies -> Snow)
         fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
         snowWind *= 0.96;
 
@@ -2875,7 +2735,6 @@
           fxCtx.fill();
         }
 
-        // Extra user-woken fireflies in Zone 5
         if (currentZone === 4) {
           for (let i = 0; i < extraFireflies.length; i++) {
             const ff = extraFireflies[i];
@@ -2890,7 +2749,6 @@
           }
         }
 
-        // Burst sparkles
         for (let i = burstParticles.length - 1; i >= 0; i--) {
           const bp = burstParticles[i];
           bp.x += bp.vx * dt;
