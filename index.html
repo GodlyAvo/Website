@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" id="themeColorMeta" content="#D8D2F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta id="themeColorMeta" name="theme-color" content="#D8D2F2" />
   <title>For Amarita | A Little World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,26 +39,38 @@
     html, body {
       width: 100%;
       height: 100%;
-      min-height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
       background-color: #D8D2F2;
       font-family: var(--font-body);
       color: var(--ink);
       touch-action: manipulation;
     }
 
-    /* Full-viewport continuous world stage (edge-to-edge on iPhone/mobile) */
+    body {
+      background-color: #B9D8B4;
+    }
+
+    /* Full-viewport continuous world stage */
     #stage {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
-      min-height: 100lvh;
       overflow: hidden;
     }
+
+    /* 2px solid edge strips so iOS Safari samples the sky at top and grass/snow at bottom */
+    #topEdgeTint, #botEdgeTint {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 2px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    #topEdgeTint { top: 0; background-color: #D8D2F2; }
+    #botEdgeTint { bottom: 0; background-color: #B9D8B4; }
 
     #worldSvg {
       position: absolute;
@@ -82,12 +94,12 @@
       inset: 0;
       pointer-events: none;
       z-index: 9;
-      background: radial-gradient(ellipse at center, transparent 58%, rgba(91, 68, 62, 0.14) 100%);
+      background: radial-gradient(ellipse at center, transparent 68%, rgba(91, 68, 62, 0.06) 100%);
       transition: background 1.4s ease;
     }
 
     body.night-mode #vignette {
-      background: radial-gradient(ellipse at center, transparent 58%, rgba(16, 17, 36, 0.24) 100%);
+      background: radial-gradient(ellipse at center, transparent 64%, rgba(16, 17, 36, 0.16) 100%);
     }
 
     .clickable { cursor: pointer; }
@@ -1193,8 +1205,8 @@
         <!-- ================================================================
              ARTICULATED CHARACTERS: FLUFFY, CHEWY & MANGO
              ================================================================ -->
-        <!-- FLUFFY (Exact close-up look: full scale, clear head-to-heart spacing, 3-tuft wavy ears) -->
-        <g id="charFluffy" class="clickable" transform="translate(360, 560)">
+        <!-- FLUFFY -->
+        <g id="charFluffy" class="clickable" transform="translate(360, 565)">
           <g class="hover-glow" transform="translate(0, 5) scale(1.12) translate(0, -5)">
             <circle cx="0" cy="-30" r="50" fill="transparent" stroke="none" />
             <ellipse cx="0" cy="5" rx="25" ry="6.5" fill="#5B443E" opacity="0.14" />
@@ -1206,7 +1218,7 @@
               <!-- Fluffy Body -->
               <path d="M-16 -26 L 16 -26 C 21 -15, 22 -3, 19 2 L -19 2 C -22 -3, -21 -15, -16 -26 Z" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
               <ellipse cx="0" cy="-20" rx="11" ry="7.5" fill="#FFFBF2" />
-              <!-- Big Glossy Pink Heart (fully clear below chin) -->
+              <!-- Big Glossy Pink Heart -->
               <path d="M0 2 C -15 -7, -17 -20, -7 -21 C -2.5 -21.5, 0 -18, 0 -15.5 C 0 -18, 2.5 -21.5, 7 -21 C 17 -20, 15 -7, 0 2 Z" fill="#F56A8B" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
               <ellipse cx="-6.5" cy="-15" rx="3.4" ry="2" transform="rotate(-28 -6.5 -15)" fill="#FFB8C9" opacity="0.88" />
               <!-- Hugging Paws & Bottom Feet -->
@@ -1214,7 +1226,7 @@
               <ellipse cx="10" cy="-6.5" rx="6.2" ry="4.4" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="-10" cy="3" rx="7" ry="4.6" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="10" cy="3" rx="7" ry="4.6" fill="#FCE4BC" stroke="#5B443E" stroke-width="2.3" />
-              <!-- Head Group (lifted cleanly to y = -45 so heart & chest never get covered) -->
+              <!-- Head Group (lifted cleanly to y = -45) -->
               <g id="fluffyHead" transform="translate(0, -45)">
                 <!-- Big Fluffy 3-Scallop Wavy Ears -->
                 <path d="M-17 -10 C -30 -14, -37 0, -37 6 C -42 8, -41 14, -35 15 C -38 22, -30 26, -24 22 C -21 26, -15 22, -16 11 Z" fill="#F9DBA8" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
@@ -1250,8 +1262,8 @@
           </g>
         </g>
 
-        <!-- CHEWY (Exact close-up look: full scale, clear blue collar, glossy red heart, honey ears) -->
-        <g id="charChewy" class="clickable" transform="translate(640, 560)">
+        <!-- CHEWY -->
+        <g id="charChewy" class="clickable" transform="translate(640, 565)">
           <g class="hover-glow" transform="translate(0, 5) scale(1.12) translate(0, -5)">
             <circle cx="0" cy="-30" r="50" fill="transparent" stroke="none" />
             <ellipse cx="0" cy="5" rx="25" ry="6.5" fill="#5B443E" opacity="0.14" />
@@ -1262,11 +1274,11 @@
               </g>
               <!-- Plump Oval Body -->
               <ellipse cx="0" cy="-11" rx="20.5" ry="18.5" fill="#F1A74B" stroke="#5B443E" stroke-width="2.5" />
-              <!-- Rounded Slate-Blue Collar (100% visible below chin) -->
+              <!-- Rounded Slate-Blue Collar -->
               <path d="M-17 -25 Q 0 -17.5 17 -25" fill="none" stroke="#5B85A8" stroke-width="8.5" stroke-linecap="round" />
               <path d="M-16.5 -25 Q 0 -17.5 16.5 -25" fill="none" stroke="#5B443E" stroke-width="2.1" stroke-linecap="round" />
               <circle id="chewyHolidayCharm" cx="0" cy="-17" r="3.4" fill="#FFE066" stroke="#5B443E" stroke-width="1.4" opacity="0" />
-              <!-- Big Glossy Coral-Red Heart (fully clear below collar) -->
+              <!-- Big Glossy Coral-Red Heart -->
               <path d="M0 2 C -15 -7, -17 -19.5, -7 -20.5 C -2.5 -21, 0 -17.5, 0 -15 C 0 -17.5, 2.5 -21, 7 -20.5 C 17 -19.5, 15 -7, 0 2 Z" fill="#E84D35" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
               <ellipse cx="-6.8" cy="-14.8" rx="3.4" ry="2.1" transform="rotate(-28 -6.8 -14.8)" fill="#F79B8B" opacity="0.88" />
               <circle cx="-6.6" cy="-10.3" r="1.7" fill="#F79B8B" opacity="0.85" />
@@ -1275,7 +1287,7 @@
               <ellipse cx="10" cy="-6" rx="6.2" ry="4.4" fill="#FDE9C4" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="-10" cy="3" rx="7" ry="4.6" fill="#FDE9C4" stroke="#5B443E" stroke-width="2.3" />
               <ellipse cx="10" cy="3" rx="7" ry="4.6" fill="#FDE9C4" stroke="#5B443E" stroke-width="2.3" />
-              <!-- Head Group (lifted cleanly to y = -46 so collar & heart show clearly) -->
+              <!-- Head Group (lifted cleanly to y = -46) -->
               <g id="chewyHead" transform="translate(0, -46)">
                 <!-- Soft Rounded Caramel-Orange Folded Ears -->
                 <path d="M-17 -11 C -31 -12, -36 0, -32 11 C -29 17, -20 15, -18 6 Z" fill="#DE8B2C" stroke="#5B443E" stroke-width="2.5" stroke-linejoin="round" />
@@ -1326,7 +1338,7 @@
               <g id="mangoHead">
                 <circle cx="6" cy="-28" r="14.5" fill="#FF8C3B" stroke="#FFF4D8" stroke-width="3.2" />
                 <ellipse cx="1" cy="-22" rx="4.5" ry="2.8" fill="#FF6B4A" opacity="0.55" />
-                <!-- Gentle Eye with Soft Cream Highlight (no harsh target ring) -->
+                <!-- Gentle Eye with Soft Cream Highlight -->
                 <g transform="translate(8, -30)"><g id="mangoEye" transform="scale(1, 1)"><circle cx="0" cy="0" r="4.2" fill="#FFF7E8" /><circle cx="0.2" cy="0" r="2.8" fill="#3B2B28" /><circle cx="-0.8" cy="-1" r="1.1" fill="#FFFFFF" /></g></g>
                 <!-- Curved Charcoal Parrot Beak -->
                 <path d="M16 -28 C 24 -27, 25 -20, 19 -17 C 17 -20, 16 -22, 14 -23 Z" fill="#524A4C" stroke="#3B2B28" stroke-width="1.7" stroke-linejoin="round" />
@@ -1354,6 +1366,10 @@
     <canvas id="fxCanvas"></canvas>
     <div id="vignette"></div>
   </div>
+
+  <!-- Solid edge samplers for iOS Safari top & bottom chrome tinting -->
+  <div id="topEdgeTint" aria-hidden="true"></div>
+  <div id="botEdgeTint" aria-hidden="true"></div>
 
   <!-- TOP STORY CAPTION -->
   <header id="sceneCaption" aria-live="polite">
@@ -1581,9 +1597,9 @@
          2. DOM REFERENCES & STATE
          ===================================================================== */
       const worldSvg = document.getElementById('worldSvg');
+      const stageEl = document.getElementById('stage');
       const fxCanvas = document.getElementById('fxCanvas');
       const fxCtx = fxCanvas.getContext('2d');
-      const themeColorMeta = document.getElementById('themeColorMeta');
 
       const skyStopTop = document.getElementById('skyStopTop');
       const skyStopMid = document.getElementById('skyStopMid');
@@ -1627,24 +1643,26 @@
 
       const musicBtn = document.getElementById('musicBtn');
       const musicLabel = document.getElementById('musicLabel');
+      const themeColorMeta = document.getElementById('themeColorMeta');
+      const topEdgeTint = document.getElementById('topEdgeTint');
+      const botEdgeTint = document.getElementById('botEdgeTint');
 
-      // Populate subtle background night stars once
-      (() => {
-        const ns = 'http://www.w3.org/2000/svg';
-        for (let i = 0; i < 65; i++) {
-          const c = document.createElementNS(ns, 'circle');
-          c.setAttribute('cx', (1050 + ((i * 137) % 1350)).toFixed(1));
-          c.setAttribute('cy', (30 + ((i * 71) % 340)).toFixed(1));
-          c.setAttribute('r', (1.1 + (i % 3) * 0.75).toFixed(1));
-          c.setAttribute('fill', i % 4 === 0 ? '#FFE9A8' : '#FFFBF6');
-          c.setAttribute('opacity', (0.45 + (i % 5) * 0.11).toFixed(2));
-          ambientStars.appendChild(c);
-        }
-      })();
+      // Populate ambient twilight & night stars
+      const svgNS = 'http://www.w3.org/2000/svg';
+      for (let i = 0; i < 65; i++) {
+        const c = document.createElementNS(svgNS, 'circle');
+        c.setAttribute('cx', (1050 + ((i * 137) % 1350)).toFixed(1));
+        c.setAttribute('cy', (30 + ((i * 71) % 340)).toFixed(1));
+        c.setAttribute('r', (1.1 + (i % 3) * 0.75).toFixed(1));
+        c.setAttribute('fill', i % 4 === 0 ? '#FFE9A8' : '#FFFBF6');
+        c.setAttribute('opacity', (0.45 + (i % 5) * 0.11).toFixed(2));
+        ambientStars.appendChild(c);
+      }
 
       let currentZone = 0;
       let viewW = 1000;
       let viewH = 720;
+      let viewTop = 0;
       let camX = 500;
       let camAnim = { active: false, from: 500, to: 500, start: 0, dur: 2800 };
 
@@ -1652,6 +1670,7 @@
       let pointerNormY = 0;
       let snowWind = 0;
       let lastChromeKey = '';
+      let loopStarted = false;
 
       // Pet state (positions, travel animations, independent bubbles, blinks, hops)
       const pets = {
@@ -1702,7 +1721,7 @@
       let plantedTulipCount = 0;
 
       // Active anchored card state
-      let activeCard = null; // { id, x, y, below, title, body }
+      let activeCard = null; // { id, x, y, below, title, body, isGift }
 
       // Analytical 10-stage tulip bloom state
       const bloom = { active: false, startedOnce: false, startMs: 0, durationMs: 13800, progress: 0 };
@@ -1825,80 +1844,141 @@
       /* =====================================================================
          4. COORDINATE MAPPING, RESPONSIVE VIEWBOX & BROWSER CHROME SYNC
          ===================================================================== */
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function easeOutBack(t) {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+
+      function rgbToHex(r, g, b) {
+        const toHex = (n) => Math.round(clamp(n, 0, 255)).toString(16).padStart(2, '0');
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+      }
+
       function updateViewportMetrics() {
         const w = window.innerWidth || 1000;
-        const h = window.innerHeight || 720;
+        const h = Math.max(window.innerHeight || 720, stageEl ? stageEl.offsetHeight : 0);
         const aspect = w / Math.max(h, 1);
         fxCanvas.width = w;
         fxCanvas.height = h;
 
-        if (aspect < 1.1) {
-          // Portrait mobile: keep 600px width and match exact screen aspect ratio so pets are never sliced off
+        if (aspect < 0.85) {
+          // Portrait mobile: keep 600px horizontal framing so both dogs & props fit cleanly
           viewW = 600;
-          viewH = Math.max(720, Math.round(600 / aspect));
+          viewH = viewW / aspect;
+          viewTop = 395 - viewH * 0.52;
         } else {
           viewH = 720;
-          viewW = Math.min(1260, Math.max(920, Math.round(720 * aspect)));
+          viewW = clamp(720 * aspect, 780, 1340);
+          viewTop = 0;
         }
-        applyCameraViewBox();
-        repositionAnchoredCard();
+        applyViewBox();
       }
 
-      function applyCameraViewBox() {
-        const vx = camX - viewW / 2;
-        const vy = 415 - viewH * 0.56;
-        worldSvg.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${viewW} ${viewH}`);
+      function applyViewBox() {
+        const left = camX - viewW / 2;
+        worldSvg.setAttribute('viewBox', `${left.toFixed(2)} ${viewTop.toFixed(2)} ${viewW.toFixed(2)} ${viewH.toFixed(2)}`);
       }
 
       function worldToScreen(wx, wy) {
         const rect = worldSvg.getBoundingClientRect();
-        const vx = camX - viewW / 2;
-        const vy = 415 - viewH * 0.56;
-        const scale = Math.max(rect.width / viewW, rect.height / viewH);
-        const offsetX = (rect.width - viewW * scale) / 2;
-        const offsetY = (rect.height - viewH * scale) / 2;
+        const scaleX = rect.width / viewW;
+        const scaleY = rect.height / viewH;
+        const scale = Math.max(scaleX, scaleY);
+        const renderW = viewW * scale;
+        const renderH = viewH * scale;
+        const offsetX = rect.left + (rect.width - renderW) / 2;
+        const offsetY = rect.top + (rect.height - renderH) / 2;
+        const left = camX - viewW / 2;
         return {
-          x: rect.left + offsetX + (wx - vx) * scale,
-          y: rect.top + offsetY + (wy - vy) * scale
+          x: offsetX + (wx - left) * scale,
+          y: offsetY + (wy - viewTop) * scale
         };
       }
 
-      function screenToWorld(sx, sy) {
+      function screenToWorld(clientX, clientY) {
         const rect = worldSvg.getBoundingClientRect();
-        const vx = camX - viewW / 2;
-        const vy = 415 - viewH * 0.56;
-        const scale = Math.max(rect.width / viewW, rect.height / viewH);
-        const offsetX = (rect.width - viewW * scale) / 2;
-        const offsetY = (rect.height - viewH * scale) / 2;
+        const scaleX = rect.width / viewW;
+        const scaleY = rect.height / viewH;
+        const scale = Math.max(scaleX, scaleY);
+        const renderW = viewW * scale;
+        const renderH = viewH * scale;
+        const offsetX = rect.left + (rect.width - renderW) / 2;
+        const offsetY = rect.top + (rect.height - renderH) / 2;
+        const left = camX - viewW / 2;
         return {
-          x: vx + (sx - rect.left - offsetX) / scale,
-          y: vy + (sy - rect.top - offsetY) / scale
+          x: left + (clientX - offsetX) / scale,
+          y: viewTop + (clientY - offsetY) / scale
         };
       }
 
-      function syncBrowserChrome(topHex) {
-        if (topHex === lastChromeKey) return;
-        lastChromeKey = topHex;
+      function syncBrowserChrome(topHex, isSnow) {
+        const botHex = isSnow ? '#F5F6F7' : '#B9D8B4';
+        const key = `${topHex}|${botHex}`;
+        if (key === lastChromeKey) return;
+        lastChromeKey = key;
         if (themeColorMeta) themeColorMeta.setAttribute('content', topHex);
         document.documentElement.style.backgroundColor = topHex;
-        document.body.style.backgroundColor = topHex;
+        document.body.style.backgroundColor = botHex;
+        if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
+        if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
+      }
+
+      window.addEventListener('resize', updateViewportMetrics);
+      updateViewportMetrics();
+
+      /* =====================================================================
+         5. AMBIENT PARTICLES & BURST EFFECTS (POLLEN, FIREFLIES & SNOW)
+         ===================================================================== */
+      const ambientParticles = [];
+      const burstParticles = [];
+      const extraFireflies = [];
+
+      for (let i = 0; i < 64; i++) {
+        ambientParticles.push({
+          x: Math.random() * 1400,
+          y: Math.random() * 900,
+          r: 1.4 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 14,
+          vy: 10 + Math.random() * 24,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function spawnBurst(worldX, worldY, count = 16, colors = ['#FFE69A', '#F6C6D4', '#FFFBF6']) {
+        const pt = worldToScreen(worldX, worldY);
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const spd = 40 + Math.random() * 95;
+          burstParticles.push({
+            x: pt.x,
+            y: pt.y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 24,
+            r: 2 + Math.random() * 3.2,
+            life: 1,
+            decay: 0.9 + Math.random() * 0.7,
+            color: colors[i % colors.length]
+          });
+        }
       }
 
       /* =====================================================================
-         5. ANCHORED DISCOVERY CARDS & INDEPENDENT PET BUBBLES
+         6. ANCHORED DISCOVERY CARDS & INDEPENDENT PET SPEECH BUBBLES
          ===================================================================== */
-      function showAnchoredCard(id, wx, wy, title, body, below = false) {
-        if (activeCard && activeCard.id === id) {
+      function openAnchoredCard(config) {
+        if (activeCard && activeCard.id === config.id) {
           closeAnchoredCard();
-          return false;
+          return;
         }
-        activeCard = { id, x: wx, y: wy, below, title, body };
-        anchoredTitle.textContent = title;
-        anchoredBody.textContent = body;
-        anchoredBubble.classList.toggle('below', below);
+        activeCard = { ...config };
+        anchoredTitle.textContent = config.title || '';
+        anchoredBody.textContent = config.body || '';
         anchoredBubble.classList.add('open');
-        repositionAnchoredCard();
-        return true;
+        positionAnchoredCard();
       }
 
       function closeAnchoredCard() {
@@ -1906,27 +1986,28 @@
         anchoredBubble.classList.remove('open');
       }
 
-      function repositionAnchoredCard() {
+      function positionAnchoredCard() {
         if (!activeCard) return;
-        const pt = worldToScreen(activeCard.x, activeCard.y);
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const bw = anchoredBubble.offsetWidth || 280;
-        const bh = anchoredBubble.offsetHeight || 120;
-        const pad = 12;
+        const isMobile = window.innerWidth <= 640;
+        let anchorX = activeCard.x;
+        let anchorY = activeCard.y;
+        let placeBelow = Boolean(activeCard.below);
 
-        const clampedX = Math.max(bw / 2 + pad, Math.min(w - bw / 2 - pad, pt.x));
-        let clampedY = pt.y;
-        if (activeCard.below) {
-          clampedY = Math.min(h - bh - 122, Math.max(120, pt.y + 12));
-        } else {
-          clampedY = Math.max(bh + 128, Math.min(h - 125, pt.y - 12));
+        // On narrow phones, dock Zone 6 gift cards cleanly in the open snow below the box
+        if (activeCard.isGift && isMobile) {
+          placeBelow = true;
+          anchorY = 576;
         }
 
-        anchoredBubble.style.left = `${clampedX.toFixed(1)}px`;
-        anchoredBubble.style.top = `${clampedY.toFixed(1)}px`;
+        const pt = worldToScreen(anchorX, anchorY);
+        const cardW = anchoredBubble.offsetWidth || 280;
+        const margin = 12;
+        const clampedX = clamp(pt.x, cardW / 2 + margin, window.innerWidth - cardW / 2 - margin);
+        const arrowOffset = clamp(pt.x - clampedX + cardW / 2, 22, cardW - 22);
 
-        const arrowOffset = Math.max(20, Math.min(bw - 20, bw / 2 + (pt.x - clampedX)));
+        anchoredBubble.classList.toggle('below', placeBelow);
+        anchoredBubble.style.left = `${clampedX.toFixed(1)}px`;
+        anchoredBubble.style.top = `${(placeBelow ? pt.y + 10 : pt.y - 12).toFixed(1)}px`;
         anchoredArrow.style.left = `${arrowOffset.toFixed(1)}px`;
       }
 
@@ -1935,564 +2016,540 @@
         closeAnchoredCard();
       });
 
-      function showPetBubble(petKey, text, durationMs = 4200) {
-        const p = pets[petKey];
+      function showPetBubble(key, text, durationMs = 3600) {
+        const p = pets[key];
         if (!p) return;
         p.bubble.textContent = text;
-        p.bubble.classList.add('show');
         p.bubbleUntil = performance.now() + durationMs;
-        p.hopUntil = performance.now() + 650;
+        p.bubble.classList.add('show');
+        positionPetBubble(key);
       }
 
-      function updatePetBubbles(nowMs) {
-        const w = window.innerWidth;
-        Object.keys(pets).forEach((k) => {
-          const p = pets[k];
-          if (nowMs < p.bubbleUntil) {
-            const offsetY = k === 'mango' ? -58 : -78;
-            const pt = worldToScreen(p.x, p.y + offsetY);
-            const bw = p.bubble.offsetWidth || 130;
-            const clampedX = Math.max(bw / 2 + 8, Math.min(w - bw / 2 - 8, pt.x));
-            p.bubble.style.left = `${clampedX.toFixed(1)}px`;
-            p.bubble.style.top = `${Math.max(96, pt.y).toFixed(1)}px`;
-          } else {
-            p.bubble.classList.remove('show');
-          }
-        });
+      function positionPetBubble(key) {
+        const p = pets[key];
+        if (!p || !p.bubble.classList.contains('show')) return;
+        const headLift = key === 'mango' ? 58 : 78;
+        const pt = worldToScreen(p.x, p.y - headLift);
+        const bw = p.bubble.offsetWidth || 140;
+        const clampedX = clamp(pt.x, bw / 2 + 10, window.innerWidth - bw / 2 - 10);
+        const clampedY = Math.max(70, pt.y);
+        p.bubble.style.left = `${clampedX.toFixed(1)}px`;
+        p.bubble.style.top = `${clampedY.toFixed(1)}px`;
       }
 
       /* =====================================================================
-         6. STORY NAVIGATION & SLOW CINEMATIC TRANSITIONS (2.8s)
+         7. STORY NAVIGATION, CAPTION TRANSITIONS & PET TRAVEL
          ===================================================================== */
-      function easeInOutCubic(t) {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      function updateHintForZone(idx) {
-        if (idx === 3) {
-          hintPill.textContent = discoveredZ4.size >= 5 ? 'All 5 discovered ✨' : `${discoveredZ4.size} / 5 discovered`;
-        } else if (idx === 4) {
-          hintPill.textContent = discoveredWishes.size >= 5 ? 'All 5 wishes found ✨' : `${discoveredWishes.size} / 5 wishes found`;
-        } else {
-          hintPill.textContent = STORIES[idx].hint;
-        }
-      }
-
-      function goToZone(idx, instant = false) {
-        const clamped = Math.max(0, Math.min(STORIES.length - 1, idx));
-        const changed = clamped !== currentZone;
-        currentZone = clamped;
-        closeAnchoredCard();
-
-        const targetCam = ZONE_CENTERS[clamped];
-        const now = performance.now();
-
-        if (instant) {
-          camX = targetCam;
-          camAnim.active = false;
-        } else if (changed) {
-          camAnim = { active: true, from: camX, to: targetCam, start: now, dur: 2800 };
-        }
-
-        // Staggered natural pet travel
-        const tgt = PET_TARGETS[clamped];
-        const schedulePet = (key, delay, dur) => {
-          const p = pets[key];
-          if (instant) {
-            p.x = tgt[key][0]; p.y = tgt[key][1];
-            p.traveling = false;
-          } else if (changed) {
-            p.fromX = p.x; p.fromY = p.y;
-            p.toX = tgt[key][0]; p.toY = tgt[key][1];
-            p.travelStart = now + delay;
-            p.travelDur = dur;
-            p.traveling = true;
-          }
-        };
-        schedulePet('mango', 0, 2800);
-        schedulePet('chewy', 120, 2900);
-        schedulePet('fluffy', 220, 3000);
-
-        // Holiday accessories in Zone 6
-        const isHoliday = clamped === 5;
-        document.getElementById('fluffyHolidayBow').setAttribute('opacity', isHoliday ? '1' : '0');
-        document.getElementById('chewyHolidayCharm').setAttribute('opacity', isHoliday ? '1' : '0');
-        document.getElementById('mangoHolidayBerry').setAttribute('opacity', isHoliday ? '1' : '0');
-
-        // Night mode styling
-        document.body.classList.toggle('night-mode', STORIES[clamped].night);
-
-        // Update top story caption with gentle staggered reveal
-        storyTitle.textContent = STORIES[clamped].title;
+      function renderStoryCaption(zoneIdx) {
+        const st = STORIES[zoneIdx];
+        document.body.classList.toggle('night-mode', st.night);
+        storyTitle.textContent = st.title;
         storyLines.innerHTML = '';
-        STORIES[clamped].lines.forEach((line, i) => {
+        st.lines.forEach((txt, idx) => {
           const p = document.createElement('p');
           p.className = 'story-line';
-          p.textContent = line;
+          p.textContent = txt;
           storyLines.appendChild(p);
-          setTimeout(() => p.classList.add('visible'), 120 + i * 380);
+          setTimeout(() => p.classList.add('visible'), 120 + idx * 240);
         });
 
-        // Zone-specific action pills
-        bloomProgressWrap.classList.toggle('visible', clamped === 2);
-        replayBloomBtn.classList.toggle('visible', clamped === 2);
-        openLetterBtn.classList.toggle('visible', clamped === 5);
-        walkAgainBtn.classList.toggle('visible', clamped === 5);
+        updateHintBar(zoneIdx);
+        prevBtn.disabled = zoneIdx === 0;
+        nextBtn.disabled = zoneIdx === STORIES.length - 1;
+        navDots.forEach((d, idx) => d.classList.toggle('active', idx === zoneIdx));
 
-        updateHintForZone(clamped);
+        // Holiday accessories in Zone 6
+        const showHoliday = zoneIdx === 5 ? '1' : '0';
+        document.getElementById('fluffyHolidayBow').setAttribute('opacity', showHoliday);
+        document.getElementById('chewyHolidayCharm').setAttribute('opacity', showHoliday);
+        document.getElementById('mangoHolidayBerry').setAttribute('opacity', showHoliday);
+      }
 
-        prevBtn.disabled = clamped === 0;
-        nextBtn.disabled = clamped === STORIES.length - 1;
-        navDots.forEach((d, i) => d.classList.toggle('active', i === clamped));
+      function updateHintBar(zoneIdx = currentZone) {
+        bloomProgressWrap.classList.toggle('visible', zoneIdx === 2);
+        replayBloomBtn.classList.toggle('visible', zoneIdx === 2);
+        openLetterBtn.classList.toggle('visible', zoneIdx === 5);
+        walkAgainBtn.classList.toggle('visible', zoneIdx === 5);
 
-        // Automatically start the 10-stage concrete tulip bloom on entering Zone 3
-        if (clamped === 2) {
-          startTulipBloom();
+        if (zoneIdx === 3) {
+          hintPill.textContent = discoveredZ4.size >= 5
+            ? 'All 5 discovered \u2728'
+            : `${discoveredZ4.size} / 5 discovered`;
+        } else if (zoneIdx === 4) {
+          hintPill.textContent = discoveredWishes.size >= 5
+            ? 'All 5 wishes found \u2728'
+            : `${discoveredWishes.size} / 5 wishes found`;
+        } else {
+          hintPill.textContent = STORIES[zoneIdx].hint;
         }
       }
 
-      prevBtn.addEventListener('click', () => { playChime([440, 392], 0.05); goToZone(currentZone - 1); });
-      nextBtn.addEventListener('click', () => { playChime([440, 523.25], 0.05); goToZone(currentZone + 1); });
-      navDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const z = parseInt(dot.dataset.zone, 10);
-          if (z !== currentZone) {
-            playChime([440, 523.25], 0.05);
-            goToZone(z);
+      function goToZone(zoneIdx, instant = false) {
+        const clamped = clamp(zoneIdx, 0, ZONE_CENTERS.length - 1);
+        const now = performance.now();
+        closeAnchoredCard();
+
+        currentZone = clamped;
+        const targetX = ZONE_CENTERS[clamped];
+
+        if (instant) {
+          camX = targetX;
+          camAnim.active = false;
+        } else {
+          camAnim = { active: true, from: camX, to: targetX, start: now, dur: 2800 };
+        }
+
+        // Staggered pet travel to their new zone spots
+        const targets = PET_TARGETS[clamped];
+        const delays = { fluffy: 0, chewy: 140, mango: 240 };
+        Object.keys(pets).forEach((k) => {
+          const p = pets[k];
+          const [tx, ty] = targets[k];
+          if (instant) {
+            p.x = p.fromX = p.toX = tx;
+            p.y = p.fromY = p.toY = ty;
+            p.traveling = false;
+          } else {
+            p.fromX = p.x;
+            p.fromY = p.y;
+            p.toX = tx;
+            p.toY = ty;
+            p.travelStart = now + delays[k];
+            p.travelDur = 2850;
+            p.traveling = true;
           }
         });
-      });
 
-      window.addEventListener('keydown', (e) => {
-        if (letterOverlay.classList.contains('open')) {
-          if (e.key === 'Escape') closeLetterModal();
-          return;
+        renderStoryCaption(clamped);
+
+        if (clamped === 2 && !bloom.startedOnce) {
+          startTulipBloom(now + 950);
         }
-        if (e.key === 'ArrowRight') goToZone(currentZone + 1);
-        else if (e.key === 'ArrowLeft') goToZone(currentZone - 1);
-        else if (e.key === 'Escape') closeAnchoredCard();
+      }
+
+      prevBtn.addEventListener('click', (e) => { e.stopPropagation(); goToZone(currentZone - 1); });
+      nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goToZone(currentZone + 1); });
+      navDots.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToZone(parseInt(btn.dataset.zone, 10));
+        });
       });
-
-      // Clean horizontal touch swipe (disabled while letter modal is open)
-      let swipeStartX = 0, swipeStartY = 0, swiping = false;
-      window.addEventListener('touchstart', (e) => {
-        if (letterOverlay.classList.contains('open') || e.touches.length !== 1) return;
-        swipeStartX = e.touches[0].clientX;
-        swipeStartY = e.touches[0].clientY;
-        swiping = true;
-      }, { passive: true });
-
-      window.addEventListener('touchend', (e) => {
-        if (!swiping || letterOverlay.classList.contains('open')) return;
-        swiping = false;
-        const dx = e.changedTouches[0].clientX - swipeStartX;
-        const dy = e.changedTouches[0].clientY - swipeStartY;
-        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.45) {
-          if (dx < 0 && currentZone < STORIES.length - 1) goToZone(currentZone + 1);
-          else if (dx > 0 && currentZone > 0) goToZone(currentZone - 1);
-        }
-      }, { passive: true });
 
       /* =====================================================================
-         7. ANALYTICAL 10-STAGE CONCRETE TULIP BLOOM (ZONE 3)
+         8. 10-STAGE ANALYTICAL BEZIER CONCRETE TULIP BLOOM (ZONE 3)
          ===================================================================== */
-      const tulipEls = {
-        sunbeam: document.getElementById('tulipSunbeam'),
-        shadow: document.getElementById('tulipShadow'),
-        seed: document.getElementById('tulipSeedGroup'),
-        crackMain: document.getElementById('crackMain'),
-        crackL: document.getElementById('crackBranchL'),
-        crackR: document.getElementById('crackBranchR'),
-        pebbles: document.getElementById('crackPebbles'),
-        p1: document.getElementById('pebble1'),
-        p2: document.getElementById('pebble2'),
-        p3: document.getElementById('pebble3'),
-        sprout: document.getElementById('sproutGroup'),
-        sway: document.getElementById('tulipSwayGroup'),
-        stem: document.getElementById('tulipStem'),
-        leafL: document.getElementById('tulipLeafL'),
-        leafR: document.getElementById('tulipLeafR'),
-        head: document.getElementById('tulipHead'),
-        halo: document.getElementById('tulipHalo'),
-        bud: document.getElementById('tulipBud'),
-        backL: document.getElementById('petalBackL'),
-        backR: document.getElementById('petalBackR'),
-        heart: document.getElementById('tulipHeart'),
-        outerL: document.getElementById('petalOuterL'),
-        outerR: document.getElementById('petalOuterR'),
-        center: document.getElementById('petalCenter'),
-        dew: document.getElementById('tulipDew'),
-        visitor: document.getElementById('tulipVisitorBfly'),
-        visitorInner: document.getElementById('tulipVisitorInner')
-      };
+      const elTulipSunbeam = document.getElementById('tulipSunbeam');
+      const elTulipShadow = document.getElementById('tulipShadow');
+      const elTulipSeed = document.getElementById('tulipSeedGroup');
+      const elCrackMain = document.getElementById('crackMain');
+      const elCrackL = document.getElementById('crackBranchL');
+      const elCrackR = document.getElementById('crackBranchR');
+      const elPebbles = document.getElementById('crackPebbles');
+      const elSprout = document.getElementById('sproutGroup');
+      const elTulipSway = document.getElementById('tulipSwayGroup');
+      const elTulipStem = document.getElementById('tulipStem');
+      const elLeafL = document.getElementById('tulipLeafL');
+      const elLeafR = document.getElementById('tulipLeafR');
+      const elTulipHead = document.getElementById('tulipHead');
+      const elTulipHalo = document.getElementById('tulipHalo');
+      const elPetalBackL = document.getElementById('petalBackL');
+      const elPetalBackR = document.getElementById('petalBackR');
+      const elTulipHeart = document.getElementById('tulipHeart');
+      const elPetalOuterL = document.getElementById('petalOuterL');
+      const elPetalOuterR = document.getElementById('petalOuterR');
+      const elPetalCenter = document.getElementById('petalCenter');
+      const elTulipBud = document.getElementById('tulipBud');
+      const elVisitor = document.getElementById('tulipVisitorBfly');
+      const elVisitorInner = document.getElementById('tulipVisitorInner');
 
-      const STEM_P0 = { x: 0, y: 26 };
-      const STEM_P1 = { x: -16, y: -72 };
-      const STEM_P2 = { x: 4, y: -158 };
+      const BLOOM_STAGES = [
+        [0.08, 'Still concrete'],
+        [0.18, 'A quiet spark beneath'],
+        [0.30, 'Finding a crack'],
+        [0.42, 'First tender sprout'],
+        [0.56, 'Reaching for the light'],
+        [0.68, 'Leaves unfurling'],
+        [0.80, 'A soft bud forms'],
+        [0.92, 'Petals opening'],
+        [1.01, 'In full bloom']
+      ];
 
-      function quadPt(p0, p1, p2, t) {
-        const u = 1 - t;
-        return {
-          x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
-          y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
-        };
-      }
-
-      function quadSubPath(p0, p1, p2, t) {
-        const q0 = { x: p0.x + (p1.x - p0.x) * t, y: p0.y + (p1.y - p0.y) * t };
-        const tip = quadPt(p0, p1, p2, t);
-        return `M${p0.x.toFixed(1)} ${p0.y.toFixed(1)} Q ${q0.x.toFixed(1)} ${q0.y.toFixed(1)} ${tip.x.toFixed(1)} ${tip.y.toFixed(1)}`;
-      }
-
-      function seg(v, a, b) {
-        return Math.max(0, Math.min(1, (v - a) / (b - a)));
-      }
-
-      function startTulipBloom() {
+      function startTulipBloom(startAt = performance.now()) {
         bloom.active = true;
         bloom.startedOnce = true;
-        bloom.startMs = performance.now();
+        bloom.startMs = startAt;
         bloom.progress = 0;
+        renderTulipBloom(0, startAt * 0.001);
+      }
+
+      function renderTulipBloom(p, tSec) {
+        // Stage label & progress bar
+        bloomBarFill.style.width = `${(p * 100).toFixed(1)}%`;
+        for (let i = 0; i < BLOOM_STAGES.length; i++) {
+          if (p <= BLOOM_STAGES[i][0]) {
+            bloomStageLabel.textContent = BLOOM_STAGES[i][1];
+            break;
+          }
+        }
+
+        // 1. Sunbeam & ground shadow
+        const sunP = clamp((p - 0.04) / 0.35, 0, 1);
+        elTulipSunbeam.setAttribute('opacity', (sunP * 0.78).toFixed(3));
+        elTulipShadow.setAttribute('rx', lerp(8, 34, p).toFixed(1));
+
+        // 2. Subsurface glowing seed
+        const seedIn = clamp(p / 0.14, 0, 1);
+        const seedOut = clamp((p - 0.28) / 0.14, 0, 1);
+        elTulipSeed.setAttribute('opacity', (seedIn * (1 - seedOut)).toFixed(3));
+
+        // 3. Concrete crack & pebbles
+        const crackP = clamp((p - 0.14) / 0.18, 0, 1);
+        const cLen = 34 * crackP;
+        elCrackMain.setAttribute('d', `M ${(-cLen).toFixed(1)} 28 L ${(-cLen * 0.35).toFixed(1)} 24 L ${(cLen * 0.35).toFixed(1)} 27 L ${cLen.toFixed(1)} 25`);
+        elCrackL.setAttribute('d', `M ${(-cLen * 0.35).toFixed(1)} 24 L ${(-cLen * 0.72).toFixed(1)} ${(24 + 10 * crackP).toFixed(1)}`);
+        elCrackR.setAttribute('d', `M ${(cLen * 0.35).toFixed(1)} 27 L ${(cLen * 0.78).toFixed(1)} ${(27 + 9 * crackP).toFixed(1)}`);
+        elPebbles.setAttribute('opacity', clamp((p - 0.18) / 0.14, 0, 1).toFixed(3));
+
+        // 4. First tender sprout
+        const sproutIn = clamp((p - 0.26) / 0.16, 0, 1);
+        const sproutS = easeOutBack(sproutIn);
+        elSprout.setAttribute('transform', `translate(0, 26) scale(${sproutS.toFixed(3)})`);
+
+        // 5. Analytical Quadratic Bezier stem & exact tip tracking
+        const stemP = easeInOutCubic(clamp((p - 0.36) / 0.30, 0, 1));
+        const tipX = 14 * stemP;
+        const tipY = 26 - 196 * stemP;
+        const ctrlX = -16 * stemP;
+        const ctrlY = 26 - 98 * stemP;
+        elTulipStem.setAttribute('d', `M 0 26 Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`);
+
+        // Tangent angle at t=1 for quadratic Bezier: P2 - P1
+        const dx = tipX - ctrlX;
+        const dy = tipY - ctrlY;
+        const tipAngle = stemP > 0.02 ? (Math.atan2(dy, dx) * 180 / Math.PI + 90) * 0.45 : 0;
+        elTulipHead.setAttribute('transform', `translate(${tipX.toFixed(1)}, ${tipY.toFixed(1)}) rotate(${tipAngle.toFixed(2)})`);
+
+        // 6. Embracing tulip leaves
+        const leafLP = easeOutBack(clamp((p - 0.50) / 0.20, 0, 1));
+        const leafRP = easeOutBack(clamp((p - 0.56) / 0.20, 0, 1));
+        elLeafL.setAttribute('transform', `translate(-2, 16) scale(${leafLP.toFixed(3)})`);
+        elLeafR.setAttribute('transform', `translate(2, 12) scale(${leafRP.toFixed(3)})`);
+
+        // 7. Closed bud -> unfurling petals
+        const budIn = clamp((p - 0.62) / 0.12, 0, 1);
+        const openP = easeInOutCubic(clamp((p - 0.72) / 0.22, 0, 1));
+        const budScale = budIn * (1 - openP * 0.92);
+        elTulipBud.setAttribute('transform', `scale(${Math.max(0, budScale).toFixed(3)})`);
+
+        const backS = clamp(openP * 1.12, 0, 1);
+        const outerS = clamp((openP - 0.08) / 0.92, 0, 1);
+        const centerS = clamp((openP - 0.14) / 0.86, 0, 1);
+        const heartS = clamp((openP - 0.25) / 0.75, 0, 1);
+
+        elPetalBackL.setAttribute('transform', `rotate(${(-14 * openP).toFixed(1)}) scale(${backS.toFixed(3)})`);
+        elPetalBackR.setAttribute('transform', `rotate(${(14 * openP).toFixed(1)}) scale(${backS.toFixed(3)})`);
+        elPetalOuterL.setAttribute('transform', `rotate(${(-12 * outerS).toFixed(1)}) scale(${outerS.toFixed(3)})`);
+        elPetalOuterR.setAttribute('transform', `rotate(${(12 * outerS).toFixed(1)}) scale(${outerS.toFixed(3)})`);
+        elPetalCenter.setAttribute('transform', `scale(${centerS.toFixed(3)})`);
+        elTulipHeart.setAttribute('transform', `scale(${heartS.toFixed(3)})`);
+        elTulipHalo.setAttribute('opacity', (heartS * 0.62).toFixed(3));
+
+        // 8. Gentle breeze sway once stem grows
+        const swayDeg = Math.sin(tSec * 1.35) * 2.2 * stemP;
+        elTulipSway.setAttribute('transform', `rotate(${swayDeg.toFixed(2)} 0 26)`);
+
+        // 9. Visiting golden butterfly lands gently on the full bloom
+        const visitP = clamp((p - 0.86) / 0.14, 0, 1);
+        if (visitP > 0) {
+          const bx = lerp(95, tipX + 26, easeInOutCubic(visitP));
+          const by = lerp(-215, tipY - 12, easeInOutCubic(visitP)) + Math.sin(tSec * 4.5) * (1 - visitP) * 8;
+          elVisitor.setAttribute('opacity', visitP.toFixed(3));
+          elVisitor.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
+          const wingScale = 0.55 + Math.abs(Math.sin(tSec * 9)) * 0.45;
+          elVisitorInner.setAttribute('transform', `scale(${wingScale.toFixed(2)}, 1)`);
+        } else {
+          elVisitor.setAttribute('opacity', '0');
+        }
       }
 
       replayBloomBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        playChime([440, 554.37, 659.25], 0.07);
-        startTulipBloom();
+        playChime([523.25, 659.25, 783.99], 0.07);
+        startTulipBloom(performance.now());
       });
 
-      function updateTulipBloom(nowMs, sec) {
-        if (bloom.active) {
-          bloom.progress = Math.min(1, (nowMs - bloom.startMs) / bloom.durationMs);
-          if (bloom.progress >= 1) bloom.active = false;
-        }
-        const t = bloom.progress;
-
-        // Progress UI
-        bloomBarFill.style.width = `${Math.round(t * 100)}%`;
-        let label = 'Still concrete';
-        if (t > 0.92) label = 'In full bloom';
-        else if (t > 0.74) label = 'Petals opening';
-        else if (t > 0.58) label = 'Forming a bud';
-        else if (t > 0.40) label = 'Leaves unfolding';
-        else if (t > 0.25) label = 'Growing upward';
-        else if (t > 0.16) label = 'First sprout';
-        else if (t > 0.07) label = 'A tiny crack';
-        bloomStageLabel.textContent = label;
-
-        // Stage 1-2: Crack & pebbles (0.04 -> 0.18)
-        const c = seg(t, 0.04, 0.18);
-        tulipEls.crackMain.setAttribute('d', `M${(-28 * c).toFixed(1)} ${(28 + 4 * c).toFixed(1)} L 0 26 L ${(32 * c).toFixed(1)} ${(29 + 5 * c).toFixed(1)}`);
-        tulipEls.crackL.setAttribute('d', `M0 26 L ${(-18 * c).toFixed(1)} ${(20 - 4 * c).toFixed(1)}`);
-        tulipEls.crackR.setAttribute('d', `M0 26 L ${(22 * c).toFixed(1)} ${(21 - 3 * c).toFixed(1)}`);
-        const peb = seg(t, 0.06, 0.20);
-        tulipEls.pebbles.setAttribute('opacity', (peb * (1 - seg(t, 0.35, 0.55))).toFixed(2));
-        tulipEls.p1.setAttribute('cx', (-6 - 10 * peb).toFixed(1));
-        tulipEls.p1.setAttribute('cy', (24 - 8 * Math.sin(peb * Math.PI)).toFixed(1));
-        tulipEls.p2.setAttribute('cx', (8 + 12 * peb).toFixed(1));
-        tulipEls.p2.setAttribute('cy', (25 - 6 * Math.sin(peb * Math.PI)).toFixed(1));
-
-        // Stage 3: Subsurface glowing seed (0.10 -> 0.28)
-        const seedOp = seg(t, 0.10, 0.20) * (1 - seg(t, 0.32, 0.45));
-        tulipEls.seed.setAttribute('opacity', seedOp.toFixed(2));
-
-        // Stage 4: Tender sprout (0.16 -> 0.30)
-        const spr = seg(t, 0.16, 0.30);
-        tulipEls.sprout.setAttribute('transform', `translate(0, 26) scale(${spr.toFixed(3)})`);
-
-        // Stage 5: Growing curved stem + golden sunbeam (0.24 -> 0.62)
-        const stemT = easeInOutCubic(seg(t, 0.24, 0.62));
-        tulipEls.stem.setAttribute('d', quadSubPath(STEM_P0, STEM_P1, STEM_P2, stemT));
-        tulipEls.sunbeam.setAttribute('opacity', (seg(t, 0.26, 0.72) * 0.85).toFixed(2));
-        tulipEls.shadow.setAttribute('rx', (8 + 30 * seg(t, 0.24, 0.90)).toFixed(1));
-
-        // Stage 6: Embracing tulip leaves (0.36 -> 0.64)
-        const lfL = easeInOutCubic(seg(t, 0.36, 0.58));
-        const lfR = easeInOutCubic(seg(t, 0.42, 0.64));
-        const lpL = quadPt(STEM_P0, STEM_P1, STEM_P2, Math.min(stemT, 0.24));
-        const lpR = quadPt(STEM_P0, STEM_P1, STEM_P2, Math.min(stemT, 0.30));
-        tulipEls.leafL.setAttribute('transform', `translate(${lpL.x.toFixed(1)}, ${lpL.y.toFixed(1)}) scale(${lfL.toFixed(3)})`);
-        tulipEls.leafR.setAttribute('transform', `translate(${lpR.x.toFixed(1)}, ${lpR.y.toFixed(1)}) scale(${lfR.toFixed(3)})`);
-
-        // Stage 7-9: Head follows exact stem tip -> bud swells -> petals unfold layer by layer
-        const tip = quadPt(STEM_P0, STEM_P1, STEM_P2, stemT);
-        tulipEls.head.setAttribute('transform', `translate(${tip.x.toFixed(1)}, ${tip.y.toFixed(1)})`);
-
-        const budS = seg(t, 0.54, 0.68) * (1 - seg(t, 0.70, 0.80));
-        tulipEls.bud.setAttribute('transform', `scale(${budS.toFixed(3)})`);
-
-        const pBack = easeInOutCubic(seg(t, 0.66, 0.82));
-        const pOuter = easeInOutCubic(seg(t, 0.72, 0.89));
-        const pCenter = easeInOutCubic(seg(t, 0.78, 0.94));
-        const heartS = easeInOutCubic(seg(t, 0.80, 0.94));
-
-        tulipEls.backL.setAttribute('transform', `rotate(${(-14 * pBack).toFixed(1)}) scale(${pBack.toFixed(3)})`);
-        tulipEls.backR.setAttribute('transform', `rotate(${(14 * pBack).toFixed(1)}) scale(${pBack.toFixed(3)})`);
-        tulipEls.outerL.setAttribute('transform', `rotate(${(-8 * pOuter).toFixed(1)}) scale(${pOuter.toFixed(3)})`);
-        tulipEls.outerR.setAttribute('transform', `rotate(${(8 * pOuter).toFixed(1)}) scale(${pOuter.toFixed(3)})`);
-        tulipEls.center.setAttribute('transform', `scale(${pCenter.toFixed(3)})`);
-        tulipEls.heart.setAttribute('transform', `scale(${heartS.toFixed(3)})`);
-        tulipEls.halo.setAttribute('opacity', (seg(t, 0.78, 0.98) * (0.52 + 0.14 * Math.sin(sec * 2.2))).toFixed(2));
-        tulipEls.dew.setAttribute('opacity', (seg(t, 0.86, 0.98) * 0.88).toFixed(2));
-
-        // Stage 10: Gentle cohesive breeze sway + visiting butterfly
-        const swayAmp = seg(t, 0.60, 0.96) * 2.6;
-        const swayAngle = Math.sin(sec * 1.55) * swayAmp;
-        tulipEls.sway.setAttribute('transform', `rotate(${swayAngle.toFixed(2)}, 0, 26)`);
-
-        const bfT = easeInOutCubic(seg(t, 0.84, 0.99));
-        if (bfT > 0.01) {
-          const bx = 95 * (1 - bfT) + (tip.x + 28) * bfT;
-          const by = -210 * (1 - bfT) + (tip.y - 38) * bfT - Math.sin(bfT * Math.PI) * 32;
-          tulipEls.visitor.setAttribute('opacity', Math.min(1, bfT * 1.6).toFixed(2));
-          tulipEls.visitor.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
-          const flap = 0.45 + 0.55 * Math.abs(Math.sin(sec * (bfT < 0.98 ? 14 : 3.2)));
-          tulipEls.visitorInner.setAttribute('transform', `scale(${flap.toFixed(2)}, 1)`);
-        } else {
-          tulipEls.visitor.setAttribute('opacity', '0');
-        }
-      }
-
-      document.getElementById('tulipHead').addEventListener('click', (e) => {
+      elTulipHead.addEventListener('click', (e) => {
         e.stopPropagation();
         if (bloom.progress < 0.75) return;
-        playChime([523.25, 659.25, 783.99, 1046.5], 0.06);
-        spawnSparkles(2504, 385, 16, '#FFE69A');
-        showPetBubble('fluffy', 'Look how pretty it bloomed!', 3200);
+        playChime([659.25, 783.99, 1046.5], 0.06);
+        spawnBurst(2514, 385, 20, ['#FFE69A', '#F6C6D4', '#FFFBF6', '#D8CCF2']);
       });
 
       /* =====================================================================
-         8. INTERACTIVE OBJECTS ACROSS ALL 6 ZONES
+         9. INTERACTIVE PROPS ACROSS ALL 6 ZONES
          ===================================================================== */
-      // Zone 1: Wax-Sealed Envelope
-      document.getElementById('propEnvelope').addEventListener('click', (e) => {
+      // Zone 1: Wax-sealed Envelope
+      const propEnvelope = document.getElementById('propEnvelope');
+      const envFlap = document.getElementById('envFlap');
+      const envLetter = document.getElementById('envLetter');
+
+      function resetZone1Envelope() {
+        envelopeOpened = false;
+        envFlap.setAttribute('transform', 'scale(1, 1)');
+        envLetter.setAttribute('transform', 'translate(0, 0)');
+      }
+
+      propEnvelope.addEventListener('click', (e) => {
         e.stopPropagation();
         initAudio();
-        playChime([440, 554.37, 659.25, 880], 0.07);
-        if (!envelopeOpened) {
-          envelopeOpened = true;
-          document.getElementById('envFlap').setAttribute('transform', 'translate(0, -40) scale(1, -0.78)');
-          document.getElementById('envLetter').setAttribute('transform', 'translate(0, -34)');
-          spawnSparkles(500, 405, 16, '#FFE69A');
-          setTimeout(() => {
-            if (currentZone === 0) goToZone(1);
-          }, 950);
-        } else {
+        if (envelopeOpened) {
           goToZone(1);
+          return;
         }
+        envelopeOpened = true;
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.08);
+        spawnBurst(500, 425, 22, ['#F6C6D4', '#FFE69A', '#FFFBF6']);
+        envFlap.setAttribute('transform', 'translate(0, -40) scale(1, -0.82) translate(0, 40)');
+        envLetter.setAttribute('transform', 'translate(0, -24)');
+        setTimeout(() => {
+          if (currentZone === 0) goToZone(1);
+        }, 720);
       });
 
       // Zone 2: Tap meadow grass to plant pastel tulips
       const plantedTulipsGroup = document.getElementById('plantedTulips');
-      const TULIP_COLORS = ['#F6C6D4', '#D8CCF2', '#FFE6A7', '#F9C5B4', '#C5E0F5'];
+      const TULIP_COLORS = ['#F6C6D4', '#D8CCF2', '#FFE6A7', '#F9B8C9', '#C5E0F5'];
+
       document.getElementById('meadowPlantArea').addEventListener('click', (e) => {
+        e.stopPropagation();
         if (currentZone !== 1) return;
-        const pt = screenToWorld(e.clientX, e.clientY);
-        if (pt.x < 1095 || pt.x > 1905 || pt.y < 528 || pt.y > 670) return;
         if (plantedTulipCount >= 18) {
           plantedTulipsGroup.removeChild(plantedTulipsGroup.firstChild);
         } else {
           plantedTulipCount++;
         }
-        const ns = 'http://www.w3.org/2000/svg';
-        const color = TULIP_COLORS[plantedTulipCount % TULIP_COLORS.length];
-        const g = document.createElementNS(ns, 'g');
-        g.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-        const inner = document.createElementNS(ns, 'g');
-        inner.setAttribute('class', 'js-sway');
-        inner.setAttribute('data-phase', (Math.random() * 6).toFixed(2));
-        inner.innerHTML = `<path d="M0 0 Q -2 -14 0 -27" stroke="#7AA378" stroke-width="2.3" fill="none" /><path d="M-6 -27 C -7 -37, 0 -42, 0 -42 C 0 -42, 7 -37, 6 -27 C 4 -22, -4 -22, -6 -27 Z" fill="${color}" stroke="#5B443E" stroke-width="1.6" />`;
-        g.appendChild(inner);
+        const w = screenToWorld(e.clientX, e.clientY);
+        const tx = clamp(w.x, 1140, 1870);
+        const ty = clamp(w.y, 542, 655);
+        const color = TULIP_COLORS[Math.floor(Math.random() * TULIP_COLORS.length)];
+        const h = 24 + Math.random() * 14;
+        const phase = (Math.random() * 6).toFixed(2);
+
+        const g = document.createElementNS(svgNS, 'g');
+        g.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`);
+        g.innerHTML = `<g class="js-sway" data-phase="${phase}"><g class="sprout-pop" data-born="${performance.now().toFixed(0)}"><path d="M0 0 Q -2 ${(-h * 0.5).toFixed(1)} 0 ${(-h).toFixed(1)}" stroke="#7AA378" stroke-width="2.4" fill="none" /><path d="M-6 ${(-h).toFixed(1)} C -7 ${(-h - 11).toFixed(1)}, 0 ${(-h - 16).toFixed(1)}, 0 ${(-h - 16).toFixed(1)} C 0 ${(-h - 16).toFixed(1)}, 7 ${(-h - 11).toFixed(1)}, 6 ${(-h).toFixed(1)} C 4 ${(-h + 5).toFixed(1)}, -4 ${(-h + 5).toFixed(1)}, -6 ${(-h).toFixed(1)} Z" fill="${color}" stroke="#5B443E" stroke-width="1.5" /></g></g>`;
         plantedTulipsGroup.appendChild(g);
-        playChime([523.25 + (plantedTulipCount % 5) * 55], 0.04);
-        spawnSparkles(pt.x, pt.y - 26, 6, color);
+        playChime([587.33, 783.99], 0.05);
+        spawnBurst(tx, ty - h, 8, [color, '#FFFBF6']);
       });
 
-      // Zone 2: Butterflies flutter happily when tapped
-      const bflyBoost = { b1: 0, b2: 0 };
-      document.getElementById('propBfly1').addEventListener('click', (e) => {
-        e.stopPropagation();
-        bflyBoost.b1 = performance.now() + 1800;
-        playChime([659.25, 783.99], 0.06);
-        spawnSparkles(1440, 415, 8, '#F6C6D4');
-      });
-      document.getElementById('propBfly2').addEventListener('click', (e) => {
-        e.stopPropagation();
-        bflyBoost.b2 = performance.now() + 1800;
-        playChime([783.99, 987.77], 0.06);
-        spawnSparkles(1615, 375, 8, '#D8CCF2');
+      // Zone 2: Butterflies
+      ['propBfly1', 'propBfly2'].forEach((id, idx) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          e.stopPropagation();
+          playChime(idx === 0 ? [659.25, 880] : [587.33, 783.99], 0.06);
+          const pos = idx === 0 ? [1440, 415] : [1615, 375];
+          spawnBurst(pos[0], pos[1], 12, ['#F6C6D4', '#D8CCF2', '#FFE69A']);
+        });
       });
 
-      // Zone 4: Five True Things Keepsakes
-      function handleZone4Keepsake(key, cb) {
+      // Zone 4: 5 Garden Keepsakes
+      function handleZone4Keepsake(key, elId) {
         const card = ZONE4_CARDS[key];
-        const opened = showAnchoredCard(`z4-${key}`, card.x, card.y, card.title, card.body, false);
-        if (opened) {
-          const isNew = !discoveredZ4.has(key);
-          discoveredZ4.add(key);
-          updateHintForZone(3);
-          playChime(discoveredZ4.size === 5 && isNew ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25], 0.06);
-          if (discoveredZ4.size === 5 && isNew) {
-            spawnSparkles(3500, 450, 24, '#FFE69A');
-          }
-          if (cb) cb();
+        const firstDiscovery = !discoveredZ4.has(key);
+        discoveredZ4.add(key);
+        playChime([523.25, 659.25, 783.99], 0.06);
+        spawnBurst(card.x, card.y + 30, 14, ['#FFE69A', '#F6C6D4', '#FFFBF6']);
+
+        if (key === 'watercan') {
+          wateringUntil = performance.now() + 1800;
+        } else if (key === 'mailbox') {
+          document.getElementById('mailboxFlag').setAttribute('transform', 'translate(8, -2) rotate(28)');
+        } else if (key === 'blanket') {
+          spawnBurst(card.x, card.y + 20, 16, ['#D8CCF2', '#FFF8E2', '#F6C6D4']);
+        }
+
+        openAnchoredCard({ id: `z4-${key}`, x: card.x, y: card.y, below: false, title: card.title, body: card.body });
+        updateHintBar(3);
+
+        if (firstDiscovery && discoveredZ4.size === 5) {
+          setTimeout(() => {
+            playChime([523.25, 659.25, 783.99, 1046.5], 0.08);
+            spawnBurst(3500, 420, 32, ['#FFE066', '#F6C6D4', '#D8CCF2', '#FFFBF6']);
+          }, 260);
         }
       }
 
-      document.getElementById('propBirdhouse').addEventListener('click', (e) => {
-        e.stopPropagation();
-        handleZone4Keepsake('birdhouse', () => spawnSparkles(3285, 420, 8, '#F6C6D4'));
-      });
-      document.getElementById('propWaterCan').addEventListener('click', (e) => {
-        e.stopPropagation();
-        handleZone4Keepsake('watercan', () => {
-          wateringUntil = performance.now() + 2000;
-          document.querySelectorAll('.mini-bloom').forEach((c) => c.setAttribute('r', '7.2'));
-          spawnSparkles(3438, 530, 10, '#9BD0F5');
-        });
-      });
-      document.getElementById('propSunJar').addEventListener('click', (e) => {
-        e.stopPropagation();
-        handleZone4Keepsake('sunjar', () => spawnSparkles(3500, 425, 14, '#FFE066'));
-      });
-      document.getElementById('propMailbox').addEventListener('click', (e) => {
-        e.stopPropagation();
-        handleZone4Keepsake('mailbox', () => {
-          document.getElementById('mailboxFlag').setAttribute('transform', 'translate(8, -2) rotate(-32)');
-          spawnSparkles(3608, 452, 8, '#C5E0F5');
-        });
-      });
-      document.getElementById('propBlanket').addEventListener('click', (e) => {
-        e.stopPropagation();
-        handleZone4Keepsake('blanket', () => spawnSparkles(3718, 492, 10, '#D8CCF2'));
-      });
+      document.getElementById('propBirdhouse').addEventListener('click', (e) => { e.stopPropagation(); handleZone4Keepsake('birdhouse'); });
+      document.getElementById('propWaterCan').addEventListener('click', (e) => { e.stopPropagation(); handleZone4Keepsake('watercan'); });
+      document.getElementById('propSunJar').addEventListener('click', (e) => { e.stopPropagation(); handleZone4Keepsake('sunjar'); });
+      document.getElementById('propMailbox').addEventListener('click', (e) => { e.stopPropagation(); handleZone4Keepsake('mailbox'); });
+      document.getElementById('propBlanket').addEventListener('click', (e) => { e.stopPropagation(); handleZone4Keepsake('blanket'); });
 
-      // Zone 5: Five Wish Stars (cards open cleanly below the star arc)
+      // Zone 5: 5 Wish Stars
       document.querySelectorAll('.wish-star').forEach((starEl) => {
         starEl.addEventListener('click', (e) => {
           e.stopPropagation();
           const idx = parseInt(starEl.dataset.idx, 10);
-          const w = WISH_CARDS[idx];
-          const opened = showAnchoredCard(`wish-${idx}`, w.x, w.y, w.title, w.body, true);
-          if (opened) {
-            const isNew = !discoveredWishes.has(idx);
-            discoveredWishes.add(idx);
-            starEl.querySelector('.wish-halo').setAttribute('opacity', '0.92');
-            const ring = starEl.querySelector('.wish-ring');
-            if (ring) {
-              ring.setAttribute('stroke-dasharray', 'none');
-              ring.setAttribute('opacity', '0.26');
-            }
-            updateHintForZone(4);
-            playChime([587.33 + idx * 60, 880 + idx * 50], 0.06);
-            spawnSparkles(w.x, w.y - 20, 10, '#FFF4C2');
-            if (discoveredWishes.size === 5 && isNew) {
-              shootingStarStart = performance.now();
-              playChime([523.25, 659.25, 783.99, 1046.5], 0.08);
-            }
+          const wish = WISH_CARDS[idx];
+          const firstDiscovery = !discoveredWishes.has(idx);
+          discoveredWishes.add(idx);
+
+          // Settle discovered star ring into a soft steady halo
+          const ring = starEl.querySelector('.wish-ring');
+          const halo = starEl.querySelector('.wish-halo');
+          if (ring) ring.setAttribute('opacity', '0.18');
+          if (halo) halo.setAttribute('opacity', '0.88');
+
+          playChime([587.33 + idx * 45, 880 + idx * 55], 0.06);
+          spawnBurst(wish.x, wish.y - 24, 14, ['#FFE98A', '#FFFBF6', '#D8CCF2']);
+
+          // Anchor below the star arc so all 5 stars stay visible and clickable
+          openAnchoredCard({
+            id: `wish-${idx}`,
+            x: wish.x,
+            y: 298,
+            below: true,
+            title: wish.title,
+            body: wish.body
+          });
+          updateHintBar(4);
+
+          if (firstDiscovery && discoveredWishes.size === 5) {
+            shootingStarStart = performance.now();
+            playChime([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.07);
           }
         });
       });
 
-      // Zone 5: Cozy Cottage Lights Toggle
+      // Zone 5: Cottage Lights Toggle
       document.getElementById('propCottage').addEventListener('click', (e) => {
         e.stopPropagation();
         cottageLightsOn = !cottageLightsOn;
-        const winFill = cottageLightsOn ? '#FFE28A' : '#4E4A72';
+        const winFill = cottageLightsOn ? '#FFE28A' : '#4C4A72';
+        const spillOp = cottageLightsOn ? '0.9' : '0';
+        const smokeOp = cottageLightsOn ? '0.85' : '0.2';
         document.getElementById('cottageWinL').setAttribute('fill', winFill);
         document.getElementById('cottageWinR').setAttribute('fill', winFill);
         document.getElementById('cottageAtticWin').setAttribute('fill', winFill);
-        document.getElementById('porchLamp').setAttribute('fill', cottageLightsOn ? '#FFE69A' : '#6A658E');
+        document.getElementById('porchLamp').setAttribute('fill', winFill);
         document.getElementById('porchHalo').setAttribute('opacity', cottageLightsOn ? '0.85' : '0');
-        document.getElementById('cottageLightSpill').setAttribute('opacity', cottageLightsOn ? '0.9' : '0');
-        document.getElementById('cottageSmoke').setAttribute('opacity', cottageLightsOn ? '0.85' : '0.15');
-        playChime(cottageLightsOn ? [440, 659.25] : [392, 329.63], 0.06);
+        document.getElementById('cottageLightSpill').setAttribute('opacity', spillOp);
+        document.getElementById('cottageSmoke').setAttribute('opacity', smokeOp);
+        playChime(cottageLightsOn ? [523.25, 659.25] : [440, 349.23], 0.07);
+
         if (cottageLightsOn) {
-          pets.fluffy.hopUntil = performance.now() + 620;
-          pets.chewy.hopUntil = performance.now() + 620;
-          spawnSparkles(4500, 480, 12, '#FFE69A');
+          const now = performance.now();
+          pets.fluffy.hopUntil = now + 900;
+          pets.chewy.hopUntil = now + 900;
+          spawnBurst(4500, 460, 14, ['#FFE69A', '#FFFBF6']);
         }
       });
 
-      // Zone 5: Tap twilight sky to wake extra drifting fireflies
+      // Zone 5: Tap open twilight sky to wake extra floating fireflies
       document.getElementById('twilightSkyTap').addEventListener('click', (e) => {
-        if (currentZone !== 4) return;
+        e.stopPropagation();
         if (activeCard) {
           closeAnchoredCard();
           return;
         }
-        const pt = screenToWorld(e.clientX, e.clientY);
-        spawnSparkles(pt.x, pt.y, 7, '#FFE999');
-        playChime([659.25], 0.04);
+        if (currentZone !== 4) return;
+        if (extraFireflies.length >= 24) extraFireflies.shift();
+        extraFireflies.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: (Math.random() - 0.5) * 22,
+          vy: -8 - Math.random() * 14,
+          phase: Math.random() * Math.PI * 2,
+          r: 2.2 + Math.random() * 2.2
+        });
+        playChime([783.99, 1046.5], 0.05);
       });
 
       // Zone 6: Tree Star Topper Twinkle Cascade
       document.getElementById('propTreeStar').addEventListener('click', (e) => {
         e.stopPropagation();
         treeCascadeUntil = performance.now() + 2600;
-        playChime([523.25, 659.25, 783.99, 1046.5], 0.07);
-        spawnSparkles(5500, 270, 18, '#FFE066');
+        playChime([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.06);
+        spawnBurst(5500, 270, 24, ['#FFE066', '#FFFBF6', '#F6C6D4']);
       });
 
-      // Zone 6: Pop-Out Gifts (unobstructed below-box cards on mobile!)
+      // Zone 6: Gift 1 (Cookies) & Gift 2 (In-N-Out)
+      const cookiesLid = document.getElementById('cookiesLid');
+      const cookiesPop = document.getElementById('cookiesPop');
+      const innoutLid = document.getElementById('innoutLid');
+      const innoutPop = document.getElementById('innoutPop');
+
       document.getElementById('propGiftCookies').addEventListener('click', (e) => {
         e.stopPropagation();
-        cookiesOpen = true;
-        document.getElementById('cookiesLid').setAttribute('transform', 'translate(-44, 18) rotate(-32)');
-        document.getElementById('cookiesPop').setAttribute('transform', 'translate(0, -32) scale(1)');
-        document.getElementById('cookiesPop').setAttribute('opacity', '1');
-        playChime([523.25, 659.25, 783.99], 0.06);
-        spawnSparkles(5388, 500, 14, '#FFE69A');
+        if (!cookiesOpen) {
+          cookiesOpen = true;
+          cookiesLid.setAttribute('transform', 'translate(-44, 24) rotate(-32)');
+          cookiesPop.setAttribute('transform', 'translate(0, -34) scale(1.06)');
+          cookiesPop.setAttribute('opacity', '1');
+          playChime([523.25, 659.25, 783.99], 0.07);
+          spawnBurst(5388, 505, 18, ['#FFE69A', '#F6C6D4', '#FFFBF6']);
+        }
+        const now = performance.now();
+        pets.fluffy.hopUntil = now + 1500;
+        pets.chewy.hopUntil = now + 1500;
+        showPetBubble('fluffy', 'Ooh warm cookies!!', 4800);
+        showPetBubble('chewy', 'Save me a crumb please!!', 4800);
 
-        const isMobile = window.innerWidth <= 640;
-        showAnchoredCard(
-          'gift-cookies',
-          5388,
-          isMobile ? 572 : 472,
-          'Warm Chocolate Chip Cookies',
-          'Fresh out of the oven, soft in the middle, and reserved strictly for you.',
-          isMobile
-        );
-        showPetBubble('fluffy', 'Ooh warm cookies!!', 4600);
-        showPetBubble('chewy', 'Save me a crumb please!!', 4600);
+        openAnchoredCard({
+          id: 'gift-cookies',
+          x: 5388,
+          y: 452,
+          below: false,
+          isGift: true,
+          title: 'Warm Chocolate Chip Cookies',
+          body: 'Fresh out of the oven, soft in the middle, and reserved strictly for you.'
+        });
       });
 
       document.getElementById('propGiftInNOut').addEventListener('click', (e) => {
         e.stopPropagation();
-        innoutOpen = true;
-        document.getElementById('innoutLid').setAttribute('transform', 'translate(44, 18) rotate(32)');
-        document.getElementById('innoutPop').setAttribute('transform', 'translate(0, -32) scale(1)');
-        document.getElementById('innoutPop').setAttribute('opacity', '1');
-        playChime([523.25, 659.25, 783.99], 0.06);
-        spawnSparkles(5612, 500, 14, '#FFE69A');
+        if (!innoutOpen) {
+          innoutOpen = true;
+          innoutLid.setAttribute('transform', 'translate(44, 24) rotate(32)');
+          innoutPop.setAttribute('transform', 'translate(0, -34) scale(1.06)');
+          innoutPop.setAttribute('opacity', '1');
+          playChime([523.25, 659.25, 783.99], 0.07);
+          spawnBurst(5612, 505, 18, ['#FFE69A', '#E88484', '#FFFBF6']);
+        }
+        const now = performance.now();
+        pets.fluffy.hopUntil = now + 1500;
+        pets.chewy.hopUntil = now + 1500;
+        showPetBubble('fluffy', 'Wait is that In-N-Out?!', 4800);
+        showPetBubble('chewy', 'FRIES!! I SMELL FRIES!!', 4800);
 
-        const isMobile = window.innerWidth <= 640;
-        showAnchoredCard(
-          'gift-innout',
-          5612,
-          isMobile ? 572 : 472,
-          'An In-N-Out Feast',
-          'Burger, fries, and a cold drink, because good food always makes a night better.',
-          isMobile
-        );
-        showPetBubble('fluffy', 'Wait is that In-N-Out?!', 4600);
-        showPetBubble('chewy', 'FRIES!! I SMELL FRIES!!', 4600);
+        openAnchoredCard({
+          id: 'gift-innout',
+          x: 5612,
+          y: 452,
+          below: false,
+          isGift: true,
+          title: 'An In-N-Out Feast',
+          body: 'Burger, fries, and a cold drink, because good food always makes a night better.'
+        });
       });
 
-      // Zone 6: Hanging Christmas Letter & Modal
+      // Zone 6: Parchment Christmas Letter Modal
       function openLetterModal() {
         closeAnchoredCard();
         letterOverlay.classList.add('open');
-        playChime([440, 554.37, 659.25, 880], 0.07);
+        playChime([523.25, 659.25, 783.99], 0.08);
       }
+
       function closeLetterModal() {
         letterOverlay.classList.remove('open');
       }
+
       function walkThroughAgain() {
         closeLetterModal();
-        envelopeOpened = false;
-        document.getElementById('envFlap').setAttribute('transform', 'scale(1, 1)');
-        document.getElementById('envLetter').setAttribute('transform', 'translate(0, 0)');
+        closeAnchoredCard();
+        resetZone1Envelope();
         goToZone(0);
       }
 
@@ -2502,329 +2559,369 @@
       letterClose.addEventListener('click', closeLetterModal);
       letterBackBtn.addEventListener('click', closeLetterModal);
       letterReplayBtn.addEventListener('click', walkThroughAgain);
-      letterOverlay.addEventListener('click', (e) => { if (e.target === letterOverlay) closeLetterModal(); });
-
-      // Tap anywhere outside anchored card to dismiss
-      worldSvg.addEventListener('click', (e) => {
-        if (activeCard && !e.target.closest('.clickable')) {
-          closeAnchoredCard();
-        }
+      letterOverlay.addEventListener('click', (e) => {
+        if (e.target === letterOverlay) closeLetterModal();
       });
 
-      // Pet click reactions
-      Object.keys(pets).forEach((k) => {
-        pets[k].el.addEventListener('click', (e) => {
+      // Pet Click Reactions (Fluffy, Chewy, Mango)
+      Object.keys(pets).forEach((key) => {
+        pets[key].el.addEventListener('click', (e) => {
           e.stopPropagation();
-          const lines = PET_LINES[k];
-          const text = lines[pets[k].lineIdx % lines.length];
-          pets[k].lineIdx++;
-          showPetBubble(k, text, 4000);
-          playChime(k === 'mango' ? [659.25, 880, 783.99] : [523.25, 659.25], 0.05);
-          spawnSparkles(pets[k].x, pets[k].y - 36, 8, k === 'fluffy' ? '#F6C6D4' : k === 'chewy' ? '#FFE69A' : '#9BC98F');
+          const p = pets[key];
+          const lines = PET_LINES[key];
+          const line = lines[p.lineIdx % lines.length];
+          p.lineIdx++;
+          p.hopUntil = performance.now() + 1100;
+          showPetBubble(key, line, 3600);
+          playChime(key === 'mango' ? [783.99, 1046.5] : [523.25, 659.25], 0.06);
+          spawnBurst(p.x, p.y - 45, 10, ['#F6C6D4', '#FFE69A', '#FFFBF6']);
         });
       });
 
-      // Subtle mouse parallax + snow swirl
+      // Tap anywhere outside anchored card to dismiss it
+      worldSvg.addEventListener('click', () => {
+        if (activeCard) closeAnchoredCard();
+      });
+
+      // Pointer parallax & Zone 6 snow swirl
       window.addEventListener('pointermove', (e) => {
-        const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-        const ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
-        if (currentZone === 5) snowWind += (nx - pointerNormX) * 2.2;
+        const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+        const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
         pointerNormX = nx;
         pointerNormY = ny;
+        if (currentZone === 5) {
+          snowWind = clamp(snowWind + nx * 12, -90, 90);
+        }
       }, { passive: true });
 
-      /* =====================================================================
-         9. AMBIENT PARTICLES CANVAS (POLLEN, FIREFLIES, SNOW & SPARKLES)
-         ===================================================================== */
-      const ambientParticles = Array.from({ length: 42 }, (_, i) => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: 1.8 + (i % 4) * 0.9,
-        vx: (Math.random() - 0.5) * 0.00018,
-        vy: 0.00018 + Math.random() * 0.00038,
-        phase: Math.random() * Math.PI * 2
-      }));
-
-      const burstSparkles = [];
-      function spawnSparkles(wx, wy, count, color) {
-        const pt = worldToScreen(wx, wy);
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-          const spd = 1.2 + Math.random() * 2.6;
-          burstSparkles.push({
-            x: pt.x, y: pt.y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 0.8,
-            life: 1,
-            color,
-            r: 2.2 + Math.random() * 2.4
-          });
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLetterModal();
+          closeAnchoredCard();
+          return;
         }
-      }
+        if (letterOverlay.classList.contains('open')) return;
+        if (e.key === 'ArrowRight') goToZone(currentZone + 1);
+        else if (e.key === 'ArrowLeft') goToZone(currentZone - 1);
+      });
 
-      function renderParticles(sec) {
-        const w = fxCanvas.width;
-        const h = fxCanvas.height;
-        fxCtx.clearRect(0, 0, w, h);
+      // Mobile horizontal swipe navigation (safely locked while letter modal is open)
+      let touchStartX = 0;
+      let touchStartY = 0;
+      window.addEventListener('touchstart', (e) => {
+        if (letterOverlay.classList.contains('open') || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
 
-        snowWind *= 0.95;
-        const zFloat = Math.max(0, Math.min(5, (camX - 500) / 1000));
-        const snowMix = Math.max(0, Math.min(1, zFloat - 4.15));
-        const fireflyMix = Math.max(0, 1 - Math.abs(zFloat - 4) * 1.1);
-
-        for (const p of ambientParticles) {
-          if (snowMix > 0.15) {
-            p.y += p.vy * (1.2 + snowMix);
-            p.x += (Math.sin(sec * 1.2 + p.phase) * 0.00025) + snowWind * 0.0022;
-          } else {
-            p.y -= p.vy * 0.35;
-            p.x += Math.sin(sec * 0.9 + p.phase) * 0.00022;
-          }
-          if (p.y > 1.03) { p.y = -0.03; p.x = Math.random(); }
-          if (p.y < -0.03) { p.y = 1.03; p.x = Math.random(); }
-          if (p.x > 1.03) p.x = -0.03;
-          if (p.x < -0.03) p.x = 1.03;
-
-          const px = p.x * w;
-          const py = p.y * h;
-          const pulse = 0.45 + 0.55 * Math.sin(sec * 2.2 + p.phase);
-
-          fxCtx.beginPath();
-          if (snowMix > 0.25) {
-            fxCtx.fillStyle = `rgba(255, 252, 248, ${(0.55 + 0.35 * pulse) * snowMix})`;
-            fxCtx.arc(px, py, p.r * 1.15, 0, Math.PI * 2);
-          } else if (fireflyMix > 0.2) {
-            fxCtx.fillStyle = `rgba(255, 232, 138, ${(0.3 + 0.65 * pulse) * fireflyMix})`;
-            fxCtx.arc(px, py, p.r * 1.25, 0, Math.PI * 2);
-          } else {
-            fxCtx.fillStyle = `rgba(255, 247, 224, ${0.28 + 0.32 * pulse})`;
-            fxCtx.arc(px, py, p.r * 0.95, 0, Math.PI * 2);
-          }
-          fxCtx.fill();
+      window.addEventListener('touchend', (e) => {
+        if (letterOverlay.classList.contains('open') || !touchStartX) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = 0;
+        if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) goToZone(currentZone + 1);
+          else goToZone(currentZone - 1);
         }
-
-        for (let i = burstSparkles.length - 1; i >= 0; i--) {
-          const s = burstSparkles[i];
-          s.x += s.vx;
-          s.y += s.vy;
-          s.vy += 0.04;
-          s.life -= 0.024;
-          if (s.life <= 0) {
-            burstSparkles.splice(i, 1);
-            continue;
-          }
-          fxCtx.globalAlpha = s.life;
-          fxCtx.fillStyle = s.color;
-          fxCtx.beginPath();
-          fxCtx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
-          fxCtx.fill();
-          fxCtx.globalAlpha = 1;
-        }
-      }
+      }, { passive: true });
 
       /* =====================================================================
          10. MAIN 60FPS ANIMATION LOOP
          ===================================================================== */
-      function lerp(a, b, t) { return a + (b - a) * t; }
-      function rgbStr(c1, c2, t) {
-        return `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
-      }
-      function rgbHex(c1, c2, t) {
-        const toHex = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
-        return `#${toHex(lerp(c1[0], c2[0], t))}${toHex(lerp(c1[1], c2[1], t))}${toHex(lerp(c1[2], c2[2], t))}`;
-      }
+      const swayNodes = Array.from(document.querySelectorAll('.js-sway'));
+      const cueNodes = Array.from(document.querySelectorAll('.js-cue'));
+      const treeLightNodes = Array.from(document.querySelectorAll('.tree-light'));
+      const smokePuffs = Array.from(document.querySelectorAll('.smoke-puff'));
+      const elShootingStar = document.getElementById('shootingStar');
+      const elWaterCanInner = document.getElementById('waterCanInner');
+      const elWaterDrops = document.getElementById('waterDrops');
 
-      const treeLights = Array.from(document.querySelectorAll('.tree-light'));
-      const wishRings = Array.from(document.querySelectorAll('.wish-star')).map((el) => ({
-        idx: parseInt(el.dataset.idx, 10),
-        ring: el.querySelector('.wish-ring')
-      }));
+      let lastTime = performance.now();
 
-      function animate(nowMs) {
-        const sec = nowMs * 0.001;
+      function animate(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const t = now * 0.001;
 
         // 1. Camera glide
         if (camAnim.active) {
-          const t = Math.min(1, (nowMs - camAnim.start) / camAnim.dur);
-          camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(t));
-          if (t >= 1) camAnim.active = false;
+          const p = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
+          camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(p));
+          if (p >= 1) camAnim.active = false;
         }
-        applyCameraViewBox();
+        applyViewBox();
 
-        // 2. Smooth multi-layer parallax + drifting clouds
+        // 2. Parallax layers & gently drifting clouds
         const camOffset = camX - 500;
-        const px = pointerNormX * 14;
-        const py = pointerNormY * 7;
-        layerSky.setAttribute('transform', `translate(${(camOffset * 0.75 + px * 0.5).toFixed(1)}, ${(py * 0.4).toFixed(1)})`);
-        layerBack.setAttribute('transform', `translate(${(camOffset * 0.45 + px * 0.8).toFixed(1)}, ${(py * 0.6).toFixed(1)})`);
-        layerFore.setAttribute('transform', `translate(${(-camOffset * 0.22 - px * 1.2).toFixed(1)}, 0)`);
+        const skyShiftX = camOffset * 0.75 + pointerNormX * 8;
+        const backShiftX = camOffset * 0.45 + pointerNormX * 14;
+        const foreShiftX = -camOffset * 0.22 - pointerNormX * 16;
+        layerSky.setAttribute('transform', `translate(${skyShiftX.toFixed(1)}, ${(pointerNormY * 4).toFixed(1)})`);
+        layerBack.setAttribute('transform', `translate(${backShiftX.toFixed(1)}, 0)`);
+        layerFore.setAttribute('transform', `translate(${foreShiftX.toFixed(1)}, 0)`);
 
-        for (const cw of cloudWraps) {
-          const drift = ((sec * cw.speed) % 2400);
-          let cx = cw.baseX + drift;
-          if (cx > 2300) cx -= 2400;
-          cw.el.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cw.baseY})`);
+        for (let i = 0; i < cloudWraps.length; i++) {
+          const cw = cloudWraps[i];
+          const drift = ((t * cw.speed) % 260) - 130;
+          cw.el.setAttribute('transform', `translate(${(cw.baseX + drift).toFixed(1)}, ${cw.baseY})`);
         }
 
-        // 3. Real-time sky & browser chrome interpolation
-        const zFloat = Math.max(0, Math.min(5, (camX - 500) / 1000));
+        // 3. Continuous sky palette interpolation across the 6000px world
+        const zFloat = clamp((camX - 500) / 1000, 0, 5);
         const z0 = Math.floor(zFloat);
         const z1 = Math.min(5, z0 + 1);
         const zt = zFloat - z0;
         const p0 = SKY_PALETTES[z0];
         const p1 = SKY_PALETTES[z1];
 
-        const topColor = rgbStr(p0.top, p1.top, zt);
-        const topHex = rgbHex(p0.top, p1.top, zt);
-        skyStopTop.setAttribute('stop-color', topColor);
-        skyStopMid.setAttribute('stop-color', rgbStr(p0.mid, p1.mid, zt));
-        skyStopBot.setAttribute('stop-color', rgbStr(p0.bot, p1.bot, zt));
+        const topHex = rgbToHex(lerp(p0.top[0], p1.top[0], zt), lerp(p0.top[1], p1.top[1], zt), lerp(p0.top[2], p1.top[2], zt));
+        const midHex = rgbToHex(lerp(p0.mid[0], p1.mid[0], zt), lerp(p0.mid[1], p1.mid[1], zt), lerp(p0.mid[2], p1.mid[2], zt));
+        const botHex = rgbToHex(lerp(p0.bot[0], p1.bot[0], zt), lerp(p0.bot[1], p1.bot[1], zt), lerp(p0.bot[2], p1.bot[2], zt));
+        const cldHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], zt), lerp(p0.cloud[1], p1.cloud[1], zt), lerp(p0.cloud[2], p1.cloud[2], zt));
 
-        const cloudCol = rgbStr(p0.cloud, p1.cloud, zt);
-        for (const cs of cloudShapes) cs.setAttribute('fill', cloudCol);
+        skyStopTop.setAttribute('stop-color', topHex);
+        skyStopMid.setAttribute('stop-color', midHex);
+        skyStopBot.setAttribute('stop-color', botHex);
+        for (let i = 0; i < cloudShapes.length; i++) cloudShapes[i].setAttribute('fill', cldHex);
 
         celestialSun.setAttribute('opacity', lerp(p0.sun, p1.sun, zt).toFixed(2));
         celestialMoon.setAttribute('opacity', lerp(p0.moon, p1.moon, zt).toFixed(2));
         ambientStars.setAttribute('opacity', lerp(p0.stars, p1.stars, zt).toFixed(2));
         auroraWash.setAttribute('opacity', lerp(p0.aurora, p1.aurora, zt).toFixed(2));
 
-        syncBrowserChrome(topHex);
+        syncBrowserChrome(topHex, zFloat > 4.5);
 
-        // 4. Swaying foliage & pulsing sparkle cues
-        document.querySelectorAll('.js-sway').forEach((el) => {
+        // 4. Swaying foliage, planted tulip spring-ups & pulsing sparkle cues
+        const allSway = document.querySelectorAll('.js-sway');
+        for (let i = 0; i < allSway.length; i++) {
+          const el = allSway[i];
           const ph = parseFloat(el.dataset.phase || '0');
-          const ang = Math.sin(sec * 1.45 + ph) * 3.4;
-          el.setAttribute('transform', `rotate(${ang.toFixed(2)})`);
-        });
-        document.querySelectorAll('.js-cue').forEach((el) => {
-          const ph = parseFloat(el.dataset.phase || '0');
-          const sc = 0.92 + 0.14 * Math.sin(sec * 2.8 + ph);
-          el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
-        });
-        wishRings.forEach(({ idx, ring }) => {
-          if (!ring || discoveredWishes.has(idx)) return;
-          const pulse = 0.42 + 0.44 * Math.sin(sec * 2.6 + idx * 0.9);
-          const sc = 0.94 + 0.14 * Math.sin(sec * 2.6 + idx * 0.9);
-          ring.setAttribute('opacity', pulse.toFixed(2));
-          ring.setAttribute('transform', `scale(${sc.toFixed(3)})`);
-        });
-
-        // 5. Zone 2 butterflies
-        const b1Fast = nowMs < bflyBoost.b1;
-        const b2Fast = nowMs < bflyBoost.b2;
-        const b1x = 1440 + Math.sin(sec * (b1Fast ? 3.2 : 0.9)) * 42;
-        const b1y = 415 + Math.cos(sec * (b1Fast ? 4.4 : 1.3)) * 22;
-        document.getElementById('propBfly1').setAttribute('transform', `translate(${b1x.toFixed(1)}, ${b1y.toFixed(1)})`);
-        document.getElementById('bfly1Inner').setAttribute('transform', `scale(${(0.45 + 0.55 * Math.abs(Math.sin(sec * (b1Fast ? 18 : 7)))).toFixed(2)}, 1)`);
-
-        const b2x = 1615 + Math.cos(sec * (b2Fast ? 3.0 : 0.8)) * 46;
-        const b2y = 375 + Math.sin(sec * (b2Fast ? 4.2 : 1.2)) * 20;
-        document.getElementById('propBfly2').setAttribute('transform', `translate(${b2x.toFixed(1)}, ${b2y.toFixed(1)})`);
-        document.getElementById('bfly2Inner').setAttribute('transform', `scale(${(0.45 + 0.55 * Math.abs(Math.sin(sec * (b2Fast ? 18 : 6.4)))).toFixed(2)}, 1)`);
-
-        // 6. Zone 4 pouring watering can
-        if (nowMs < wateringUntil) {
-          document.getElementById('waterCanInner').setAttribute('transform', 'rotate(24)');
-          document.getElementById('waterDrops').setAttribute('opacity', '0.9');
-        } else {
-          document.getElementById('waterCanInner').setAttribute('transform', 'rotate(0)');
-          document.getElementById('waterDrops').setAttribute('opacity', '0');
+          el.setAttribute('transform', `rotate(${(Math.sin(t * 1.6 + ph) * 3.2).toFixed(2)})`);
         }
 
-        // 7. Zone 5 shooting star
+        const popTulips = plantedTulipsGroup.querySelectorAll('.sprout-pop');
+        for (let i = 0; i < popTulips.length; i++) {
+          const el = popTulips[i];
+          const age = clamp((now - parseFloat(el.dataset.born)) / 420, 0, 1);
+          el.setAttribute('transform', `scale(${easeOutBack(age).toFixed(3)})`);
+        }
+
+        for (let i = 0; i < cueNodes.length; i++) {
+          const el = cueNodes[i];
+          const ph = parseFloat(el.dataset.phase || '0');
+          const sc = 0.92 + Math.sin(t * 2.6 + ph) * 0.1;
+          el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
+        }
+
+        // 5. Meadow butterflies flutter
+        const b1 = document.getElementById('bfly1Inner');
+        const b2 = document.getElementById('bfly2Inner');
+        b1.setAttribute('transform', `translate(${(Math.sin(t * 1.4) * 14).toFixed(1)}, ${(Math.cos(t * 2.2) * 8).toFixed(1)}) scale(${(0.65 + Math.abs(Math.sin(t * 7)) * 0.35).toFixed(2)}, 1)`);
+        b2.setAttribute('transform', `translate(${(Math.cos(t * 1.2) * 16).toFixed(1)}, ${(Math.sin(t * 1.9) * 9).toFixed(1)}) scale(${(0.65 + Math.abs(Math.cos(t * 6.5)) * 0.35).toFixed(2)}, 1)`);
+
+        // 6. Concrete tulip 10-stage bloom update
+        if (bloom.active && now >= bloom.startMs) {
+          bloom.progress = clamp((now - bloom.startMs) / bloom.durationMs, 0, 1);
+          renderTulipBloom(bloom.progress, t);
+          if (bloom.progress >= 1) bloom.active = false;
+        } else if (bloom.startedOnce) {
+          renderTulipBloom(bloom.progress, t);
+        }
+
+        // 7. Zone 4 watering can tilt & drops
+        if (now < wateringUntil) {
+          const wp = 1 - (wateringUntil - now) / 1800;
+          const tilt = Math.sin(wp * Math.PI) * 24;
+          elWaterCanInner.setAttribute('transform', `rotate(${tilt.toFixed(1)})`);
+          elWaterDrops.setAttribute('opacity', (Math.sin(wp * Math.PI) * 0.95).toFixed(2));
+          elWaterDrops.setAttribute('transform', `translate(0, ${((now % 320) / 16).toFixed(1)})`);
+        } else {
+          elWaterCanInner.setAttribute('transform', 'rotate(0)');
+          elWaterDrops.setAttribute('opacity', '0');
+        }
+
+        // 8. Zone 5 chimney smoke & shooting star
+        for (let i = 0; i < smokePuffs.length; i++) {
+          const sp = (t * 0.45 + i * 0.33) % 1;
+          smokePuffs[i].setAttribute('cy', (-110 - sp * 46).toFixed(1));
+          smokePuffs[i].setAttribute('cx', (56 + Math.sin(t * 2 + i) * 6).toFixed(1));
+          smokePuffs[i].setAttribute('opacity', ((1 - sp) * 0.55).toFixed(2));
+        }
+
         if (shootingStarStart > 0) {
-          const st = (nowMs - shootingStarStart) / 1400;
-          if (st >= 1) {
-            shootingStarStart = -1;
-            document.getElementById('shootingStar').setAttribute('opacity', '0');
+          const sp = (now - shootingStarStart) / 1500;
+          if (sp <= 1) {
+            const sx = lerp(4120, 4880, sp);
+            const sy = lerp(165, 295, sp);
+            elShootingStar.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+            elShootingStar.setAttribute('opacity', Math.sin(sp * Math.PI).toFixed(2));
           } else {
-            const sx = lerp(4180, 4840, st);
-            const sy = lerp(165, 295, st);
-            document.getElementById('shootingStar').setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) rotate(12)`);
-            document.getElementById('shootingStar').setAttribute('opacity', Math.sin(st * Math.PI).toFixed(2));
+            elShootingStar.setAttribute('opacity', '0');
+            shootingStarStart = -1;
           }
         }
 
-        // 8. Zone 6 tree fairy lights twinkle cascade
-        const cascading = nowMs < treeCascadeUntil;
-        treeLights.forEach((l, i) => {
-          const pulse = cascading
-            ? 0.55 + 0.45 * Math.sin(sec * 14 - i * 0.7)
-            : 0.78 + 0.22 * Math.sin(sec * 2.2 + i * 0.9);
-          l.setAttribute('opacity', pulse.toFixed(2));
-        });
+        // 9. Zone 6 tree lights twinkle cascade
+        for (let i = 0; i < treeLightNodes.length; i++) {
+          let op = 0.78 + Math.sin(t * 2.8 + i * 0.9) * 0.22;
+          if (now < treeCascadeUntil) {
+            const wave = Math.sin(t * 14 - i * 0.75);
+            op = 0.55 + (wave * 0.5 + 0.5) * 0.45;
+          }
+          treeLightNodes[i].setAttribute('opacity', op.toFixed(2));
+        }
 
-        // 9. Pets: staggered travel, gentle breathing, tail wag, wing flap, blinks & hops
-        ['fluffy', 'chewy', 'mango'].forEach((k, idx) => {
-          const p = pets[k];
+        // 10. Articulated pets (travel, hops, locked-in blinks, tail wags, head positions)
+        Object.keys(pets).forEach((key, idx) => {
+          const p = pets[key];
           let hopY = 0;
 
-          if (p.traveling && nowMs >= p.travelStart) {
-            const tt = Math.min(1, (nowMs - p.travelStart) / p.travelDur);
-            const et = easeInOutCubic(tt);
-            p.x = lerp(p.fromX, p.toX, et);
-            p.y = lerp(p.fromY, p.toY, et);
-            if (k === 'mango') {
-              p.y -= Math.sin(tt * Math.PI) * 95;
+          if (p.traveling && now >= p.travelStart) {
+            const tp = clamp((now - p.travelStart) / p.travelDur, 0, 1);
+            const ease = easeInOutCubic(tp);
+            p.x = lerp(p.fromX, p.toX, ease);
+            p.y = lerp(p.fromY, p.toY, ease);
+            if (key === 'mango') {
+              hopY = -Math.sin(tp * Math.PI) * 58 + Math.sin(t * 10) * 5;
             } else {
-              hopY = -Math.abs(Math.sin(tt * Math.PI * 8)) * 10;
+              hopY = -Math.abs(Math.sin(tp * Math.PI * 7)) * 14;
             }
-            if (tt >= 1) p.traveling = false;
+            if (tp >= 1) p.traveling = false;
+          } else if (now < p.hopUntil) {
+            hopY = -Math.abs(Math.sin(t * 11 + idx)) * 12;
           }
 
-          if (nowMs < p.hopUntil) {
-            const ht = 1 - (p.hopUntil - nowMs) / 650;
-            hopY -= Math.sin(ht * Math.PI) * 18;
-          }
-
-          const breathe = Math.sin(sec * 2.1 + idx * 1.4) * 1.4;
           p.el.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${(p.y + hopY).toFixed(1)})`);
-          p.body.setAttribute('transform', `translate(0, ${breathe.toFixed(2)})`);
 
-          if (p.tail) {
-            const wag = Math.sin(sec * (k === 'chewy' ? 6.5 : 4.8) + idx) * 14;
-            p.tail.setAttribute('transform', `translate(${k === 'chewy' ? 19 : 20}, ${k === 'chewy' ? -12 : -14}) rotate(${wag.toFixed(1)})`);
-          }
-          if (p.wing) {
-            const flap = (p.traveling || nowMs < p.hopUntil) ? Math.sin(sec * 22) * 32 : Math.sin(sec * 2.2) * 4;
+          // Gentle breathing & tail/wing animation (keeping Fluffy at -45 and Chewy at -46!)
+          if (key === 'fluffy') {
+            const wag = Math.sin(t * (now < p.hopUntil ? 16 : 6.5)) * 14;
+            p.tail.setAttribute('transform', `translate(20, -14) rotate(${wag.toFixed(1)})`);
+            p.head.setAttribute('transform', `translate(0, -45) rotate(${(Math.sin(t * 1.9) * 2.4).toFixed(2)})`);
+          } else if (key === 'chewy') {
+            const wag = Math.sin(t * (now < p.hopUntil ? 17 : 7.2) + 1) * 16;
+            p.tail.setAttribute('transform', `translate(19, -12) rotate(${wag.toFixed(1)})`);
+            p.head.setAttribute('transform', `translate(0, -46) rotate(${(Math.sin(t * 2.1 + 1.2) * 2.4).toFixed(2)})`);
+          } else if (key === 'mango') {
+            const flap = (p.traveling || now < p.hopUntil) ? Math.sin(t * 24) * 26 : Math.sin(t * 2.4) * 4;
             p.wing.setAttribute('transform', `translate(-8, -17) rotate(${flap.toFixed(1)})`);
-          }
-          if (p.head && k !== 'mango') {
-            const tilt = Math.sin(sec * 1.3 + idx * 2.2) * 2.4;
-            const headY = k === 'chewy' ? -46 : -45;
-            p.head.setAttribute('transform', `translate(0, ${headY}) rotate(${tilt.toFixed(2)})`);
+            const tilt = now < p.hopUntil ? Math.sin(t * 10) * 6 : Math.sin(t * 1.6) * 2;
+            p.head.setAttribute('transform', `rotate(${tilt.toFixed(1)} 6 -28)`);
           }
 
-          // Randomized blinks around local (0, 0)
-          if (sec >= p.nextBlink) {
-            p.blinkEnd = sec + 0.14;
-            p.nextBlink = sec + 2.6 + Math.random() * 2.8;
+          // Locked-in blinking
+          if (t >= p.nextBlink) {
+            p.blinkEnd = t + 0.14;
+            p.nextBlink = t + 3.2 + Math.random() * 2.8;
           }
-          const sy = sec < p.blinkEnd ? 0.1 : 1;
-          p.eyes.forEach((eye) => eye.setAttribute('transform', `scale(1, ${sy})`));
+          const eyeScaleY = t < p.blinkEnd ? 0.12 : 1;
+          for (let e = 0; e < p.eyes.length; e++) {
+            p.eyes[e].setAttribute('transform', `scale(1, ${eyeScaleY})`);
+          }
+
+          // Independent pet bubble lifecycle
+          if (p.bubble.classList.contains('show')) {
+            if (now > p.bubbleUntil) {
+              p.bubble.classList.remove('show');
+            } else {
+              positionPetBubble(key);
+            }
+          }
         });
 
-        // 10. Tulip bloom, anchored cards, pet bubbles & particles
-        updateTulipBloom(nowMs, sec);
-        repositionAnchoredCard();
-        updatePetBubbles(nowMs);
-        renderParticles(sec);
+        // Keep anchored card rock-solid if resizing or gliding
+        if (activeCard) positionAnchoredCard();
+
+        // 11. Ambient particles canvas (Pollen -> Fireflies -> Snow)
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        snowWind *= 0.96;
+
+        const isSnowZone = zFloat > 4.4;
+        const isFireflyZone = zFloat > 3.5 && !isSnowZone;
+
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const pt = ambientParticles[i];
+          if (isSnowZone) {
+            pt.x += (pt.vx * 0.5 + Math.sin(t + pt.phase) * 14 + snowWind) * dt;
+            pt.y += (pt.vy * 1.25 + 14) * dt;
+          } else if (isFireflyZone) {
+            pt.x += Math.sin(t * 0.9 + pt.phase) * 16 * dt;
+            pt.y += Math.cos(t * 0.7 + pt.phase) * 12 * dt;
+          } else {
+            pt.x += (pt.vx * 0.35 + Math.sin(t * 0.7 + pt.phase) * 8) * dt;
+            pt.y -= (6 + pt.vy * 0.2) * dt;
+          }
+
+          if (pt.x < -10) pt.x = fxCanvas.width + 10;
+          if (pt.x > fxCanvas.width + 10) pt.x = -10;
+          if (pt.y < -10) pt.y = fxCanvas.height + 10;
+          if (pt.y > fxCanvas.height + 10) pt.y = -10;
+
+          fxCtx.beginPath();
+          if (isSnowZone) {
+            fxCtx.fillStyle = 'rgba(255, 252, 248, 0.82)';
+            fxCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          } else if (isFireflyZone) {
+            const glow = 0.35 + Math.sin(t * 2.5 + pt.phase) * 0.35;
+            fxCtx.fillStyle = `rgba(255, 232, 148, ${glow.toFixed(2)})`;
+            fxCtx.arc(pt.x, pt.y, pt.r * 1.15, 0, Math.PI * 2);
+          } else {
+            fxCtx.fillStyle = 'rgba(255, 249, 235, 0.45)';
+            fxCtx.arc(pt.x, pt.y, pt.r * 0.85, 0, Math.PI * 2);
+          }
+          fxCtx.fill();
+        }
+
+        // Extra user-woken fireflies in Zone 5
+        if (currentZone === 4) {
+          for (let i = 0; i < extraFireflies.length; i++) {
+            const ff = extraFireflies[i];
+            ff.x += (ff.vx + Math.sin(t * 1.8 + ff.phase) * 14) * dt;
+            ff.y += (ff.vy + Math.cos(t * 1.4 + ff.phase) * 10) * dt;
+            if (ff.y < -15) ff.y = fxCanvas.height + 15;
+            const g = 0.45 + Math.sin(t * 3.4 + ff.phase) * 0.4;
+            fxCtx.beginPath();
+            fxCtx.fillStyle = `rgba(255, 236, 154, ${g.toFixed(2)})`;
+            fxCtx.arc(ff.x, ff.y, ff.r, 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+        }
+
+        // Burst sparkles
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const bp = burstParticles[i];
+          bp.x += bp.vx * dt;
+          bp.y += bp.vy * dt;
+          bp.vy += 90 * dt;
+          bp.life -= bp.decay * dt;
+          if (bp.life <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          fxCtx.globalAlpha = clamp(bp.life, 0, 1);
+          fxCtx.fillStyle = bp.color;
+          fxCtx.beginPath();
+          fxCtx.arc(bp.x, bp.y, bp.r, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.globalAlpha = 1;
+        }
 
         requestAnimationFrame(animate);
       }
 
-      /* =====================================================================
-         11. BOOTSTRAP
-         ===================================================================== */
-      window.addEventListener('resize', updateViewportMetrics);
-      updateViewportMetrics();
-      goToZone(0, true);
-      window.addEventListener('load', () => {
+      function boot() {
+        if (loopStarted) return;
+        loopStarted = true;
         updateViewportMetrics();
+        renderStoryCaption(0);
         requestAnimationFrame(animate);
-      });
+      }
+
       if (document.readyState === 'complete') {
-        requestAnimationFrame(animate);
+        boot();
+      } else {
+        window.addEventListener('load', boot);
       }
     })();
   </script>
