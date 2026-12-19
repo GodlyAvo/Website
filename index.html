@@ -104,6 +104,16 @@
     .clickable { cursor: pointer; }
     .hover-glow { transition: filter 0.25s ease; }
     .clickable:hover .hover-glow { filter: drop-shadow(0 0 8px rgba(232, 195, 122, 0.72)); }
+    .wish-star .wish-star-shape,
+    .wish-star .wish-halo,
+    .wish-star .wish-ring,
+    .wish-star .wish-rays,
+    .wish-star .wish-core {
+      transition: fill 0.45s ease, stroke 0.45s ease, opacity 0.45s ease;
+    }
+    .wish-star.lit .hover-glow {
+      filter: drop-shadow(0 0 12px rgba(255, 230, 125, 0.95));
+    }
 
     /* top caption */
     #sceneCaption {
@@ -980,11 +990,11 @@
           </g>
 
           <!-- wish stars -->
-          <g id="wishStar0" class="clickable wish-star" data-idx="0" transform="translate(4270, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="24" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="0.2"><path d="M-9 -9 L 9 9 M9 -9 L -9 9" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -21 L 5.6 -5.6 L 21 0 L 5.6 5.6 L 0 21 L -5.6 5.6 L -21 0 L -5.6 -5.6 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.2" fill="#FFFFFF" /></g></g></g>
-          <g id="wishStar1" class="clickable wish-star" data-idx="1" transform="translate(4380, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="23" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="1.1"><path d="M-8.5 -8.5 L 8.5 8.5 M8.5 -8.5 L -8.5 8.5" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -20 L 5.4 -5.4 L 20 0 L 5.4 5.4 L 0 20 L -5.4 5.4 L -20 0 L -5.4 -5.4 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4" fill="#FFFFFF" /></g></g></g>
-          <g id="wishStar2" class="clickable wish-star" data-idx="2" transform="translate(4500, 210)"><g class="hover-glow"><circle cx="0" cy="0" r="40" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="42" fill="url(#lanternHaloGrad)" opacity="0.58" /><circle class="wish-ring" cx="0" cy="0" r="26" fill="none" stroke="#FFF4C2" stroke-width="1.7" stroke-dasharray="4 5" opacity="0.76" /><g class="js-cue" data-phase="2.0"><path d="M-10 -10 L 10 10 M10 -10 L -10 10" stroke="#FFF7D4" stroke-width="1.7" stroke-linecap="round" opacity="0.75" /><path d="M0 -23 L 6.2 -6.2 L 23 0 L 6.2 6.2 L 0 23 L -6.2 6.2 L -23 0 L -6.2 -6.2 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.7" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.6" fill="#FFFFFF" /></g></g></g>
-          <g id="wishStar3" class="clickable wish-star" data-idx="3" transform="translate(4620, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="23" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="2.9"><path d="M-8.5 -8.5 L 8.5 8.5 M8.5 -8.5 L -8.5 8.5" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -20 L 5.4 -5.4 L 20 0 L 5.4 5.4 L 0 20 L -5.4 5.4 L -20 0 L -5.4 -5.4 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4" fill="#FFFFFF" /></g></g></g>
-          <g id="wishStar4" class="clickable wish-star" data-idx="4" transform="translate(4730, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="24" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="3.7"><path d="M-9 -9 L 9 9 M9 -9 L -9 9" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -21 L 5.6 -5.6 L 21 0 L 5.6 5.6 L 0 21 L -5.6 5.6 L -21 0 L -5.6 -5.6 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.2" fill="#FFFFFF" /></g></g></g>
+          <g id="wishStar0" class="clickable wish-star" data-idx="0" transform="translate(4270, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="32" fill="url(#lanternHaloGrad)" opacity="0.18" /><circle class="wish-ring" cx="0" cy="0" r="24" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="0.2"><g class="wish-rays" opacity="0.22"><path d="M-13 -13 L 13 13 M13 -13 L -13 13" stroke="#FFF9D6" stroke-width="1.8" stroke-linecap="round" /></g><path class="wish-star-shape" d="M0 -21 L 5.6 -5.6 L 21 0 L 5.6 5.6 L 0 21 L -5.6 5.6 L -21 0 L -5.6 -5.6 Z" fill="#D4DAF5" stroke="#F7F5FF" stroke-width="1.6" stroke-linejoin="round" /><circle class="wish-core" cx="0" cy="0" r="4.2" fill="#FFFFFF" opacity="0.55" /></g></g></g>
+          <g id="wishStar1" class="clickable wish-star" data-idx="1" transform="translate(4380, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="32" fill="url(#lanternHaloGrad)" opacity="0.18" /><circle class="wish-ring" cx="0" cy="0" r="23" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="1.1"><g class="wish-rays" opacity="0.22"><path d="M-12.5 -12.5 L 12.5 12.5 M12.5 -12.5 L -12.5 12.5" stroke="#FFF9D6" stroke-width="1.8" stroke-linecap="round" /></g><path class="wish-star-shape" d="M0 -20 L 5.4 -5.4 L 20 0 L 5.4 5.4 L 0 20 L -5.4 5.4 L -20 0 L -5.4 -5.4 Z" fill="#D4DAF5" stroke="#F7F5FF" stroke-width="1.6" stroke-linejoin="round" /><circle class="wish-core" cx="0" cy="0" r="4" fill="#FFFFFF" opacity="0.55" /></g></g></g>
+          <g id="wishStar2" class="clickable wish-star" data-idx="2" transform="translate(4500, 210)"><g class="hover-glow"><circle cx="0" cy="0" r="40" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="35" fill="url(#lanternHaloGrad)" opacity="0.2" /><circle class="wish-ring" cx="0" cy="0" r="26" fill="none" stroke="#FFF4C2" stroke-width="1.7" stroke-dasharray="4 5" opacity="0.76" /><g class="js-cue" data-phase="2.0"><g class="wish-rays" opacity="0.24"><path d="M-14 -14 L 14 14 M14 -14 L -14 14" stroke="#FFF9D6" stroke-width="1.9" stroke-linecap="round" /></g><path class="wish-star-shape" d="M0 -23 L 6.2 -6.2 L 23 0 L 6.2 6.2 L 0 23 L -6.2 6.2 L -23 0 L -6.2 -6.2 Z" fill="#D4DAF5" stroke="#F7F5FF" stroke-width="1.7" stroke-linejoin="round" /><circle class="wish-core" cx="0" cy="0" r="4.6" fill="#FFFFFF" opacity="0.55" /></g></g></g>
+          <g id="wishStar3" class="clickable wish-star" data-idx="3" transform="translate(4620, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="32" fill="url(#lanternHaloGrad)" opacity="0.18" /><circle class="wish-ring" cx="0" cy="0" r="23" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="2.9"><g class="wish-rays" opacity="0.22"><path d="M-12.5 -12.5 L 12.5 12.5 M12.5 -12.5 L -12.5 12.5" stroke="#FFF9D6" stroke-width="1.8" stroke-linecap="round" /></g><path class="wish-star-shape" d="M0 -20 L 5.4 -5.4 L 20 0 L 5.4 5.4 L 0 20 L -5.4 5.4 L -20 0 L -5.4 -5.4 Z" fill="#D4DAF5" stroke="#F7F5FF" stroke-width="1.6" stroke-linejoin="round" /><circle class="wish-core" cx="0" cy="0" r="4" fill="#FFFFFF" opacity="0.55" /></g></g></g>
+          <g id="wishStar4" class="clickable wish-star" data-idx="4" transform="translate(4730, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="32" fill="url(#lanternHaloGrad)" opacity="0.18" /><circle class="wish-ring" cx="0" cy="0" r="24" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="3.7"><g class="wish-rays" opacity="0.22"><path d="M-13 -13 L 13 13 M13 -13 L -13 13" stroke="#FFF9D6" stroke-width="1.8" stroke-linecap="round" /></g><path class="wish-star-shape" d="M0 -21 L 5.6 -5.6 L 21 0 L 5.6 5.6 L 0 21 L -5.6 5.6 L -21 0 L -5.6 -5.6 Z" fill="#D4DAF5" stroke="#F7F5FF" stroke-width="1.6" stroke-linejoin="round" /><circle class="wish-core" cx="0" cy="0" r="4.2" fill="#FFFFFF" opacity="0.55" /></g></g></g>
 
           <!-- cottage -->
           <g id="propCottage" class="clickable" transform="translate(4500, 488)">
@@ -2258,13 +2268,27 @@
           const firstDiscovery = !discoveredWishes.has(idx);
           discoveredWishes.add(idx);
 
+          starEl.classList.add('lit');
+          starEl.dataset.litAt = performance.now().toFixed(0);
           const ring = starEl.querySelector('.wish-ring');
           const halo = starEl.querySelector('.wish-halo');
-          if (ring) ring.setAttribute('opacity', '0.18');
-          if (halo) halo.setAttribute('opacity', '0.88');
+          const shape = starEl.querySelector('.wish-star-shape');
+          const rays = starEl.querySelector('.wish-rays');
+          const core = starEl.querySelector('.wish-core');
+          if (ring) ring.setAttribute('opacity', '0');
+          if (halo) {
+            halo.setAttribute('r', idx === 2 ? '54' : '48');
+            halo.setAttribute('opacity', '0.96');
+          }
+          if (shape) {
+            shape.setAttribute('fill', '#FFE67A');
+            shape.setAttribute('stroke', '#FFFFFF');
+          }
+          if (rays) rays.setAttribute('opacity', '1');
+          if (core) core.setAttribute('opacity', '1');
 
           playChime([587.33 + idx * 45, 880 + idx * 55], 0.06);
-          spawnBurst(wish.x, wish.y - 24, 14, ['#FFE98A', '#FFFBF6', '#D8CCF2']);
+          spawnBurst(wish.x, wish.y - 24, 18, ['#FFE98A', '#FFFBF6', '#FFD966']);
 
           openAnchoredCard({
             id: `wish-${idx}`,
@@ -2286,23 +2310,19 @@
       document.getElementById('propCottage').addEventListener('click', (e) => {
         e.stopPropagation();
         cottageLightsOn = !cottageLightsOn;
-        const winFill = cottageLightsOn ? '#FFE28A' : '#4C4A72';
-        const spillOp = cottageLightsOn ? '0.9' : '0';
-        const smokeOp = cottageLightsOn ? '0.85' : '0.2';
-        document.getElementById('cottageWinL').setAttribute('fill', winFill);
-        document.getElementById('cottageWinR').setAttribute('fill', winFill);
-        document.getElementById('cottageAtticWin').setAttribute('fill', winFill);
-        document.getElementById('porchLamp').setAttribute('fill', winFill);
+        const winColor = cottageLightsOn ? '#FFE28A' : '#6B658E';
+        document.getElementById('cottageWinL').setAttribute('fill', winColor);
+        document.getElementById('cottageWinR').setAttribute('fill', winColor);
+        document.getElementById('cottageAtticWin').setAttribute('fill', winColor);
+        document.getElementById('porchLamp').setAttribute('fill', cottageLightsOn ? '#FFE69A' : '#6B658E');
         document.getElementById('porchHalo').setAttribute('opacity', cottageLightsOn ? '0.85' : '0');
-        document.getElementById('cottageLightSpill').setAttribute('opacity', spillOp);
-        document.getElementById('cottageSmoke').setAttribute('opacity', smokeOp);
-        playChime(cottageLightsOn ? [523.25, 659.25] : [440, 349.23], 0.07);
-
+        document.getElementById('cottageLightSpill').setAttribute('opacity', cottageLightsOn ? '0.9' : '0');
+        document.getElementById('cottageSmoke').setAttribute('opacity', cottageLightsOn ? '0.85' : '0.25');
+        playChime(cottageLightsOn ? [523.25, 659.25, 783.99] : [440, 349.23], 0.06);
         if (cottageLightsOn) {
-          const now = performance.now();
-          pets.fluffy.hopUntil = now + 900;
-          pets.chewy.hopUntil = now + 900;
-          spawnBurst(4500, 460, 14, ['#FFE69A', '#FFFBF6']);
+          spawnBurst(4500, 490, 16, ['#FFE69A', '#FFFBF6']);
+          pets.fluffy.hopUntil = performance.now() + 700;
+          pets.chewy.hopUntil = performance.now() + 700;
         }
       });
 
@@ -2313,109 +2333,84 @@
           return;
         }
         if (currentZone !== 4) return;
-        if (extraFireflies.length >= 24) extraFireflies.shift();
-        extraFireflies.push({
-          x: e.clientX,
-          y: e.clientY,
-          vx: (Math.random() - 0.5) * 22,
-          vy: -8 - Math.random() * 14,
-          phase: Math.random() * Math.PI * 2,
-          r: 2.2 + Math.random() * 2.2
-        });
+        const rect = fxCanvas.getBoundingClientRect();
+        const fx = e.clientX - rect.left;
+        const fy = e.clientY - rect.top;
+        for (let i = 0; i < 4; i++) {
+          if (extraFireflies.length >= 28) extraFireflies.shift();
+          extraFireflies.push({
+            x: fx + (Math.random() - 0.5) * 28,
+            y: fy + (Math.random() - 0.5) * 28,
+            vx: (Math.random() - 0.5) * 18,
+            vy: -10 - Math.random() * 14,
+            r: 2 + Math.random() * 1.8,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
         playChime([783.99, 1046.5], 0.05);
       });
 
       document.getElementById('propTreeStar').addEventListener('click', (e) => {
         e.stopPropagation();
-        treeCascadeUntil = performance.now() + 2600;
-        playChime([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.06);
+        treeCascadeUntil = performance.now() + 3400;
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.07);
         spawnBurst(5500, 270, 24, ['#FFE066', '#FFFBF6', '#F6C6D4']);
+        pets.mango.hopUntil = performance.now() + 800;
       });
 
-      const cookiesLid = document.getElementById('cookiesLid');
-      const cookiesPop = document.getElementById('cookiesPop');
-      const innoutLid = document.getElementById('innoutLid');
-      const innoutPop = document.getElementById('innoutPop');
+      document.getElementById('propTreeLetter').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLetter();
+      });
 
       document.getElementById('propGiftCookies').addEventListener('click', (e) => {
         e.stopPropagation();
         if (!cookiesOpen) {
           cookiesOpen = true;
-          cookiesLid.setAttribute('transform', 'translate(-44, 24) rotate(-32)');
-          cookiesPop.setAttribute('transform', 'translate(0, -34) scale(1.06)');
-          cookiesPop.setAttribute('opacity', '1');
-          playChime([523.25, 659.25, 783.99], 0.07);
-          spawnBurst(5388, 505, 18, ['#FFE69A', '#F6C6D4', '#FFFBF6']);
+          document.getElementById('cookiesLid').setAttribute('transform', 'translate(-44, 24) rotate(-32)');
+          document.getElementById('cookiesPop').setAttribute('transform', 'translate(0, -34) scale(1)');
+          document.getElementById('cookiesPop').setAttribute('opacity', '1');
         }
-        const now = performance.now();
-        pets.fluffy.hopUntil = now + 1500;
-        pets.chewy.hopUntil = now + 1500;
-        showPetBubble('fluffy', 'Ooh warm cookies!!', 4800);
-        showPetBubble('chewy', 'Save me a crumb please!!', 4800);
-
+        playChime([523.25, 659.25, 783.99], 0.06);
+        spawnBurst(5388, 512, 18, ['#FFE69A', '#F6C6D4', '#FFFBF6']);
         openAnchoredCard({
           id: 'gift-cookies',
           x: 5388,
-          y: 452,
+          y: 468,
           below: false,
           isGift: true,
           title: 'Warm Chocolate Chip Cookies',
           body: 'Fresh out of the oven, soft in the middle, and reserved strictly for you.'
         });
+        showPetBubble('fluffy', 'Ooh warm cookies!!', 3800);
+        showPetBubble('chewy', 'Save me a crumb please!!', 3800);
+        pets.fluffy.hopUntil = performance.now() + 800;
+        pets.chewy.hopUntil = performance.now() + 800;
       });
 
       document.getElementById('propGiftInNOut').addEventListener('click', (e) => {
         e.stopPropagation();
         if (!innoutOpen) {
           innoutOpen = true;
-          innoutLid.setAttribute('transform', 'translate(44, 24) rotate(32)');
-          innoutPop.setAttribute('transform', 'translate(0, -34) scale(1.06)');
-          innoutPop.setAttribute('opacity', '1');
-          playChime([523.25, 659.25, 783.99], 0.07);
-          spawnBurst(5612, 505, 18, ['#FFE69A', '#E88484', '#FFFBF6']);
+          document.getElementById('innoutLid').setAttribute('transform', 'translate(44, 24) rotate(32)');
+          document.getElementById('innoutPop').setAttribute('transform', 'translate(0, -34) scale(1)');
+          document.getElementById('innoutPop').setAttribute('opacity', '1');
         }
-        const now = performance.now();
-        pets.fluffy.hopUntil = now + 1500;
-        pets.chewy.hopUntil = now + 1500;
-        showPetBubble('fluffy', 'Wait is that In-N-Out?!', 4800);
-        showPetBubble('chewy', 'FRIES!! I SMELL FRIES!!', 4800);
-
+        playChime([587.33, 739.99, 880], 0.06);
+        spawnBurst(5612, 512, 18, ['#FFE69A', '#E88484', '#FFFBF6']);
         openAnchoredCard({
           id: 'gift-innout',
           x: 5612,
-          y: 452,
+          y: 468,
           below: false,
           isGift: true,
           title: 'An In-N-Out Feast',
           body: 'Burger, fries, and a cold drink, because good food always makes a night better.'
         });
-      });
-
-      function openLetterModal() {
-        closeAnchoredCard();
-        letterOverlay.classList.add('open');
-        playChime([523.25, 659.25, 783.99], 0.08);
-      }
-
-      function closeLetterModal() {
-        letterOverlay.classList.remove('open');
-      }
-
-      function walkThroughAgain() {
-        closeLetterModal();
-        closeAnchoredCard();
-        resetZone1Envelope();
-        goToZone(0);
-      }
-
-      document.getElementById('propTreeLetter').addEventListener('click', (e) => { e.stopPropagation(); openLetterModal(); });
-      openLetterBtn.addEventListener('click', (e) => { e.stopPropagation(); openLetterModal(); });
-      walkAgainBtn.addEventListener('click', (e) => { e.stopPropagation(); walkThroughAgain(); });
-      letterClose.addEventListener('click', closeLetterModal);
-      letterBackBtn.addEventListener('click', closeLetterModal);
-      letterReplayBtn.addEventListener('click', walkThroughAgain);
-      letterOverlay.addEventListener('click', (e) => {
-        if (e.target === letterOverlay) closeLetterModal();
+        showPetBubble('fluffy', 'Wait is that In-N-Out?!', 3800);
+        showPetBubble('chewy', 'FRIES!! I SMELL FRIES!!', 3800);
+        pets.fluffy.hopUntil = performance.now() + 800;
+        pets.chewy.hopUntil = performance.now() + 800;
       });
 
       Object.keys(pets).forEach((key) => {
@@ -2423,39 +2418,70 @@
           e.stopPropagation();
           const p = pets[key];
           const lines = PET_LINES[key];
-          const line = lines[p.lineIdx % lines.length];
+          const msg = lines[p.lineIdx % lines.length];
           p.lineIdx++;
-          p.hopUntil = performance.now() + 1100;
-          showPetBubble(key, line, 3600);
-          playChime(key === 'mango' ? [783.99, 1046.5] : [523.25, 659.25], 0.06);
-          spawnBurst(p.x, p.y - 45, 10, ['#F6C6D4', '#FFE69A', '#FFFBF6']);
+          p.hopUntil = performance.now() + 720;
+          showPetBubble(key, msg, 3600);
+          playChime(
+            key === 'mango' ? [783.99, 987.77] : key === 'fluffy' ? [587.33, 783.99] : [523.25, 659.25],
+            0.05
+          );
+          spawnBurst(p.x, p.y - 46, 10, ['#F6C6D4', '#FFE69A', '#FFFBF6']);
         });
       });
 
-      worldSvg.addEventListener('click', () => {
-        if (activeCard) closeAnchoredCard();
+      function openLetter() {
+        closeAnchoredCard();
+        letterOverlay.classList.add('open');
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.07);
+      }
+
+      function closeLetter() {
+        letterOverlay.classList.remove('open');
+      }
+
+      function walkThroughAgain() {
+        closeLetter();
+        resetZone1Envelope();
+        goToZone(0);
+      }
+
+      openLetterBtn.addEventListener('click', (e) => { e.stopPropagation(); openLetter(); });
+      letterClose.addEventListener('click', (e) => { e.stopPropagation(); closeLetter(); });
+      letterBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeLetter(); });
+      walkAgainBtn.addEventListener('click', (e) => { e.stopPropagation(); walkThroughAgain(); });
+      letterReplayBtn.addEventListener('click', (e) => { e.stopPropagation(); walkThroughAgain(); });
+
+      letterOverlay.addEventListener('click', (e) => {
+        if (e.target === letterOverlay) closeLetter();
       });
 
-      window.addEventListener('pointermove', (e) => {
-        const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
-        const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
-        pointerNormX = nx;
-        pointerNormY = ny;
-        if (currentZone === 5) {
-          snowWind = clamp(snowWind + nx * 12, -90, 90);
+      document.addEventListener('click', (e) => {
+        if (activeCard && !anchoredBubble.contains(e.target)) {
+          closeAnchoredCard();
         }
-      }, { passive: true });
+      });
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          closeLetterModal();
-          closeAnchoredCard();
-          return;
+          if (letterOverlay.classList.contains('open')) closeLetter();
+          else if (activeCard) closeAnchoredCard();
+        } else if (!letterOverlay.classList.contains('open')) {
+          if (e.key === 'ArrowRight') goToZone(currentZone + 1);
+          else if (e.key === 'ArrowLeft') goToZone(currentZone - 1);
         }
-        if (letterOverlay.classList.contains('open')) return;
-        if (e.key === 'ArrowRight') goToZone(currentZone + 1);
-        else if (e.key === 'ArrowLeft') goToZone(currentZone - 1);
       });
+
+      let lastPtrX = 0;
+      window.addEventListener('pointermove', (e) => {
+        const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+        const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+        pointerNormX = clamp(nx, -1, 1);
+        pointerNormY = clamp(ny, -1, 1);
+        const dx = e.clientX - lastPtrX;
+        if (Math.abs(dx) < 80) snowWind = clamp(snowWind + dx * 0.45, -75, 75);
+        lastPtrX = e.clientX;
+      }, { passive: true });
 
       let touchStartX = 0;
       let touchStartY = 0;
@@ -2466,100 +2492,112 @@
       }, { passive: true });
 
       window.addEventListener('touchend', (e) => {
-        if (letterOverlay.classList.contains('open') || !touchStartX) return;
+        if (letterOverlay.classList.contains('open') || e.changedTouches.length !== 1) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        touchStartX = 0;
-        if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.45) {
           if (dx < 0) goToZone(currentZone + 1);
           else goToZone(currentZone - 1);
         }
       }, { passive: true });
 
       // main animation loop
-      const swayNodes = Array.from(document.querySelectorAll('.js-sway'));
-      const cueNodes = Array.from(document.querySelectorAll('.js-cue'));
-      const treeLightNodes = Array.from(document.querySelectorAll('.tree-light'));
-      const smokePuffs = Array.from(document.querySelectorAll('.smoke-puff'));
-      const elShootingStar = document.getElementById('shootingStar');
       const elWaterCanInner = document.getElementById('waterCanInner');
       const elWaterDrops = document.getElementById('waterDrops');
+      const elShootingStar = document.getElementById('shootingStar');
+      const cueNodes = Array.from(document.querySelectorAll('.js-cue'));
+      const wishStarEls = Array.from(document.querySelectorAll('.wish-star')).map((el, i) => ({
+        el,
+        ring: el.querySelector('.wish-ring'),
+        halo: el.querySelector('.wish-halo'),
+        rays: el.querySelector('.wish-rays'),
+        phase: i * 1.15
+      }));
+      const treeLightNodes = Array.from(document.querySelectorAll('.tree-light'));
+      const smokePuffs = Array.from(document.querySelectorAll('.smoke-puff'));
 
-      let lastTime = performance.now();
+      let lastFrame = performance.now();
 
       function animate(now) {
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
+        const dt = clamp((now - lastFrame) / 1000, 0.001, 0.05);
+        lastFrame = now;
         const t = now * 0.001;
 
         if (camAnim.active) {
-          const p = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
-          camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(p));
-          if (p >= 1) camAnim.active = false;
+          const cp = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
+          camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(cp));
+          if (cp >= 1) camAnim.active = false;
         }
         applyViewBox();
 
-        const camOffset = camX - 500;
-        const skyShiftX = camOffset * 0.75 + pointerNormX * 8;
-        const backShiftX = camOffset * 0.45 + pointerNormX * 14;
-        const foreShiftX = -camOffset * 0.22 - pointerNormX * 16;
-        layerSky.setAttribute('transform', `translate(${skyShiftX.toFixed(1)}, ${(pointerNormY * 4).toFixed(1)})`);
-        layerBack.setAttribute('transform', `translate(${backShiftX.toFixed(1)}, 0)`);
-        layerFore.setAttribute('transform', `translate(${foreShiftX.toFixed(1)}, 0)`);
-
-        for (let i = 0; i < cloudWraps.length; i++) {
-          const cw = cloudWraps[i];
-          const drift = ((t * cw.speed) % 260) - 130;
-          cw.el.setAttribute('transform', `translate(${(cw.baseX + drift).toFixed(1)}, ${cw.baseY})`);
-        }
-
         const zFloat = clamp((camX - 500) / 1000, 0, 5);
-        const z0 = Math.floor(zFloat);
-        const z1 = Math.min(5, z0 + 1);
-        const zt = zFloat - z0;
-        const p0 = SKY_PALETTES[z0];
-        const p1 = SKY_PALETTES[z1];
+        const i0 = Math.floor(zFloat);
+        const i1 = Math.min(5, i0 + 1);
+        const pf = zFloat - i0;
+        const p0 = SKY_PALETTES[i0];
+        const p1 = SKY_PALETTES[i1];
 
-        const topHex = rgbToHex(lerp(p0.top[0], p1.top[0], zt), lerp(p0.top[1], p1.top[1], zt), lerp(p0.top[2], p1.top[2], zt));
-        const midHex = rgbToHex(lerp(p0.mid[0], p1.mid[0], zt), lerp(p0.mid[1], p1.mid[1], zt), lerp(p0.mid[2], p1.mid[2], zt));
-        const botHex = rgbToHex(lerp(p0.bot[0], p1.bot[0], zt), lerp(p0.bot[1], p1.bot[1], zt), lerp(p0.bot[2], p1.bot[2], zt));
-        const cldHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], zt), lerp(p0.cloud[1], p1.cloud[1], zt), lerp(p0.cloud[2], p1.cloud[2], zt));
+        const topHex = rgbToHex(lerp(p0.top[0], p1.top[0], pf), lerp(p0.top[1], p1.top[1], pf), lerp(p0.top[2], p1.top[2], pf));
+        const midHex = rgbToHex(lerp(p0.mid[0], p1.mid[0], pf), lerp(p0.mid[1], p1.mid[1], pf), lerp(p0.mid[2], p1.mid[2], pf));
+        const botHex = rgbToHex(lerp(p0.bot[0], p1.bot[0], pf), lerp(p0.bot[1], p1.bot[1], pf), lerp(p0.bot[2], p1.bot[2], pf));
+        const cldHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], pf), lerp(p0.cloud[1], p1.cloud[1], pf), lerp(p0.cloud[2], p1.cloud[2], pf));
 
         skyStopTop.setAttribute('stop-color', topHex);
         skyStopMid.setAttribute('stop-color', midHex);
         skyStopBot.setAttribute('stop-color', botHex);
-        for (let i = 0; i < cloudShapes.length; i++) cloudShapes[i].setAttribute('fill', cldHex);
+        syncBrowserChrome(topHex, zFloat > 4.6);
 
-        celestialSun.setAttribute('opacity', lerp(p0.sun, p1.sun, zt).toFixed(2));
-        celestialMoon.setAttribute('opacity', lerp(p0.moon, p1.moon, zt).toFixed(2));
-        const starsGroupOp = lerp(p0.stars, p1.stars, zt);
-        ambientStars.setAttribute('opacity', starsGroupOp.toFixed(2));
-        if (starsGroupOp > 0.02) {
+        celestialSun.setAttribute('opacity', lerp(p0.sun, p1.sun, pf).toFixed(2));
+        celestialMoon.setAttribute('opacity', lerp(p0.moon, p1.moon, pf).toFixed(2));
+        ambientStars.setAttribute('opacity', lerp(p0.stars, p1.stars, pf).toFixed(2));
+        auroraWash.setAttribute('opacity', lerp(p0.aurora, p1.aurora, pf).toFixed(2));
+        zone6SnowGround.setAttribute('opacity', clamp((zFloat - 4.35) / 0.55, 0, 1).toFixed(3));
+
+        for (let i = 0; i < cloudShapes.length; i++) {
+          cloudShapes[i].setAttribute('fill', cldHex);
+        }
+
+        const skyOffX = (camX - 500) * 0.75 + pointerNormX * -10;
+        const skyOffY = pointerNormY * -5;
+        layerSky.setAttribute('transform', `translate(${skyOffX.toFixed(1)}, ${skyOffY.toFixed(1)})`);
+
+        const backOffX = (camX - 500) * 0.32 + pointerNormX * -6;
+        layerBack.setAttribute('transform', `translate(${backOffX.toFixed(1)}, 0)`);
+
+        const foreOffX = (camX - 500) * -0.05 + pointerNormX * 8;
+        layerFore.setAttribute('transform', `translate(${foreOffX.toFixed(1)}, 0)`);
+
+        for (let i = 0; i < cloudWraps.length; i++) {
+          const cw = cloudWraps[i];
+          const cx = ((cw.baseX + t * cw.speed) % 2400);
+          cw.el.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cw.baseY.toFixed(1)})`);
+        }
+
+        if (zFloat > 3.2) {
           for (let i = 0; i < starNodes.length; i++) {
-            const st = starNodes[i];
-            const tw = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
-            st.el.setAttribute('opacity', (st.baseOp * tw).toFixed(2));
+            const sn = starNodes[i];
+            const op = clamp(sn.baseOp + Math.sin(t * sn.speed + sn.phase) * 0.34, 0.12, 1);
+            sn.el.setAttribute('opacity', op.toFixed(2));
           }
         }
-        auroraWash.setAttribute('opacity', lerp(p0.aurora, p1.aurora, zt).toFixed(2));
 
-        const snowGroundOp = clamp((zFloat - 4.18) / 0.72, 0, 1);
-        zone6SnowGround.setAttribute('opacity', snowGroundOp.toFixed(3));
-
-        syncBrowserChrome(topHex, zFloat > 4.5);
-
-        const allSway = document.querySelectorAll('.js-sway');
-        for (let i = 0; i < allSway.length; i++) {
-          const el = allSway[i];
+        const swayList = document.querySelectorAll('.js-sway');
+        for (let i = 0; i < swayList.length; i++) {
+          const el = swayList[i];
           const ph = parseFloat(el.dataset.phase || '0');
-          el.setAttribute('transform', `rotate(${(Math.sin(t * 1.6 + ph) * 3.2).toFixed(2)})`);
+          const deg = Math.sin(t * 1.45 + ph) * 3.4;
+          el.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
         }
 
-        const popTulips = plantedTulipsGroup.querySelectorAll('.sprout-pop');
-        for (let i = 0; i < popTulips.length; i++) {
-          const el = popTulips[i];
-          const age = clamp((now - parseFloat(el.dataset.born)) / 420, 0, 1);
-          el.setAttribute('transform', `scale(${easeOutBack(age).toFixed(3)})`);
+        const pops = document.querySelectorAll('.sprout-pop');
+        for (let i = 0; i < pops.length; i++) {
+          const el = pops[i];
+          const age = clamp((now - parseFloat(el.dataset.born || '0')) / 520, 0, 1);
+          if (age < 1) {
+            el.setAttribute('transform', `scale(${easeOutBack(age).toFixed(3)})`);
+          } else if (el.getAttribute('transform') !== 'scale(1)') {
+            el.setAttribute('transform', 'scale(1)');
+          }
         }
 
         for (let i = 0; i < cueNodes.length; i++) {
@@ -2567,6 +2605,22 @@
           const ph = parseFloat(el.dataset.phase || '0');
           const sc = 0.92 + Math.sin(t * 2.6 + ph) * 0.1;
           el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
+        }
+
+        for (let i = 0; i < wishStarEls.length; i++) {
+          const ws = wishStarEls[i];
+          if (ws.el.classList.contains('lit')) {
+            const age = clamp((now - parseFloat(ws.el.dataset.litAt || '0')) / 450, 0, 1);
+            const pop = age < 1 ? 1 + Math.sin(age * Math.PI) * 0.45 : 1;
+            const rayScale = (0.95 + Math.sin(t * 3.8 + ws.phase) * 0.16) * pop;
+            const rayRot = Math.sin(t * 1.8 + ws.phase) * 14;
+            if (ws.rays) ws.rays.setAttribute('transform', `rotate(${rayRot.toFixed(1)}) scale(${rayScale.toFixed(3)})`);
+            if (ws.halo) ws.halo.setAttribute('opacity', (0.78 + Math.sin(t * 3.2 + ws.phase) * 0.2).toFixed(2));
+          } else if (ws.ring) {
+            const ringScale = 0.92 + Math.sin(t * 2.4 + ws.phase) * 0.1;
+            const ringRot = (t * 18 + i * 30) % 360;
+            ws.ring.setAttribute('transform', `rotate(${ringRot.toFixed(1)}) scale(${ringScale.toFixed(3)})`);
+          }
         }
 
         const b1 = document.getElementById('bfly1Inner');
