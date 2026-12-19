@@ -41,7 +41,7 @@
       height: 100%;
       min-height: 100dvh;
       overflow: hidden;
-      background: #D8D2F2;
+      background-color: #D8D2F2;
       font-family: var(--font-body);
       color: var(--ink);
       touch-action: manipulation;
@@ -50,9 +50,13 @@
     /* Full-viewport continuous world stage (edge-to-edge on iPhone/mobile) */
     #stage {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       width: 100%;
       height: 100%;
+      min-height: 100lvh;
       overflow: hidden;
     }
 
@@ -994,12 +998,12 @@
             <path d="M0 -9 L 2.5 -2.5 L 9 0 L 2.5 2.5 L 0 9 L -2.5 2.5 L -9 0 L -2.5 -2.5 Z" fill="#FFFDF4" />
           </g>
 
-          <!-- 5 Interactive Twinkling Wish Stars (upper arc so cards open cleanly below) -->
-          <g id="wishStar0" class="clickable wish-star" data-idx="0" transform="translate(4270, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="32" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="24" fill="url(#lanternHaloGrad)" opacity="0.22" /><g class="js-cue" data-phase="0.2"><path d="M0 -15 L 4 -4 L 15 0 L 4 4 L 0 15 L -4 4 L -15 0 L -4 -4 Z" fill="#FFF4C2" stroke="#E8C37A" stroke-width="1.5" /></g></g></g>
-          <g id="wishStar1" class="clickable wish-star" data-idx="1" transform="translate(4380, 220)"><g class="hover-glow"><circle cx="0" cy="0" r="32" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="24" fill="url(#lanternHaloGrad)" opacity="0.22" /><g class="js-cue" data-phase="1.1"><path d="M0 -14 L 3.8 -3.8 L 14 0 L 3.8 3.8 L 0 14 L -3.8 3.8 L -14 0 L -3.8 -3.8 Z" fill="#FFF4C2" stroke="#E8C37A" stroke-width="1.5" /></g></g></g>
-          <g id="wishStar2" class="clickable wish-star" data-idx="2" transform="translate(4500, 198)"><g class="hover-glow"><circle cx="0" cy="0" r="32" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="24" fill="url(#lanternHaloGrad)" opacity="0.22" /><g class="js-cue" data-phase="2.0"><path d="M0 -16 L 4.4 -4.4 L 16 0 L 4.4 4.4 L 0 16 L -4.4 4.4 L -16 0 L -4.4 -4.4 Z" fill="#FFF4C2" stroke="#E8C37A" stroke-width="1.5" /></g></g></g>
-          <g id="wishStar3" class="clickable wish-star" data-idx="3" transform="translate(4620, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="32" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="24" fill="url(#lanternHaloGrad)" opacity="0.22" /><g class="js-cue" data-phase="2.9"><path d="M0 -14 L 3.8 -3.8 L 14 0 L 3.8 3.8 L 0 14 L -3.8 3.8 L -14 0 L -3.8 -3.8 Z" fill="#FFF4C2" stroke="#E8C37A" stroke-width="1.5" /></g></g></g>
-          <g id="wishStar4" class="clickable wish-star" data-idx="4" transform="translate(4730, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="32" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="24" fill="url(#lanternHaloGrad)" opacity="0.22" /><g class="js-cue" data-phase="3.7"><path d="M0 -15 L 4 -4 L 15 0 L 4 4 L 0 15 L -4 4 L -15 0 L -4 -4 Z" fill="#FFF4C2" stroke="#E8C37A" stroke-width="1.5" /></g></g></g>
+          <!-- 5 Interactive Twinkling Wish Stars (bright, larger & framed by pulsing magic rings) -->
+          <g id="wishStar0" class="clickable wish-star" data-idx="0" transform="translate(4270, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="24" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="0.2"><path d="M-9 -9 L 9 9 M9 -9 L -9 9" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -21 L 5.6 -5.6 L 21 0 L 5.6 5.6 L 0 21 L -5.6 5.6 L -21 0 L -5.6 -5.6 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.2" fill="#FFFFFF" /></g></g></g>
+          <g id="wishStar1" class="clickable wish-star" data-idx="1" transform="translate(4380, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="23" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="1.1"><path d="M-8.5 -8.5 L 8.5 8.5 M8.5 -8.5 L -8.5 8.5" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -20 L 5.4 -5.4 L 20 0 L 5.4 5.4 L 0 20 L -5.4 5.4 L -20 0 L -5.4 -5.4 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4" fill="#FFFFFF" /></g></g></g>
+          <g id="wishStar2" class="clickable wish-star" data-idx="2" transform="translate(4500, 210)"><g class="hover-glow"><circle cx="0" cy="0" r="40" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="42" fill="url(#lanternHaloGrad)" opacity="0.58" /><circle class="wish-ring" cx="0" cy="0" r="26" fill="none" stroke="#FFF4C2" stroke-width="1.7" stroke-dasharray="4 5" opacity="0.76" /><g class="js-cue" data-phase="2.0"><path d="M-10 -10 L 10 10 M10 -10 L -10 10" stroke="#FFF7D4" stroke-width="1.7" stroke-linecap="round" opacity="0.75" /><path d="M0 -23 L 6.2 -6.2 L 23 0 L 6.2 6.2 L 0 23 L -6.2 6.2 L -23 0 L -6.2 -6.2 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.7" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.6" fill="#FFFFFF" /></g></g></g>
+          <g id="wishStar3" class="clickable wish-star" data-idx="3" transform="translate(4620, 222)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="23" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="2.9"><path d="M-8.5 -8.5 L 8.5 8.5 M8.5 -8.5 L -8.5 8.5" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -20 L 5.4 -5.4 L 20 0 L 5.4 5.4 L 0 20 L -5.4 5.4 L -20 0 L -5.4 -5.4 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4" fill="#FFFFFF" /></g></g></g>
+          <g id="wishStar4" class="clickable wish-star" data-idx="4" transform="translate(4730, 265)"><g class="hover-glow"><circle cx="0" cy="0" r="38" fill="transparent" stroke="none" /><circle class="wish-halo" cx="0" cy="0" r="38" fill="url(#lanternHaloGrad)" opacity="0.54" /><circle class="wish-ring" cx="0" cy="0" r="24" fill="none" stroke="#FFF4C2" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72" /><g class="js-cue" data-phase="3.7"><path d="M-9 -9 L 9 9 M9 -9 L -9 9" stroke="#FFF7D4" stroke-width="1.6" stroke-linecap="round" opacity="0.72" /><path d="M0 -21 L 5.6 -5.6 L 21 0 L 5.6 5.6 L 0 21 L -5.6 5.6 L -21 0 L -5.6 -5.6 Z" fill="#FFE98A" stroke="#FFFDF5" stroke-width="1.6" stroke-linejoin="round" /><circle cx="0" cy="0" r="4.2" fill="#FFFFFF" /></g></g></g>
 
           <!-- Cozy Twilight Cottage (tap to toggle warm lights ON / OFF) -->
           <g id="propCottage" class="clickable" transform="translate(4500, 488)">
@@ -1545,11 +1549,11 @@
       };
 
       const WISH_CARDS = [
-        { title: 'First wish',  body: 'May the coming months feel lighter, gentler, and full of easy mornings.', x: 4270, y: 288 },
-        { title: 'Second wish', body: 'May you laugh until your cheeks hurt with the people who genuinely get you.', x: 4380, y: 245 },
-        { title: 'Third wish',  body: 'May you always feel surrounded by people who treasure your gentle heart.', x: 4500, y: 222 },
-        { title: 'Fourth wish', body: 'May every quiet dream you have been holding onto start blooming in its own time.', x: 4620, y: 246 },
-        { title: 'Fifth wish',  body: 'May you never forget how bright you make the world simply by being in it.', x: 4730, y: 288 }
+        { title: 'First wish',  body: 'May the coming months feel lighter, gentler, and full of easy mornings.', x: 4270, y: 292 },
+        { title: 'Second wish', body: 'May you laugh until your cheeks hurt with the people who genuinely get you.', x: 4380, y: 250 },
+        { title: 'Third wish',  body: 'May you always feel surrounded by people who treasure your gentle heart.', x: 4500, y: 238 },
+        { title: 'Fourth wish', body: 'May every quiet dream you have been holding onto start blooming in its own time.', x: 4620, y: 250 },
+        { title: 'Fifth wish',  body: 'May you never forget how bright you make the world simply by being in it.', x: 4730, y: 292 }
       ];
 
       const PET_LINES = {
@@ -1872,14 +1876,12 @@
         };
       }
 
-      function syncBrowserChrome(topColor, groundHex) {
-        const key = `${topColor}|${groundHex}`;
-        if (key === lastChromeKey) return;
-        lastChromeKey = key;
-        if (themeColorMeta) themeColorMeta.setAttribute('content', topColor);
-        const grad = `linear-gradient(180deg, ${topColor} 0%, ${topColor} 48%, ${groundHex} 52%, ${groundHex} 100%)`;
-        document.documentElement.style.background = grad;
-        document.body.style.background = grad;
+      function syncBrowserChrome(topHex) {
+        if (topHex === lastChromeKey) return;
+        lastChromeKey = topHex;
+        if (themeColorMeta) themeColorMeta.setAttribute('content', topHex);
+        document.documentElement.style.backgroundColor = topHex;
+        document.body.style.backgroundColor = topHex;
       }
 
       /* =====================================================================
@@ -2375,7 +2377,12 @@
           if (opened) {
             const isNew = !discoveredWishes.has(idx);
             discoveredWishes.add(idx);
-            starEl.querySelector('.wish-halo').setAttribute('opacity', '0.78');
+            starEl.querySelector('.wish-halo').setAttribute('opacity', '0.92');
+            const ring = starEl.querySelector('.wish-ring');
+            if (ring) {
+              ring.setAttribute('stroke-dasharray', 'none');
+              ring.setAttribute('opacity', '0.26');
+            }
             updateHintForZone(4);
             playChime([587.33 + idx * 60, 880 + idx * 50], 0.06);
             spawnSparkles(w.x, w.y - 20, 10, '#FFF4C2');
@@ -2622,8 +2629,16 @@
       function rgbStr(c1, c2, t) {
         return `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
       }
+      function rgbHex(c1, c2, t) {
+        const toHex = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+        return `#${toHex(lerp(c1[0], c2[0], t))}${toHex(lerp(c1[1], c2[1], t))}${toHex(lerp(c1[2], c2[2], t))}`;
+      }
 
       const treeLights = Array.from(document.querySelectorAll('.tree-light'));
+      const wishRings = Array.from(document.querySelectorAll('.wish-star')).map((el) => ({
+        idx: parseInt(el.dataset.idx, 10),
+        ring: el.querySelector('.wish-ring')
+      }));
 
       function animate(nowMs) {
         const sec = nowMs * 0.001;
@@ -2660,6 +2675,7 @@
         const p1 = SKY_PALETTES[z1];
 
         const topColor = rgbStr(p0.top, p1.top, zt);
+        const topHex = rgbHex(p0.top, p1.top, zt);
         skyStopTop.setAttribute('stop-color', topColor);
         skyStopMid.setAttribute('stop-color', rgbStr(p0.mid, p1.mid, zt));
         skyStopBot.setAttribute('stop-color', rgbStr(p0.bot, p1.bot, zt));
@@ -2672,7 +2688,7 @@
         ambientStars.setAttribute('opacity', lerp(p0.stars, p1.stars, zt).toFixed(2));
         auroraWash.setAttribute('opacity', lerp(p0.aurora, p1.aurora, zt).toFixed(2));
 
-        syncBrowserChrome(topColor, zFloat > 4.45 ? '#EEF3FA' : '#B9D8B4');
+        syncBrowserChrome(topHex);
 
         // 4. Swaying foliage & pulsing sparkle cues
         document.querySelectorAll('.js-sway').forEach((el) => {
@@ -2684,6 +2700,13 @@
           const ph = parseFloat(el.dataset.phase || '0');
           const sc = 0.92 + 0.14 * Math.sin(sec * 2.8 + ph);
           el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
+        });
+        wishRings.forEach(({ idx, ring }) => {
+          if (!ring || discoveredWishes.has(idx)) return;
+          const pulse = 0.42 + 0.44 * Math.sin(sec * 2.6 + idx * 0.9);
+          const sc = 0.94 + 0.14 * Math.sin(sec * 2.6 + idx * 0.9);
+          ring.setAttribute('opacity', pulse.toFixed(2));
+          ring.setAttribute('transform', `scale(${sc.toFixed(3)})`);
         });
 
         // 5. Zone 2 butterflies
