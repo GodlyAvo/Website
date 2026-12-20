@@ -7,6 +7,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta id="themeColorMeta" name="theme-color" content="#E9D6E8" />
   <title>For Amarita | A Little World</title>
+  <meta name="description" content="A quiet little interactive Christmas world made just for you, with Fluffy, Chewy, and Mango." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="For Amarita | A quiet surprise for you" />
+  <meta property="og:description" content="Someone put together a tiny cozy place just for you this Christmas. Open with your sound on when you have a quiet minute." />
+  <meta property="og:image" content="preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="For Amarita | A quiet surprise for you" />
+  <meta name="twitter:description" content="Someone put together a tiny cozy place just for you this Christmas. Open with your sound on when you have a quiet minute." />
+  <meta name="twitter:image" content="preview.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='8' fill='%23FFF8EE' stroke='%235B443E' stroke-width='4'/%3E%3Cpath d='M6 16 L32 36 L58 16' fill='none' stroke='%235B443E' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='35' r='9' fill='%23E896AE' stroke='%235B443E' stroke-width='3'/%3E%3Cpath d='M32 39 C27 35 27 31 30 30.5 C31.3 30.3 32 31.8 32 32.5 C32 31.8 32.7 30.3 34 30.5 C37 31 37 35 32 39 Z' fill='%23FFFBF6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -54,7 +64,7 @@
       overflow: hidden;
     }
 
-    /* edge strips for iOS safari bar tint (> 10px tall so Safari reads CSS background-color live instead of stale pixel samples) */
+    /* edge strips for iOS safari bar tint */
     #topEdgeTint, #botEdgeTint {
       position: fixed;
       left: 0;
@@ -114,6 +124,37 @@
     }
     .wish-star.lit .hover-glow {
       filter: drop-shadow(0 0 12px rgba(255, 230, 125, 0.95));
+    }
+
+    .keepsake-prop .keepsake-cue {
+      transition: opacity 0.35s ease;
+    }
+    .keepsake-prop .keepsake-found {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .keepsake-prop.found .keepsake-cue {
+      opacity: 0;
+    }
+    .keepsake-prop.found .keepsake-found {
+      opacity: 1;
+    }
+    .keepsake-prop.found .hover-glow {
+      filter: drop-shadow(0 0 8px rgba(246, 198, 212, 0.78));
+    }
+
+    .tree-light {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+    }
+    .ornament-hit:hover .tree-light {
+      transform: scale(1.18);
+      filter: drop-shadow(0 0 6px rgba(255, 232, 138, 0.85));
+    }
+    .tree-light.rung {
+      transform: scale(1.38);
+      filter: drop-shadow(0 0 11px rgba(255, 240, 165, 1));
     }
 
     /* top caption */
@@ -275,9 +316,9 @@
 
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 12px; }
     .eq-bar { width: 2.5px; height: 4px; border-radius: 2px; background: currentColor; transition: height 0.2s ease; }
-    #musicBtn.on .eq-bar:nth-child(1) { animation: eqPulse 0.9s ease-in-out infinite; }
-    #musicBtn.on .eq-bar:nth-child(2) { animation: eqPulse 0.72s ease-in-out 0.18s infinite; }
-    #musicBtn.on .eq-bar:nth-child(3) { animation: eqPulse 0.84s ease-in-out 0.34s infinite; }
+    #musicBtn.playing .eq-bar:nth-child(1) { animation: eqPulse 0.9s ease-in-out infinite; }
+    #musicBtn.playing .eq-bar:nth-child(2) { animation: eqPulse 0.72s ease-in-out 0.18s infinite; }
+    #musicBtn.playing .eq-bar:nth-child(3) { animation: eqPulse 0.84s ease-in-out 0.34s infinite; }
 
     @keyframes eqPulse {
       0%, 100% { height: 4px; }
@@ -637,6 +678,7 @@
 
     .letter-action-btn:hover { background: var(--blush); transform: scale(1.03); }
     .letter-action-btn.secondary { background: rgba(255, 251, 246, 0.9); border-color: rgba(226, 190, 124, 0.75); }
+    .letter-action-btn.keepsake { background: linear-gradient(135deg, #FFF7E2 0%, #FCE4EC 100%); border-color: rgba(226, 190, 124, 0.92); }
 
     @media (max-width: 768px), (pointer: coarse) {
       #vignette { display: none; }
@@ -645,6 +687,11 @@
     @media (max-width: 640px) {
       #sceneCaption { top: calc(max(12px, env(safe-area-inset-top)) + 36px); padding: 12px 18px 13px; border-radius: 22px; }
       .caption-divider { margin: 5px auto 6px; width: 132px; }
+      body.scene-3 #sceneCaption { padding: 9px 15px 10px; }
+      body.scene-3 #storyTitle { font-size: 1.12rem; }
+      body.scene-3 .caption-divider { margin: 4px auto 4px; }
+      body.scene-3 #storyLines { gap: 3px; }
+      body.scene-3 .story-line { font-size: 0.78rem; line-height: 1.42; }
       #musicBtn { padding: 5px 10px; font-size: 0.74rem; }
       .pet-speech { max-width: 180px; font-size: 0.74rem; padding: 5px 10px; }
       #anchoredBubble { width: min(286px, 88vw); padding: 12px 42px 13px 15px; }
@@ -735,6 +782,10 @@
           <stop offset="58%" stop-color="#F7A23B" />
           <stop offset="100%" stop-color="#EB7D34" />
         </linearGradient>
+
+        <clipPath id="constellationClip">
+          <rect id="constellationClipRect" x="4255" y="210" width="0" height="110" />
+        </clipPath>
       </defs>
 
       <!-- sky backdrop -->
@@ -749,14 +800,18 @@
 
         <g id="ambientStars" opacity="0"></g>
 
-        <g id="celestialSun" transform="translate(755, 182)" opacity="0.92">
-          <circle cx="0" cy="0" r="95" fill="url(#sunGlow)" />
-          <circle cx="0" cy="0" r="38" fill="#FFF4BF" stroke="#E8C37A" stroke-width="2" />
+        <g id="celestialSun" class="clickable" transform="translate(755, 182)" opacity="0.92">
+          <g id="sunInner" class="hover-glow">
+            <circle cx="0" cy="0" r="95" fill="url(#sunGlow)" />
+            <circle cx="0" cy="0" r="38" fill="#FFF4BF" stroke="#E8C37A" stroke-width="2" />
+          </g>
         </g>
 
-        <g id="celestialMoon" transform="translate(1545, 188)" opacity="0">
-          <circle cx="0" cy="0" r="88" fill="url(#moonGlow)" />
-          <path d="M 10 -34 A 34 34 0 1 0 34 18 A 26 26 0 1 1 10 -34 Z" fill="#FFF3CF" stroke="#DFC78B" stroke-width="1.6" stroke-linejoin="round" />
+        <g id="celestialMoon" class="clickable" transform="translate(1545, 188)" opacity="0">
+          <g id="moonInner" class="hover-glow">
+            <circle cx="0" cy="0" r="88" fill="url(#moonGlow)" />
+            <path d="M 10 -34 A 34 34 0 1 0 34 18 A 26 26 0 1 1 10 -34 Z" fill="#FFF3CF" stroke="#DFC78B" stroke-width="1.6" stroke-linejoin="round" />
+          </g>
         </g>
 
         <!-- drifting clouds -->
@@ -1031,7 +1086,7 @@
           </g>
 
           <!-- 1. birdhouse -->
-          <g id="propBirdhouse" class="clickable" transform="translate(3285, 455)">
+          <g id="propBirdhouse" class="clickable keepsake-prop" transform="translate(3285, 455)">
             <circle cx="0" cy="-10" r="38" fill="transparent" />
             <g class="hover-glow">
               <rect x="-4.5" y="12" width="9" height="82" rx="3" fill="#B68E74" stroke="#5B443E" stroke-width="2.2" />
@@ -1040,24 +1095,26 @@
               <circle cx="0" cy="-12" r="9" fill="#5B443E" />
               <rect x="-10" y="3" width="20" height="4.5" rx="2" fill="#D7B49B" stroke="#5B443E" stroke-width="1.4" />
               <g transform="translate(0, -34)">
-                <g class="js-cue" data-phase="0.2">
+                <g class="js-cue keepsake-cue" data-phase="0.2">
                   <path d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z" fill="#FFE282" stroke="#5B443E" stroke-width="1.2" />
                 </g>
+                <path class="keepsake-found" d="M0 5.5 C -6.5 0, -7.5 -5.5, -3.2 -6.8 C -1 -7.4, 0 -5.2, 0 -4 C 0 -5.2, 1 -7.4, 3.2 -6.8 C 7.5 -5.5, 6.5 0, 0 5.5 Z" fill="#F28AA8" stroke="#5B443E" stroke-width="1.3" />
               </g>
             </g>
           </g>
 
           <!-- 2. watering can -->
-          <g id="propWaterCan" class="clickable" transform="translate(3392, 512)">
+          <g id="propWaterCan" class="clickable keepsake-prop" transform="translate(3392, 512)">
             <circle cx="0" cy="0" r="34" fill="transparent" />
             <g id="waterCanInner" class="hover-glow">
               <path d="M-16 -10 C -30 -10, -30 14, -16 14" fill="none" stroke="#5B443E" stroke-width="2.6" />
               <path d="M16 -2 L36 -18 L40 -12 L18 8 Z" fill="#E8B89A" stroke="#5B443E" stroke-width="2.1" stroke-linejoin="round" />
               <rect x="-18" y="-14" width="36" height="30" rx="6" fill="#E8B89A" stroke="#5B443E" stroke-width="2.2" />
               <g transform="translate(0, 1)">
-                <g class="js-cue" data-phase="1.1">
+                <g class="js-cue keepsake-cue" data-phase="1.1">
                   <path d="M0 -7.5 L2 -2 L7.5 0 L2 2 L0 7.5 L-2 2 L-7.5 0 L-2 -2 Z" fill="#FFE282" stroke="#5B443E" stroke-width="1.1" />
                 </g>
+                <path class="keepsake-found" d="M0 5.5 C -6.5 0, -7.5 -5.5, -3.2 -6.8 C -1 -7.4, 0 -5.2, 0 -4 C 0 -5.2, 1 -7.4, 3.2 -6.8 C 7.5 -5.5, 6.5 0, 0 5.5 Z" fill="#F28AA8" stroke="#5B443E" stroke-width="1.3" />
               </g>
             </g>
             <g id="waterDrops" opacity="0">
@@ -1068,7 +1125,7 @@
           </g>
 
           <!-- 3. sunbeam jar -->
-          <g id="propSunJar" class="clickable" transform="translate(3500, 445)">
+          <g id="propSunJar" class="clickable keepsake-prop" transform="translate(3500, 445)">
             <circle cx="0" cy="-16" r="38" fill="transparent" />
             <g class="hover-glow">
               <path d="M-28 96 L-28 -44 Q -28 -62, -10 -62 L0 -62 Q 0 -62, 0 -46" fill="none" stroke="#6B5650" stroke-width="3" stroke-linecap="round" />
@@ -1076,15 +1133,16 @@
               <rect x="-15" y="-42" width="30" height="36" rx="10" fill="#FFF7C8" stroke="#5B443E" stroke-width="2.2" />
               <rect x="-11" y="-47" width="22" height="7" rx="3" fill="#C9A286" stroke="#5B443E" stroke-width="1.8" />
               <g transform="translate(0, -24)">
-                <g class="js-cue" data-phase="2.0">
+                <g class="js-cue keepsake-cue" data-phase="2.0">
                   <path d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z" fill="#FFE282" stroke="#5B443E" stroke-width="1.2" />
                 </g>
+                <path class="keepsake-found" d="M0 5.5 C -6.5 0, -7.5 -5.5, -3.2 -6.8 C -1 -7.4, 0 -5.2, 0 -4 C 0 -5.2, 1 -7.4, 3.2 -6.8 C 7.5 -5.5, 6.5 0, 0 5.5 Z" fill="#F28AA8" stroke="#5B443E" stroke-width="1.3" />
               </g>
             </g>
           </g>
 
           <!-- 4. mailbox -->
-          <g id="propMailbox" class="clickable" transform="translate(3608, 488)">
+          <g id="propMailbox" class="clickable keepsake-prop" transform="translate(3608, 488)">
             <circle cx="0" cy="-12" r="36" fill="transparent" />
             <g class="hover-glow">
               <rect x="-4.5" y="4" width="9" height="62" rx="3" fill="#B68E74" stroke="#5B443E" stroke-width="2.2" />
@@ -1095,24 +1153,26 @@
                 <rect x="0" y="-23" width="11" height="7" rx="2" fill="#E896AE" stroke="#5B443E" stroke-width="1.6" />
               </g>
               <g transform="translate(-10, -8)">
-                <g class="js-cue" data-phase="3.1">
+                <g class="js-cue keepsake-cue" data-phase="3.1">
                   <path d="M0 -7.5 L2 -2 L7.5 0 L2 2 L0 7.5 L-2 2 L-7.5 0 L-2 -2 Z" fill="#FFE282" stroke="#5B443E" stroke-width="1.1" />
                 </g>
+                <path class="keepsake-found" d="M0 5.5 C -6.5 0, -7.5 -5.5, -3.2 -6.8 C -1 -7.4, 0 -5.2, 0 -4 C 0 -5.2, 1 -7.4, 3.2 -6.8 C 7.5 -5.5, 6.5 0, 0 5.5 Z" fill="#F28AA8" stroke="#5B443E" stroke-width="1.3" />
               </g>
             </g>
           </g>
 
           <!-- 5. folded blanket & moon pillow -->
-          <g id="propBlanket" class="clickable" transform="translate(3718, 515)">
+          <g id="propBlanket" class="clickable keepsake-prop" transform="translate(3718, 515)">
             <circle cx="0" cy="0" r="38" fill="transparent" />
             <g class="hover-glow">
               <rect x="-32" y="4" width="64" height="16" rx="8" fill="#D8CCF2" stroke="#5B443E" stroke-width="2.2" />
               <rect x="-28" y="-8" width="56" height="15" rx="7.5" fill="#F6C6D4" stroke="#5B443E" stroke-width="2.2" />
               <path d="M-6 -38 A18 18 0 1 0 18 -14 A14 14 0 1 1 -6 -38 Z" fill="#FFF9E6" stroke="#5B443E" stroke-width="2.1" stroke-linejoin="round" />
               <g transform="translate(-14, -1)">
-                <g class="js-cue" data-phase="4.0">
+                <g class="js-cue keepsake-cue" data-phase="4.0">
                   <path d="M0 -7.5 L2 -2 L7.5 0 L2 2 L0 7.5 L-2 2 L-7.5 0 L-2 -2 Z" fill="#FFE282" stroke="#5B443E" stroke-width="1.1" />
                 </g>
+                <path class="keepsake-found" d="M0 5.5 C -6.5 0, -7.5 -5.5, -3.2 -6.8 C -1 -7.4, 0 -5.2, 0 -4 C 0 -5.2, 1 -7.4, 3.2 -6.8 C 7.5 -5.5, 6.5 0, 0 5.5 Z" fill="#F28AA8" stroke="#5B443E" stroke-width="1.3" />
               </g>
             </g>
           </g>
@@ -1126,6 +1186,12 @@
           <g id="shootingStar" opacity="0">
             <line x1="-70" y1="-12" x2="0" y2="0" stroke="#FFF4BF" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
             <path d="M0 -9 L2.5 -2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5 -2.5 Z" fill="#FFE680" />
+          </g>
+
+          <!-- golden constellation revealed when all 5 wishes are lit -->
+          <g id="wishConstellation" opacity="0" clip-path="url(#constellationClip)" pointer-events="none">
+            <path d="M 4270 292 L 4380 250 L 4500 238 L 4620 250 L 4730 292" fill="none" stroke="#FFE99A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.26" />
+            <path d="M 4270 292 L 4380 250 L 4500 238 L 4620 250 L 4730 292" fill="none" stroke="#FFF4C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" />
           </g>
 
           <!-- five wish stars -->
@@ -1206,6 +1272,12 @@
               <circle class="smoke-puff" cx="56" cy="-115" r="7" fill="#D8D4EC" />
               <circle class="smoke-puff" cx="60" cy="-130" r="9.5" fill="#D8D4EC" />
               <circle class="smoke-puff" cx="54" cy="-145" r="11.5" fill="#D8D4EC" />
+              <g class="smoke-heart" opacity="0" transform="translate(56, -126)">
+                <path d="M0 4.6 C -6.4 -0.4, -7.2 -5.8, -3.2 -7.2 C -0.9 -7.9, 0 -5.7, 0 -4.5 C 0 -5.7, 0.9 -7.9, 3.2 -7.2 C 7.2 -5.8, 6.4 -0.4, 0 4.6 Z" fill="#F3DCE8" />
+              </g>
+              <g class="smoke-heart" opacity="0" transform="translate(56, -126)">
+                <path d="M0 3.8 C -5.2 -0.3, -6 -4.8, -2.6 -6 C -0.7 -6.6, 0 -4.8, 0 -3.8 C 0 -4.8, 0.7 -6.6, 2.6 -6 C 6 -4.8, 5.2 -0.3, 0 3.8 Z" fill="#E8DCF6" />
+              </g>
             </g>
             <g class="hover-glow">
               <rect x="44" y="-128" width="24" height="44" rx="3" fill="#A68D88" stroke="#5B443E" stroke-width="2.4" />
@@ -1233,6 +1305,7 @@
 
         <!-- zone 6: christmas tree & gifts -->
         <g id="zone6Props">
+          <rect id="snowSkyTap" x="5000" y="-120" width="1200" height="640" fill="transparent" />
           <g transform="translate(5500, 562)">
             <ellipse cx="0" cy="-145" rx="168" ry="178" fill="url(#treeAura)" opacity="0.88" />
             <ellipse cx="0" cy="4" rx="60" ry="15" fill="#F6C6D4" stroke="#5B443E" stroke-width="2.2" />
@@ -1249,16 +1322,43 @@
             <path d="M-74 -110 Q 0 -96, 74 -110" fill="none" stroke="#E8C37A" stroke-width="2.6" stroke-linecap="round" />
             <path d="M-48 -178 Q 0 -166, 48 -178" fill="none" stroke="#E8C37A" stroke-width="2.4" stroke-linecap="round" />
 
-            <!-- ornaments -->
-            <circle class="tree-light" cx="-62" cy="-54" r="6.5" fill="#D8CCF2" stroke="#5B443E" stroke-width="1.8" />
-            <circle class="tree-light" cx="-22" cy="-48" r="6.5" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.8" />
-            <circle class="tree-light" cx="24" cy="-50" r="6.5" fill="#C5E0F5" stroke="#5B443E" stroke-width="1.8" />
-            <circle class="tree-light" cx="64" cy="-56" r="6.5" fill="#FFE69A" stroke="#5B443E" stroke-width="1.8" />
-            <circle class="tree-light" cx="-46" cy="-124" r="6" fill="#FFE69A" stroke="#5B443E" stroke-width="1.8" />
-            <circle class="tree-light" cx="46" cy="-124" r="6" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.8" />
-            <circle class="tree-light" cx="-28" cy="-190" r="5.5" fill="#C5E0F5" stroke="#5B443E" stroke-width="1.8" />
-            <circle class="tree-light" cx="28" cy="-190" r="5.5" fill="#D8CCF2" stroke="#5B443E" stroke-width="1.8" />
-            <circle class="tree-light" cx="0" cy="-226" r="5.5" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.8" />
+            <!-- ornaments (playable glockenspiel) -->
+            <g class="ornament-hit clickable" data-note="0" data-ox="-62" data-oy="-54">
+              <circle cx="-62" cy="-54" r="16" fill="transparent" />
+              <circle class="tree-light" cx="-62" cy="-54" r="6.5" fill="#D8CCF2" stroke="#5B443E" stroke-width="1.8" />
+            </g>
+            <g class="ornament-hit clickable" data-note="1" data-ox="-22" data-oy="-48">
+              <circle cx="-22" cy="-48" r="16" fill="transparent" />
+              <circle class="tree-light" cx="-22" cy="-48" r="6.5" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.8" />
+            </g>
+            <g class="ornament-hit clickable" data-note="2" data-ox="24" data-oy="-50">
+              <circle cx="24" cy="-50" r="16" fill="transparent" />
+              <circle class="tree-light" cx="24" cy="-50" r="6.5" fill="#C5E0F5" stroke="#5B443E" stroke-width="1.8" />
+            </g>
+            <g class="ornament-hit clickable" data-note="3" data-ox="64" data-oy="-56">
+              <circle cx="64" cy="-56" r="16" fill="transparent" />
+              <circle class="tree-light" cx="64" cy="-56" r="6.5" fill="#FFE69A" stroke="#5B443E" stroke-width="1.8" />
+            </g>
+            <g class="ornament-hit clickable" data-note="4" data-ox="-46" data-oy="-124">
+              <circle cx="-46" cy="-124" r="16" fill="transparent" />
+              <circle class="tree-light" cx="-46" cy="-124" r="6" fill="#FFE69A" stroke="#5B443E" stroke-width="1.8" />
+            </g>
+            <g class="ornament-hit clickable" data-note="5" data-ox="46" data-oy="-124">
+              <circle cx="46" cy="-124" r="16" fill="transparent" />
+              <circle class="tree-light" cx="46" cy="-124" r="6" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.8" />
+            </g>
+            <g class="ornament-hit clickable" data-note="6" data-ox="-28" data-oy="-190">
+              <circle cx="-28" cy="-190" r="15" fill="transparent" />
+              <circle class="tree-light" cx="-28" cy="-190" r="5.5" fill="#C5E0F5" stroke="#5B443E" stroke-width="1.8" />
+            </g>
+            <g class="ornament-hit clickable" data-note="7" data-ox="28" data-oy="-190">
+              <circle cx="28" cy="-190" r="15" fill="transparent" />
+              <circle class="tree-light" cx="28" cy="-190" r="5.5" fill="#D8CCF2" stroke="#5B443E" stroke-width="1.8" />
+            </g>
+            <g class="ornament-hit clickable" data-note="8" data-ox="0" data-oy="-226">
+              <circle cx="0" cy="-226" r="15" fill="transparent" />
+              <circle class="tree-light" cx="0" cy="-226" r="5.5" fill="#F6C6D4" stroke="#5B443E" stroke-width="1.8" />
+            </g>
 
             <!-- star topper -->
             <g id="propTreeStar" class="clickable" transform="translate(0, -284)">
@@ -1411,6 +1511,10 @@
                     <circle cx="-1.6" cy="-1.9" r="2.1" fill="#FFFFFF" />
                     <circle cx="2" cy="1.8" r="0.9" fill="#FFFFFF" />
                   </g>
+                  <g id="fluffyHappyEyeL" opacity="0">
+                    <path d="M-5.2 1.2 Q 0 -4.8, 5.2 1.2" fill="none" stroke="#4D2F26" stroke-width="2.4" stroke-linecap="round" />
+                    <path d="M-5.2 0.2 L-8.2 -2" stroke="#4D2F26" stroke-width="1.6" stroke-linecap="round" />
+                  </g>
                 </g>
                 <g transform="translate(9.5, -2.5)">
                   <g id="fluffyEyeR">
@@ -1419,6 +1523,10 @@
                     <ellipse cx="-0.6" cy="2.2" rx="3.4" ry="2.2" fill="#7D4C34" />
                     <circle cx="-1.6" cy="-1.9" r="2.1" fill="#FFFFFF" />
                     <circle cx="2" cy="1.8" r="0.9" fill="#FFFFFF" />
+                  </g>
+                  <g id="fluffyHappyEyeR" opacity="0">
+                    <path d="M-5.2 1.2 Q 0 -4.8, 5.2 1.2" fill="none" stroke="#4D2F26" stroke-width="2.4" stroke-linecap="round" />
+                    <path d="M5.2 0.2 L8.2 -2" stroke="#4D2F26" stroke-width="1.6" stroke-linecap="round" />
                   </g>
                 </g>
 
@@ -1488,6 +1596,7 @@
                     <circle cx="-1.6" cy="-1.9" r="2.1" fill="#FFFFFF" />
                     <circle cx="2" cy="1.8" r="0.9" fill="#FFFFFF" />
                   </g>
+                  <path id="chewyHappyEyeL" d="M-5.2 1.2 Q 0 -4.8, 5.2 1.2" fill="none" stroke="#4D2F26" stroke-width="2.5" stroke-linecap="round" opacity="0" />
                 </g>
                 <g transform="translate(9.5, -2.5)">
                   <g id="chewyEyeR">
@@ -1496,6 +1605,7 @@
                     <circle cx="-1.6" cy="-1.9" r="2.1" fill="#FFFFFF" />
                     <circle cx="2" cy="1.8" r="0.9" fill="#FFFFFF" />
                   </g>
+                  <path id="chewyHappyEyeR" d="M-5.2 1.2 Q 0 -4.8, 5.2 1.2" fill="none" stroke="#4D2F26" stroke-width="2.5" stroke-linecap="round" opacity="0" />
                 </g>
 
                 <!-- nose & smile -->
@@ -1549,6 +1659,7 @@
                     <circle cx="0.4" cy="0" r="2.2" fill="#3B2621" />
                     <circle cx="-0.4" cy="-0.8" r="0.9" fill="#FFFFFF" />
                   </g>
+                  <path id="mangoHappyEye" d="M-3.2 0.8 Q 0 -3.2, 3.2 0.8" fill="none" stroke="#3B2621" stroke-width="2" stroke-linecap="round" opacity="0" />
                 </g>
 
                 <!-- beak -->
@@ -1581,13 +1692,13 @@
     <div id="storyLines"></div>
   </header>
 
-  <button id="musicBtn" class="on" type="button" aria-label="Toggle winter lullaby music">
+  <button id="musicBtn" type="button" aria-label="Toggle winter lullaby music">
     <span class="eq-bars" aria-hidden="true">
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
     </span>
-    <span id="musicLabel">Music on</span>
+    <span id="musicLabel">Tap for music</span>
   </button>
 
   <div id="anchoredBubble" role="dialog" aria-modal="false">
@@ -1649,6 +1760,7 @@
         Pedrito (and yes, Pedirot too)
       </div>
       <div class="letter-footer-actions">
+        <button id="letterSaveBtn" class="letter-action-btn keepsake" type="button">Save as keepsake</button>
         <button id="letterBackBtn" class="letter-action-btn" type="button">Back to the snow</button>
         <button id="letterReplayBtn" class="letter-action-btn secondary" type="button">Walk through again</button>
       </div>
@@ -1804,6 +1916,8 @@
       const layerFore = document.getElementById('layerFore');
       const celestialSun = document.getElementById('celestialSun');
       const celestialMoon = document.getElementById('celestialMoon');
+      const sunInner = document.getElementById('sunInner');
+      const moonInner = document.getElementById('moonInner');
       const ambientStars = document.getElementById('ambientStars');
       const auroraWash = document.getElementById('auroraWash');
       const cloudShapes = Array.from(document.querySelectorAll('.cloud-shape'));
@@ -1833,6 +1947,7 @@
 
       const letterOverlay = document.getElementById('letterOverlay');
       const letterClose = document.getElementById('letterClose');
+      const letterSaveBtn = document.getElementById('letterSaveBtn');
       const letterBackBtn = document.getElementById('letterBackBtn');
       const letterReplayBtn = document.getElementById('letterReplayBtn');
 
@@ -1882,10 +1997,11 @@
           head: document.getElementById('fluffyHead'),
           tail: document.getElementById('fluffyTail'),
           eyes: [document.getElementById('fluffyEyeL'), document.getElementById('fluffyEyeR')],
+          happyEyes: [document.getElementById('fluffyHappyEyeL'), document.getElementById('fluffyHappyEyeR')],
           bubble: document.getElementById('petBubbleFluffy'),
           x: 360, y: 565, fromX: 360, fromY: 565, toX: 360, toY: 565,
           travelStart: 0, travelDur: 3000, traveling: false,
-          hopUntil: 0, nextBlink: 1.8, blinkEnd: 0, nextIdle: 4.2, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, happyUntil: 0, nextBlink: 1.8, blinkEnd: 0, nextIdle: 4.2, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
         },
         chewy: {
           el: document.getElementById('charChewy'),
@@ -1893,10 +2009,11 @@
           head: document.getElementById('chewyHead'),
           tail: document.getElementById('chewyTail'),
           eyes: [document.getElementById('chewyEyeL'), document.getElementById('chewyEyeR')],
+          happyEyes: [document.getElementById('chewyHappyEyeL'), document.getElementById('chewyHappyEyeR')],
           bubble: document.getElementById('petBubbleChewy'),
           x: 640, y: 565, fromX: 640, fromY: 565, toX: 640, toY: 565,
           travelStart: 0, travelDur: 2900, traveling: false,
-          hopUntil: 0, nextBlink: 2.6, blinkEnd: 0, nextIdle: 3.5, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, happyUntil: 0, nextBlink: 2.6, blinkEnd: 0, nextIdle: 3.5, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
         },
         mango: {
           el: document.getElementById('charMango'),
@@ -1904,10 +2021,11 @@
           head: document.getElementById('mangoHead'),
           wing: document.getElementById('mangoWing'),
           eyes: [document.getElementById('mangoEye')],
+          happyEyes: [document.getElementById('mangoHappyEye')],
           bubble: document.getElementById('petBubbleMango'),
           x: 695, y: 428, fromX: 695, fromY: 428, toX: 695, toY: 428,
           travelStart: 0, travelDur: 2800, traveling: false,
-          hopUntil: 0, nextBlink: 2.1, blinkEnd: 0, nextIdle: 3.1, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, happyUntil: 0, nextBlink: 2.1, blinkEnd: 0, nextIdle: 3.1, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
         }
       };
 
@@ -1919,11 +2037,22 @@
       let innoutOpen = false;
       let treeCascadeUntil = 0;
       let shootingStarStart = -1;
+      let constellationStart = -1;
+      let extraHeartSmokeUntil = 0;
       let wateringUntil = 0;
       let plantedTulipCount = 0;
+      let sunWiggleUntil = 0;
+      let moonWiggleUntil = 0;
+      let petWelcomeTimer = null;
+      let petTappedOnce = false;
+
+      const bflyFlights = [
+        { active: false, start: 0, dur: 2500, dir: 1 },
+        { active: false, start: 0, dur: 2700, dir: -1 }
+      ];
 
       let activeCard = null;
-      const bloom = { active: false, startedOnce: false, startMs: 0, durationMs: 13800, progress: 0 };
+      const bloom = { active: false, startedOnce: false, celebrated: false, startMs: 0, durationMs: 13800, progress: 0 };
 
       // background music & chimes
       let audioEnabled = true;
@@ -1932,10 +2061,41 @@
       let lullabyTimer = null;
       let melodyStep = 0;
 
-      const LULLABY_NOTES = [
+      const DAY_LULLABY_NOTES = [
         349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00,
         349.23, 440.00, 523.25, 698.46, 659.25, 523.25, 440.00, 523.25
       ];
+
+      const NIGHT_LULLABY_NOTES = [
+        293.66, 349.23, 440.00, 523.25, 659.25, 523.25, 440.00, 349.23,
+        261.63, 329.63, 392.00, 523.25, 587.33, 523.25, 440.00, 392.00
+      ];
+
+      function updateMusicUi() {
+        const isPlaying = Boolean(audioEnabled && audioCtx && audioCtx.state === 'running');
+        musicBtn.classList.toggle('playing', isPlaying);
+        musicBtn.classList.toggle('on', audioEnabled);
+        if (!audioEnabled) {
+          musicLabel.textContent = 'Music off';
+        } else if (isPlaying) {
+          musicLabel.textContent = 'Music on';
+        } else {
+          musicLabel.textContent = 'Tap for music';
+        }
+      }
+
+      function scheduleLullabyTick() {
+        if (lullabyTimer) clearTimeout(lullabyTimer);
+        if (!audioEnabled || !audioCtx) {
+          lullabyTimer = null;
+          return;
+        }
+        const tempoMs = currentZone >= 4 ? 920 : 720;
+        lullabyTimer = setTimeout(() => {
+          playLullabyTick();
+          scheduleLullabyTick();
+        }, tempoMs);
+      }
 
       function initAudio() {
         if (!audioEnabled) return;
@@ -1944,6 +2104,7 @@
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (!Ctx) return;
             audioCtx = new Ctx();
+            audioCtx.onstatechange = updateMusicUi;
             const lp = audioCtx.createBiquadFilter();
             lp.type = 'lowpass';
             lp.frequency.value = 1850;
@@ -1953,35 +2114,58 @@
             lp.connect(audioCtx.destination);
           }
           if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
+            audioCtx.resume().then(() => {
+              if (masterGain && audioEnabled && audioCtx.state === 'running') {
+                masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+                masterGain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.8);
+              }
+              updateMusicUi();
+            }).catch(() => {});
           }
           if (masterGain && audioCtx.state === 'running') {
             masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
             masterGain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.8);
           }
           if (!lullabyTimer) {
-            lullabyTimer = setInterval(playLullabyTick, 720);
+            scheduleLullabyTick();
           }
+          updateMusicUi();
         } catch (e) {}
       }
 
       function playLullabyTick() {
         if (!audioEnabled || !audioCtx || audioCtx.state !== 'running') return;
         const now = audioCtx.currentTime;
-        const freq = LULLABY_NOTES[melodyStep % LULLABY_NOTES.length];
+        const isNight = currentZone >= 4;
+        const notes = isNight ? NIGHT_LULLABY_NOTES : DAY_LULLABY_NOTES;
+        const freq = notes[melodyStep % notes.length];
         melodyStep++;
 
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
-        osc.type = 'triangle';
+        osc.type = isNight ? 'sine' : 'triangle';
         osc.frequency.setValueAtTime(freq, now);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.14, now + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+        g.gain.linearRampToValueAtTime(isNight ? 0.13 : 0.14, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + (isNight ? 1.85 : 1.45));
         osc.connect(g);
         g.connect(masterGain);
         osc.start(now);
-        osc.stop(now + 1.5);
+        osc.stop(now + (isNight ? 1.9 : 1.5));
+
+        if (isNight && melodyStep % 2 === 0) {
+          const chime = audioCtx.createOscillator();
+          const cg = audioCtx.createGain();
+          chime.type = 'sine';
+          chime.frequency.setValueAtTime(freq * 2, now);
+          cg.gain.setValueAtTime(0.0001, now);
+          cg.gain.linearRampToValueAtTime(0.032, now + 0.02);
+          cg.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+          chime.connect(cg);
+          cg.connect(masterGain);
+          chime.start(now);
+          chime.stop(now + 1.2);
+        }
 
         if (melodyStep % 4 === 1) {
           const pad = audioCtx.createOscillator();
@@ -1989,12 +2173,12 @@
           pad.type = 'sine';
           pad.frequency.setValueAtTime(freq * 0.5, now);
           pg.gain.setValueAtTime(0.0001, now);
-          pg.gain.linearRampToValueAtTime(0.08, now + 0.35);
-          pg.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+          pg.gain.linearRampToValueAtTime(isNight ? 0.095 : 0.08, now + 0.35);
+          pg.gain.exponentialRampToValueAtTime(0.0001, now + (isNight ? 2.9 : 2.4));
           pad.connect(pg);
           pg.connect(masterGain);
           pad.start(now);
-          pad.stop(now + 2.5);
+          pad.stop(now + (isNight ? 3.0 : 2.5));
         }
       }
 
@@ -2018,7 +2202,8 @@
         });
       }
 
-      function unlockAudioOnce() {
+      function unlockAudioOnce(e) {
+        if (e && e.target && musicBtn.contains(e.target)) return;
         if (audioEnabled) initAudio();
       }
       window.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
@@ -2026,16 +2211,28 @@
 
       musicBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        const wasRunning = Boolean(audioCtx && audioCtx.state === 'running');
+        if (audioEnabled && !wasRunning) {
+          initAudio();
+          playChime([523.25, 659.25, 783.99], 0.06);
+          updateMusicUi();
+          return;
+        }
         audioEnabled = !audioEnabled;
-        musicBtn.classList.toggle('on', audioEnabled);
-        musicLabel.textContent = audioEnabled ? 'Music on' : 'Music off';
         if (audioEnabled) {
           initAudio();
           playChime([523.25, 659.25, 783.99], 0.06);
-        } else if (masterGain && audioCtx) {
-          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-          masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+        } else {
+          if (lullabyTimer) {
+            clearTimeout(lullabyTimer);
+            lullabyTimer = null;
+          }
+          if (masterGain && audioCtx) {
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+          }
         }
+        updateMusicUi();
       });
 
       // math & viewport helpers
@@ -2157,6 +2354,7 @@
       const ambientParticles = [];
       const burstParticles = [];
       const extraFireflies = [];
+      const extraSnowflakes = [];
 
       for (let i = 0; i < 64; i++) {
         ambientParticles.push({
@@ -2169,22 +2367,56 @@
         });
       }
 
+      function spawnScreenBurst(sx, sy, count = 16, colors = ['#FFE69A', '#F6C6D4', '#FFFBF6'], shape = 'dot') {
+        for (let i = 0; i < count; i++) {
+          if (shape === 'heart') {
+            burstParticles.push({
+              x: sx + (Math.random() - 0.5) * 34,
+              y: sy + (Math.random() - 0.5) * 16,
+              vx: (Math.random() - 0.5) * 34,
+              vy: -38 - Math.random() * 48,
+              r: 5 + Math.random() * 3.5,
+              life: 1,
+              decay: 0.58 + Math.random() * 0.28,
+              color: colors[i % colors.length],
+              shape: 'heart',
+              phase: Math.random() * Math.PI * 2
+            });
+          } else {
+            const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+            const spd = 40 + Math.random() * 95;
+            burstParticles.push({
+              x: sx,
+              y: sy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 24,
+              r: 2 + Math.random() * 3.2,
+              life: 1,
+              decay: 0.9 + Math.random() * 0.7,
+              color: colors[i % colors.length],
+              shape: 'dot'
+            });
+          }
+        }
+      }
+
       function spawnBurst(worldX, worldY, count = 16, colors = ['#FFE69A', '#F6C6D4', '#FFFBF6']) {
         const pt = worldToScreen(worldX, worldY);
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-          const spd = 40 + Math.random() * 95;
-          burstParticles.push({
-            x: pt.x,
-            y: pt.y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 24,
-            r: 2 + Math.random() * 3.2,
-            life: 1,
-            decay: 0.9 + Math.random() * 0.7,
-            color: colors[i % colors.length]
-          });
-        }
+        spawnScreenBurst(pt.x, pt.y, count, colors, 'dot');
+      }
+
+      function spawnHearts(worldX, worldY, count = 7, colors = ['#F57A96', '#F6A8BE', '#FFD1DF', '#FFE69A']) {
+        const pt = worldToScreen(worldX, worldY);
+        spawnScreenBurst(pt.x, pt.y, count, colors, 'heart');
+      }
+
+      function drawCanvasHeart(ctx, x, y, size) {
+        ctx.beginPath();
+        ctx.moveTo(x, y + size * 0.35);
+        ctx.bezierCurveTo(x - size, y - size * 0.35, x - size * 0.6, y - size * 1.1, x, y - size * 0.45);
+        ctx.bezierCurveTo(x + size * 0.6, y - size * 1.1, x + size, y - size * 0.35, x, y + size * 0.35);
+        ctx.closePath();
+        ctx.fill();
       }
 
       // popups & pet bubbles
@@ -2265,6 +2497,7 @@
 
         const st = STORIES[zoneIdx];
         document.body.classList.toggle('night-mode', st.night);
+        document.body.classList.toggle('scene-3', zoneIdx === 2);
         storyTitle.classList.remove('visible');
         storyTitle.textContent = st.title;
         void storyTitle.offsetWidth;
@@ -2313,6 +2546,10 @@
         const clamped = clamp(zoneIdx, 0, ZONE_CENTERS.length - 1);
         const now = performance.now();
         closeAnchoredCard();
+        if (clamped !== 0 && petWelcomeTimer) {
+          clearTimeout(petWelcomeTimer);
+          petWelcomeTimer = null;
+        }
 
         currentZone = clamped;
         const targetX = ZONE_CENTERS[clamped];
@@ -2400,9 +2637,24 @@
       function startTulipBloom(startAt = performance.now()) {
         bloom.active = true;
         bloom.startedOnce = true;
+        bloom.celebrated = false;
         bloom.startMs = startAt;
         bloom.progress = 0;
         renderTulipBloom(0, startAt * 0.001);
+      }
+
+      function celebrateTulipBloom(now) {
+        if (bloom.celebrated) return;
+        bloom.celebrated = true;
+        if (currentZone !== 2) return;
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.075);
+        spawnBurst(2514, 385, 22, ['#FFE69A', '#F6C6D4', '#FFFBF6', '#D8CCF2']);
+        Object.keys(pets).forEach((k) => {
+          const p = pets[k];
+          p.hopUntil = now + 1350;
+          p.happyUntil = now + 2100;
+          spawnHearts(p.x, p.y - (k === 'mango' ? 38 : 54), 5);
+        });
       }
 
       function renderTulipBloom(p, tSec) {
@@ -2554,16 +2806,27 @@
       ['propBfly1', 'propBfly2'].forEach((id, idx) => {
         document.getElementById(id).addEventListener('click', (e) => {
           e.stopPropagation();
-          playChime(idx === 0 ? [659.25, 880] : [587.33, 783.99], 0.06);
-          const pos = idx === 0 ? [1440, 415] : [1615, 375];
-          spawnBurst(pos[0], pos[1], 12, ['#F6C6D4', '#D8CCF2', '#FFE69A']);
+          playChime(idx === 0 ? [659.25, 880, 1046.5] : [587.33, 783.99, 987.77], 0.055);
+          bflyFlights[idx] = { active: true, start: performance.now(), dur: idx === 0 ? 2500 : 2700, dir: idx === 0 ? 1 : -1 };
+          const r = document.getElementById(id).getBoundingClientRect();
+          spawnScreenBurst(r.left + r.width / 2, r.top + r.height / 2, 14, ['#F6C6D4', '#D8CCF2', '#FFE69A']);
         });
       });
+
+      const ZONE4_PROP_IDS = {
+        birdhouse: 'propBirdhouse',
+        watercan: 'propWaterCan',
+        sunjar: 'propSunJar',
+        mailbox: 'propMailbox',
+        blanket: 'propBlanket'
+      };
 
       function handleZone4Keepsake(key) {
         const card = ZONE4_CARDS[key];
         const firstDiscovery = !discoveredZ4.has(key);
         discoveredZ4.add(key);
+        const propEl = document.getElementById(ZONE4_PROP_IDS[key]);
+        if (propEl) propEl.classList.add('found');
         playChime([523.25, 659.25, 783.99], 0.06);
         spawnBurst(card.x, card.y + 30, 14, ['#FFE69A', '#F6C6D4', '#FFFBF6']);
 
@@ -2633,7 +2896,9 @@
           updateHintBar(4);
 
           if (firstDiscovery && discoveredWishes.size === 5) {
-            shootingStarStart = performance.now();
+            const nowTs = performance.now();
+            shootingStarStart = nowTs;
+            constellationStart = nowTs;
             playChime([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.07);
           }
         });
@@ -2652,14 +2917,56 @@
         document.getElementById('cottageSmoke').setAttribute('opacity', cottageLightsOn ? '0.85' : '0.25');
         playChime(cottageLightsOn ? [523.25, 659.25, 783.99] : [440, 349.23], 0.06);
         if (cottageLightsOn) {
+          const nowTs = performance.now();
+          extraHeartSmokeUntil = nowTs + 5200;
           spawnBurst(4500, 490, 16, ['#FFE69A', '#FFFBF6']);
-          pets.fluffy.hopUntil = performance.now() + 700;
-          pets.chewy.hopUntil = performance.now() + 700;
+          pets.fluffy.hopUntil = nowTs + 700;
+          pets.chewy.hopUntil = nowTs + 700;
+          pets.fluffy.happyUntil = nowTs + 1500;
+          pets.chewy.happyUntil = nowTs + 1500;
         }
+      });
+
+      function triggerSunEasterEgg() {
+        if (currentZone >= 4) return;
+        sunWiggleUntil = performance.now() + 920;
+        const r = celestialSun.getBoundingClientRect();
+        spawnScreenBurst(r.left + r.width / 2, r.top + r.height / 2, 22, ['#FFF4BF', '#FFE27A', '#FFD19A', '#FFFFFF']);
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.06);
+      }
+
+      function triggerMoonEasterEgg() {
+        if (currentZone < 4) return;
+        moonWiggleUntil = performance.now() + 1000;
+        const r = celestialMoon.getBoundingClientRect();
+        spawnScreenBurst(r.left + r.width / 2, r.top + r.height / 2, 24, ['#FFF5D6', '#FFE69A', '#D8CCF2', '#FFFFFF']);
+        playChime([659.25, 783.99, 987.77, 1318.5], 0.065);
+      }
+
+      function isPointOnMoon(clientX, clientY) {
+        if (currentZone < 4) return false;
+        const r = celestialMoon.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        return Math.hypot(clientX - cx, clientY - cy) <= Math.max(46, r.width * 0.34);
+      }
+
+      celestialSun.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerSunEasterEgg();
+      });
+
+      celestialMoon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerMoonEasterEgg();
       });
 
       document.getElementById('twilightSkyTap').addEventListener('click', (e) => {
         e.stopPropagation();
+        if (isPointOnMoon(e.clientX, e.clientY)) {
+          triggerMoonEasterEgg();
+          return;
+        }
         if (activeCard) {
           closeAnchoredCard();
           return;
@@ -2682,12 +2989,65 @@
         playChime([783.99, 1046.5], 0.05);
       });
 
+      document.getElementById('snowSkyTap').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isPointOnMoon(e.clientX, e.clientY)) {
+          triggerMoonEasterEgg();
+          return;
+        }
+        if (activeCard) {
+          closeAnchoredCard();
+          return;
+        }
+        if (currentZone !== 5) return;
+        const rect = fxCanvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        for (let i = 0; i < 8; i++) {
+          if (extraSnowflakes.length >= 48) extraSnowflakes.shift();
+          extraSnowflakes.push({
+            x: sx + (Math.random() - 0.5) * 38,
+            y: sy + (Math.random() - 0.5) * 24,
+            vx: (Math.random() - 0.5) * 22,
+            vy: 28 + Math.random() * 34,
+            r: 2.2 + Math.random() * 2.4,
+            phase: Math.random() * Math.PI * 2,
+            life: 1
+          });
+        }
+        spawnScreenBurst(sx, sy, 8, ['#FFFFFF', '#E2ECFA', '#FFF5D6']);
+        playChime([880, 1174.66], 0.055);
+      });
+
       document.getElementById('propTreeStar').addEventListener('click', (e) => {
         e.stopPropagation();
-        treeCascadeUntil = performance.now() + 3400;
+        const nowTs = performance.now();
+        treeCascadeUntil = nowTs + 3400;
         playChime([523.25, 659.25, 783.99, 1046.5], 0.07);
         spawnBurst(5500, 270, 24, ['#FFE066', '#FFFBF6', '#F6C6D4']);
-        pets.mango.hopUntil = performance.now() + 800;
+        pets.mango.hopUntil = nowTs + 800;
+        pets.mango.happyUntil = nowTs + 1600;
+      });
+
+      const ORNAMENT_NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98];
+      document.querySelectorAll('.ornament-hit').forEach((hitEl) => {
+        hitEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const noteIdx = parseInt(hitEl.dataset.note, 10) || 0;
+          const ox = parseFloat(hitEl.dataset.ox || '0');
+          const oy = parseFloat(hitEl.dataset.oy || '0');
+          const bulb = hitEl.querySelector('.tree-light');
+          const freq = ORNAMENT_NOTES[noteIdx % ORNAMENT_NOTES.length];
+          playChime([freq, freq * 2], 0.03);
+          spawnBurst(5500 + ox, 562 + oy, 10, [bulb ? bulb.getAttribute('fill') : '#FFE69A', '#FFFBF6', '#FFE69A']);
+          if (bulb) {
+            bulb.classList.remove('rung');
+            void bulb.getBoundingClientRect();
+            bulb.classList.add('rung');
+            clearTimeout(bulb._ringTimer);
+            bulb._ringTimer = setTimeout(() => bulb.classList.remove('rung'), 420);
+          }
+        });
       });
 
       document.getElementById('propTreeLetter').addEventListener('click', (e) => {
@@ -2716,8 +3076,13 @@
         });
         showPetBubble('fluffy', 'Ooh warm cookies!!', 3800);
         showPetBubble('chewy', 'Save me a crumb please!!', 3800);
-        pets.fluffy.hopUntil = performance.now() + 800;
-        pets.chewy.hopUntil = performance.now() + 800;
+        spawnHearts(pets.fluffy.x, pets.fluffy.y - 52, 4);
+        spawnHearts(pets.chewy.x, pets.chewy.y - 52, 4);
+        const nowTs = performance.now();
+        pets.fluffy.hopUntil = nowTs + 800;
+        pets.chewy.hopUntil = nowTs + 800;
+        pets.fluffy.happyUntil = nowTs + 1800;
+        pets.chewy.happyUntil = nowTs + 1800;
       });
 
       document.getElementById('propGiftInNOut').addEventListener('click', (e) => {
@@ -2741,471 +3106,889 @@
         });
         showPetBubble('fluffy', 'Wait is that In-N-Out?!', 3800);
         showPetBubble('chewy', 'FRIES!! I SMELL FRIES!!', 3800);
-        pets.fluffy.hopUntil = performance.now() + 800;
-        pets.chewy.hopUntil = performance.now() + 800;
+        spawnHearts(pets.fluffy.x, pets.fluffy.y - 52, 4);
+        spawnHearts(pets.chewy.x, pets.chewy.y - 52, 4);
+        const nowTs = performance.now();
+        pets.fluffy.hopUntil = nowTs + 800;
+        pets.chewy.hopUntil = nowTs + 800;
+        pets.fluffy.happyUntil = nowTs + 1800;
+        pets.chewy.happyUntil = nowTs + 1800;
       });
 
       Object.keys(pets).forEach((key) => {
         pets[key].el.addEventListener('click', (e) => {
           e.stopPropagation();
+          petTappedOnce = true;
+          if (petWelcomeTimer) {
+            clearTimeout(petWelcomeTimer);
+            petWelcomeTimer = null;
+          }
           const p = pets[key];
           const lines = PET_LINES[key];
           const msg = lines[p.lineIdx % lines.length];
           p.lineIdx++;
-          p.hopUntil = performance.now() + 720;
+          const nowTs = performance.now();
+          p.hopUntil = nowTs + 720;
+          p.happyUntil = nowTs + 1650;
           showPetBubble(key, msg, 3600);
           playChime(
             key === 'mango' ? [783.99, 987.77] : key === 'fluffy' ? [587.33, 783.99] : [523.25, 659.25],
             0.05
           );
-          spawnBurst(p.x, p.y - 46, 10, ['#F6C6D4', '#FFE69A', '#FFFBF6']);
+          spawnHearts(p.x, p.y - (key === 'mango' ? 38 : 54), 7);
         });
       });
 
       let letterCloseTimer = null;
 
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = text.trim().split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? `${line} ${words[i]}` : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function traceRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      async function saveLetterPostcard() {
+        if (!letterSaveBtn || letterSaveBtn.disabled) return;
+        const originalText = 'Save as keepsake';
+        letterSaveBtn.disabled = true;
+        letterSaveBtn.textContent = 'Creating postcard...';
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]);
+          }
+
+          const heading = (document.getElementById('letterHeading')?.textContent || 'Merry Christmas, Amarita').trim();
+          const paragraphs = Array.from(document.querySelectorAll('#letterCard p'))
+            .map((p) => p.textContent.trim())
+            .filter(Boolean);
+          const signLines = (document.querySelector('#letterCard .letter-sign')?.innerText || 'With love,\nPedrito (and yes, Pedirot too)')
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          const W = 1200;
+          const cardX = 88;
+          const cardY = 92;
+          const cardW = W - cardX * 2;
+          const textX = cardX + 94;
+          const textMaxW = cardW - 188;
+
+          const measureCanvas = document.createElement('canvas');
+          const mCtx = measureCanvas.getContext('2d');
+          mCtx.font = '600 30px "Nunito", system-ui, sans-serif';
+          const wrappedParas = paragraphs.map((p) => wrapCanvasText(mCtx, p, textMaxW));
+          const bodyLineH = 49;
+          const paraGap = 28;
+          let totalBodyH = 0;
+          wrappedParas.forEach((lines, idx) => {
+            totalBodyH += lines.length * bodyLineH + (idx < wrappedParas.length - 1 ? paraGap : 0);
+          });
+
+          const cardH = Math.max(1220, 290 + totalBodyH + 225);
+          const H = cardH + cardY * 2;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+
+          // cozy twilight sky frame
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+          bgGrad.addColorStop(0, '#1D2246');
+          bgGrad.addColorStop(0.55, '#2E3361');
+          bgGrad.addColorStop(1, '#474D7A');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          // soft background stars
+          for (let i = 0; i < 65; i++) {
+            const sx = (i * 197 + 41) % W;
+            const sy = (i * 263 + 29) % H;
+            const sr = 1.6 + (i % 3) * 1.1;
+            ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 233, 168, 0.72)' : 'rgba(255, 251, 246, 0.55)';
+            ctx.beginPath();
+            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // parchment card shadow & fill
+          ctx.save();
+          ctx.shadowColor = 'rgba(10, 12, 30, 0.45)';
+          ctx.shadowBlur = 46;
+          ctx.shadowOffsetY = 18;
+          const cardGrad = ctx.createLinearGradient(0, cardY, 0, cardY + cardH);
+          cardGrad.addColorStop(0, '#FFFBF4');
+          cardGrad.addColorStop(1, '#FDEEE8');
+          traceRoundedRect(ctx, cardX, cardY, cardW, cardH, 36);
+          ctx.fillStyle = cardGrad;
+          ctx.fill();
+          ctx.restore();
+
+          // gold outer border & blush inner border
+          traceRoundedRect(ctx, cardX, cardY, cardW, cardH, 36);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#E2BE7C';
+          ctx.stroke();
+
+          traceRoundedRect(ctx, cardX + 18, cardY + 18, cardW - 36, cardH - 36, 26);
+          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = 'rgba(232, 150, 174, 0.62)';
+          ctx.stroke();
+
+          // holly ornament
+          const cx = W / 2;
+          const hy = cardY + 84;
+          ctx.save();
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = '#5B443E';
+          ctx.fillStyle = '#9BC297';
+          ctx.beginPath();
+          ctx.moveTo(cx, hy);
+          ctx.bezierCurveTo(cx - 20, hy - 20, cx - 42, hy - 14, cx - 34, hy + 6);
+          ctx.bezierCurveTo(cx - 26, hy + 16, cx - 10, hy + 10, cx, hy);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#A9CDA6';
+          ctx.beginPath();
+          ctx.moveTo(cx, hy);
+          ctx.bezierCurveTo(cx + 20, hy - 20, cx + 42, hy - 14, cx + 34, hy + 6);
+          ctx.bezierCurveTo(cx + 26, hy + 16, cx + 10, hy + 10, cx, hy);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#E88484';
+          [[-7, 1], [7, 1], [0, -7]].forEach(([bx, by]) => {
+            ctx.beginPath();
+            ctx.arc(cx + bx, hy + by, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          });
+          ctx.restore();
+
+          // heading
+          ctx.fillStyle = '#5A3942';
+          ctx.font = 'italic 600 58px "Fraunces", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(heading, cx, cardY + 166);
+
+          // delicate divider line
+          const divGrad = ctx.createLinearGradient(cx - 140, 0, cx + 140, 0);
+          divGrad.addColorStop(0, 'rgba(226, 190, 124, 0)');
+          divGrad.addColorStop(0.5, 'rgba(226, 190, 124, 0.85)');
+          divGrad.addColorStop(1, 'rgba(226, 190, 124, 0)');
+          ctx.strokeStyle = divGrad;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx - 140, cardY + 196);
+          ctx.lineTo(cx + 140, cardY + 196);
+          ctx.stroke();
+
+          // letter body
+          ctx.fillStyle = '#6B4D54';
+          ctx.font = '600 30px "Nunito", system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          let curY = cardY + 262;
+          wrappedParas.forEach((lines) => {
+            lines.forEach((ln) => {
+              ctx.fillText(ln, textX, curY);
+              curY += bodyLineH;
+            });
+            curY += paraGap;
+          });
+
+          // signature
+          ctx.fillStyle = '#B56A7D';
+          ctx.font = '700 54px "Caveat", cursive';
+          ctx.textAlign = 'right';
+          let sigY = curY + 34;
+          signLines.forEach((ln) => {
+            ctx.fillText(ln, cardX + cardW - 94, sigY);
+            sigY += 62;
+          });
+
+          // tiny footer note
+          ctx.fillStyle = 'rgba(181, 106, 125, 0.55)';
+          ctx.font = '700 20px "Nunito", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('For Amarita \u2726 A Little World', cx, cardY + cardH - 42);
+
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          if (!blob) throw new Error('Could not export image');
+
+          const filename = 'For-Amarita-Christmas-Letter.png';
+          let shared = false;
+          if (navigator.share && navigator.canShare) {
+            try {
+              const file = new File([blob], filename, { type: 'image/png' });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  files: [file],
+                  title: 'Merry Christmas, Amarita'
+                });
+                shared = true;
+              }
+            } catch (err) {
+              if (err && err.name === 'AbortError') {
+                shared = true;
+              }
+            }
+          }
+
+          if (!shared) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+          }
+
+          playChime([523.25, 659.25, 783.99, 1046.5], 0.06);
+          letterSaveBtn.textContent = shared ? 'Ready to save!' : 'Saved postcard!';
+          setTimeout(() => {
+            letterSaveBtn.textContent = originalText;
+            letterSaveBtn.disabled = false;
+          }, 1800);
+        } catch (err) {
+          letterSaveBtn.textContent = 'Could not save';
+          setTimeout(() => {
+            letterSaveBtn.textContent = originalText;
+            letterSaveBtn.disabled = false;
+          }, 1800);
+        }
+      }
+
       function openLetter() {
-        clearTimeout(letterCloseTimer);
         closeAnchoredCard();
+        if (letterCloseTimer) {
+          clearTimeout(letterCloseTimer);
+          letterCloseTimer = null;
+        }
         letterOverlay.classList.add('showing');
-        void letterOverlay.offsetWidth;
-        letterOverlay.classList.add('open');
-        playChime([523.25, 659.25, 783.99, 1046.5], 0.07);
+        requestAnimationFrame(() => letterOverlay.classList.add('open'));
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.075);
+        spawnBurst(5500, 405, 22, ['#FFE69A', '#F6C6D4', '#FFFBF6']);
       }
 
       function closeLetter() {
         letterOverlay.classList.remove('open');
-        clearTimeout(letterCloseTimer);
+        if (letterCloseTimer) clearTimeout(letterCloseTimer);
         letterCloseTimer = setTimeout(() => {
           letterOverlay.classList.remove('showing');
-          refreshSafariBars();
+          letterCloseTimer = null;
         }, 360);
       }
 
       function walkThroughAgain() {
         closeLetter();
         resetZone1Envelope();
+        bloom.active = false;
+        bloom.startedOnce = false;
+        bloom.celebrated = false;
+        bloom.progress = 0;
         goToZone(0);
       }
 
-      openLetterBtn.addEventListener('click', (e) => { e.stopPropagation(); openLetter(); });
-      letterClose.addEventListener('click', (e) => { e.stopPropagation(); closeLetter(); });
-      letterBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeLetter(); });
-      walkAgainBtn.addEventListener('click', (e) => { e.stopPropagation(); walkThroughAgain(); });
-      letterReplayBtn.addEventListener('click', (e) => { e.stopPropagation(); walkThroughAgain(); });
-
+      letterSaveBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        saveLetterPostcard();
+      });
+      letterClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLetter();
+      });
+      letterBackBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLetter();
+      });
+      letterReplayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        walkThroughAgain();
+      });
+      openLetterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLetter();
+      });
+      walkAgainBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        walkThroughAgain();
+      });
       letterOverlay.addEventListener('click', (e) => {
         if (e.target === letterOverlay) closeLetter();
       });
 
-      document.addEventListener('click', (e) => {
-        if (activeCard && !anchoredBubble.contains(e.target)) {
-          closeAnchoredCard();
-        }
+      // stage click, pointer parallax, keyboard & swipe navigation
+      stageEl.addEventListener('click', () => {
+        if (activeCard) closeAnchoredCard();
       });
+
+      window.addEventListener('pointermove', (e) => {
+        const w = window.innerWidth || 1000;
+        const h = window.innerHeight || 720;
+        pointerNormX = clamp((e.clientX / w - 0.5) * 2, -1, 1);
+        pointerNormY = clamp((e.clientY / h - 0.5) * 2, -1, 1);
+      }, { passive: true });
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (letterOverlay.classList.contains('open')) closeLetter();
-          else if (activeCard) closeAnchoredCard();
-        } else if (!letterOverlay.classList.contains('open')) {
-          if (e.key === 'ArrowRight') goToZone(currentZone + 1);
-          else if (e.key === 'ArrowLeft') goToZone(currentZone - 1);
+        if (letterOverlay.classList.contains('open')) {
+          if (e.key === 'Escape') closeLetter();
+          return;
+        }
+        if (e.key === 'Escape' && activeCard) {
+          closeAnchoredCard();
+        } else if (e.key === 'ArrowRight') {
+          goToZone(currentZone + 1);
+        } else if (e.key === 'ArrowLeft') {
+          goToZone(currentZone - 1);
         }
       });
-
-      let lastPtrX = 0;
-      window.addEventListener('pointermove', (e) => {
-        const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
-        const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
-        pointerNormX = clamp(nx, -1, 1);
-        pointerNormY = clamp(ny, -1, 1);
-        const dx = e.clientX - lastPtrX;
-        if (Math.abs(dx) < 80) snowWind = clamp(snowWind + dx * 0.45, -75, 75);
-        lastPtrX = e.clientX;
-      }, { passive: true });
 
       let touchStartX = 0;
       let touchStartY = 0;
-      window.addEventListener('touchstart', (e) => {
-        if (letterOverlay.classList.contains('open') || e.touches.length !== 1) return;
+      let touchTracking = false;
+
+      stageEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || letterOverlay.classList.contains('open')) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
+        touchTracking = true;
       }, { passive: true });
 
-      window.addEventListener('touchend', (e) => {
-        if (letterOverlay.classList.contains('open') || e.changedTouches.length !== 1) return;
+      stageEl.addEventListener('touchend', (e) => {
+        if (!touchTracking || !e.changedTouches.length) return;
+        touchTracking = false;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.45) {
-          if (dx < 0) goToZone(currentZone + 1);
-          else goToZone(currentZone - 1);
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+          if (dx < 0 && currentZone < ZONE_CENTERS.length - 1) goToZone(currentZone + 1);
+          else if (dx > 0 && currentZone > 0) goToZone(currentZone - 1);
         }
       }, { passive: true });
 
-      // main animation loop
+      // cached animation refs
+      const elWishConstellation = document.getElementById('wishConstellation');
+      const elConstellationClipRect = document.getElementById('constellationClipRect');
+      const elShootingStar = document.getElementById('shootingStar');
       const elWaterCanInner = document.getElementById('waterCanInner');
       const elWaterDrops = document.getElementById('waterDrops');
-      const elShootingStar = document.getElementById('shootingStar');
-      const cueNodes = Array.from(document.querySelectorAll('.js-cue'));
-      const wishStarEls = Array.from(document.querySelectorAll('.wish-star')).map((el, i) => ({
-        el,
-        ring: el.querySelector('.wish-ring'),
-        halo: el.querySelector('.wish-halo'),
-        rays: el.querySelector('.wish-rays'),
-        phase: i * 1.15
-      }));
-      const treeLightNodes = Array.from(document.querySelectorAll('.tree-light'));
-      const smokePuffs = Array.from(document.querySelectorAll('.smoke-puff'));
+      const elBfly1 = document.getElementById('propBfly1');
+      const elBfly1Inner = document.getElementById('bfly1Inner');
+      const elBfly2 = document.getElementById('propBfly2');
+      const elBfly2Inner = document.getElementById('bfly2Inner');
+      const smokePuffs = Array.from(document.querySelectorAll('#cottageSmoke .smoke-puff'));
+      const smokeHearts = Array.from(document.querySelectorAll('#cottageSmoke .smoke-heart'));
+      const treeLights = Array.from(document.querySelectorAll('.tree-light'));
 
-      let lastFrame = performance.now();
+      let lastFrameMs = performance.now();
+      let lastExtraSmokeBurstMs = 0;
 
-      function animate(now) {
-        const dt = clamp((now - lastFrame) / 1000, 0.001, 0.05);
-        lastFrame = now;
-        const t = now * 0.001;
-
-        let camJustSettled = false;
-        if (camAnim.active) {
-          const cp = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
-          camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(cp));
-          if (cp >= 1) {
-            camAnim.active = false;
-            camJustSettled = true;
-          }
-        }
-        applyViewBox();
-
-        const zFloat = clamp((camX - 500) / 1000, 0, 5);
-        const i0 = Math.floor(zFloat);
-        const i1 = Math.min(5, i0 + 1);
-        const pf = zFloat - i0;
+      function updateSkyAndParallax(tSec) {
+        const zoneFloat = clamp((camX - 500) / 1000, 0, SKY_PALETTES.length - 1);
+        const i0 = Math.floor(zoneFloat);
+        const i1 = Math.min(SKY_PALETTES.length - 1, i0 + 1);
+        const f = zoneFloat - i0;
         const p0 = SKY_PALETTES[i0];
         const p1 = SKY_PALETTES[i1];
 
-        const topR = lerp(p0.top[0], p1.top[0], pf);
-        const topG = lerp(p0.top[1], p1.top[1], pf);
-        const topB = lerp(p0.top[2], p1.top[2], pf);
-        const midR = lerp(p0.mid[0], p1.mid[0], pf);
-        const midG = lerp(p0.mid[1], p1.mid[1], pf);
-        const midB = lerp(p0.mid[2], p1.mid[2], pf);
-        const botR = lerp(p0.bot[0], p1.bot[0], pf);
-        const botG = lerp(p0.bot[1], p1.bot[1], pf);
-        const botB = lerp(p0.bot[2], p1.bot[2], pf);
-
-        const topHex = rgbToHex(topR, topG, topB);
-        const midHex = rgbToHex(midR, midG, midB);
-        const botHex = rgbToHex(botR, botG, botB);
-        const cldHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], pf), lerp(p0.cloud[1], p1.cloud[1], pf), lerp(p0.cloud[2], p1.cloud[2], pf));
-
-        const snowFade = clamp((zFloat - 4.35) / 0.55, 0, 1);
-        const skyGradFrac = clamp((getVisibleTopY() + 1200) / 3200, 0, 1);
-        let visTopHex;
-        if (skyGradFrac <= 0.56) {
-          const seg = skyGradFrac / 0.56;
-          visTopHex = rgbToHex(lerp(topR, midR, seg), lerp(topG, midG, seg), lerp(topB, midB, seg));
-        } else {
-          const seg = (skyGradFrac - 0.56) / 0.44;
-          visTopHex = rgbToHex(lerp(midR, botR, seg), lerp(midG, botG, seg), lerp(midB, botB, seg));
-        }
-        const visBotHex = rgbToHex(lerp(169, 232, snowFade), lerp(205, 237, snowFade), lerp(166, 242, snowFade));
+        const topHex = rgbToHex(lerp(p0.top[0], p1.top[0], f), lerp(p0.top[1], p1.top[1], f), lerp(p0.top[2], p1.top[2], f));
+        const midHex = rgbToHex(lerp(p0.mid[0], p1.mid[0], f), lerp(p0.mid[1], p1.mid[1], f), lerp(p0.mid[2], p1.mid[2], f));
+        const botHex = rgbToHex(lerp(p0.bot[0], p1.bot[0], f), lerp(p0.bot[1], p1.bot[1], f), lerp(p0.bot[2], p1.bot[2], f));
+        const cloudHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], f), lerp(p0.cloud[1], p1.cloud[1], f), lerp(p0.cloud[2], p1.cloud[2], f));
 
         skyStopTop.setAttribute('stop-color', topHex);
         skyStopMid.setAttribute('stop-color', midHex);
         skyStopBot.setAttribute('stop-color', botHex);
-        syncBrowserChrome(visTopHex, visBotHex);
-        if (camJustSettled) refreshSafariBars();
-
-        celestialSun.setAttribute('opacity', lerp(p0.sun, p1.sun, pf).toFixed(2));
-        celestialMoon.setAttribute('opacity', lerp(p0.moon, p1.moon, pf).toFixed(2));
-        ambientStars.setAttribute('opacity', lerp(p0.stars, p1.stars, pf).toFixed(2));
-        auroraWash.setAttribute('opacity', lerp(p0.aurora, p1.aurora, pf).toFixed(2));
-        zone6SnowGround.setAttribute('opacity', snowFade.toFixed(3));
 
         for (let i = 0; i < cloudShapes.length; i++) {
-          cloudShapes[i].setAttribute('fill', cldHex);
+          cloudShapes[i].setAttribute('fill', cloudHex);
         }
 
-        const skyOffX = (camX - 500) * 0.75 + pointerNormX * -10;
-        const skyOffY = pointerNormY * -5;
-        layerSky.setAttribute('transform', `translate(${skyOffX.toFixed(1)}, ${skyOffY.toFixed(1)})`);
+        const sunOp = lerp(p0.sun, p1.sun, f);
+        const moonOp = lerp(p0.moon, p1.moon, f);
+        const starsOp = lerp(p0.stars, p1.stars, f);
+        const auroraOp = lerp(p0.aurora, p1.aurora, f);
 
-        const backOffX = (camX - 500) * 0.32 + pointerNormX * -6;
-        layerBack.setAttribute('transform', `translate(${backOffX.toFixed(1)}, 0)`);
+        celestialSun.setAttribute('opacity', sunOp.toFixed(3));
+        celestialMoon.setAttribute('opacity', moonOp.toFixed(3));
+        ambientStars.setAttribute('opacity', starsOp.toFixed(3));
+        auroraWash.setAttribute('opacity', (auroraOp * (0.85 + Math.sin(tSec * 0.55) * 0.15)).toFixed(3));
 
-        const foreOffX = (camX - 500) * -0.05 + pointerNormX * 8;
-        layerFore.setAttribute('transform', `translate(${foreOffX.toFixed(1)}, 0)`);
+        const snowMix = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
+        zone6SnowGround.setAttribute('opacity', snowMix.toFixed(3));
+
+        const groundHex = rgbToHex(
+          lerp(169, 232, snowMix),
+          lerp(205, 237, snowMix),
+          lerp(166, 242, snowMix)
+        );
+        syncBrowserChrome(topHex, groundHex);
+
+        const skyShiftX = (camX - 500) * 0.8 + pointerNormX * 8;
+        const skyShiftY = Math.min(0, getVisibleTopY() * 0.35) + pointerNormY * 4;
+        layerSky.setAttribute('transform', `translate(${skyShiftX.toFixed(2)}, ${skyShiftY.toFixed(2)})`);
+        layerBack.setAttribute('transform', `translate(${((camX - 500) * 0.22 + pointerNormX * 4).toFixed(2)}, 0)`);
+        layerFore.setAttribute('transform', `translate(${((camX - 500) * -0.06 - pointerNormX * 5).toFixed(2)}, 0)`);
 
         for (let i = 0; i < cloudWraps.length; i++) {
           const cw = cloudWraps[i];
-          const cx = ((cw.baseX + t * cw.speed) % 2400);
-          cw.el.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cw.baseY.toFixed(1)})`);
+          const x = ((cw.baseX + tSec * cw.speed) % 2400) - 120;
+          const y = cw.baseY + Math.sin(tSec * 0.6 + i) * 3;
+          cw.el.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
         }
 
-        if (zFloat > 3.2) {
+        if (starsOp > 0.02) {
           for (let i = 0; i < starNodes.length; i++) {
-            const sn = starNodes[i];
-            const op = clamp(sn.baseOp + Math.sin(t * sn.speed + sn.phase) * 0.34, 0.12, 1);
-            sn.el.setAttribute('opacity', op.toFixed(2));
+            const s = starNodes[i];
+            const op = clamp(s.baseOp + Math.sin(tSec * s.speed + s.phase) * 0.25, 0.15, 1);
+            s.el.setAttribute('opacity', op.toFixed(2));
           }
         }
+      }
 
-        const swayList = document.querySelectorAll('.js-sway');
-        for (let i = 0; i < swayList.length; i++) {
-          const el = swayList[i];
-          const ph = parseFloat(el.dataset.phase || '0');
-          const deg = Math.sin(t * 1.45 + ph) * 3.4;
-          el.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
-        }
-
-        const pops = document.querySelectorAll('.sprout-pop');
-        for (let i = 0; i < pops.length; i++) {
-          const el = pops[i];
-          const age = clamp((now - parseFloat(el.dataset.born || '0')) / 520, 0, 1);
-          if (age < 1) {
-            el.setAttribute('transform', `scale(${easeOutBack(age).toFixed(3)})`);
-          } else if (el.getAttribute('transform') !== 'scale(1)') {
-            el.setAttribute('transform', 'scale(1)');
-          }
-        }
-
-        for (let i = 0; i < cueNodes.length; i++) {
-          const el = cueNodes[i];
-          const ph = parseFloat(el.dataset.phase || '0');
-          const sc = 0.92 + Math.sin(t * 2.6 + ph) * 0.1;
-          el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
-        }
-
-        for (let i = 0; i < wishStarEls.length; i++) {
-          const ws = wishStarEls[i];
-          if (ws.el.classList.contains('lit')) {
-            const age = clamp((now - parseFloat(ws.el.dataset.litAt || '0')) / 450, 0, 1);
-            const pop = age < 1 ? 1 + Math.sin(age * Math.PI) * 0.45 : 1;
-            const rayScale = (0.95 + Math.sin(t * 3.8 + ws.phase) * 0.16) * pop;
-            const rayRot = Math.sin(t * 1.8 + ws.phase) * 14;
-            if (ws.rays) ws.rays.setAttribute('transform', `rotate(${rayRot.toFixed(1)}) scale(${rayScale.toFixed(3)})`);
-            if (ws.halo) ws.halo.setAttribute('opacity', (0.78 + Math.sin(t * 3.2 + ws.phase) * 0.2).toFixed(2));
-          } else if (ws.ring) {
-            const ringScale = 0.92 + Math.sin(t * 2.4 + ws.phase) * 0.1;
-            const ringRot = (t * 18 + i * 30) % 360;
-            ws.ring.setAttribute('transform', `rotate(${ringRot.toFixed(1)}) scale(${ringScale.toFixed(3)})`);
-          }
-        }
-
-        const b1 = document.getElementById('bfly1Inner');
-        const b2 = document.getElementById('bfly2Inner');
-        b1.setAttribute('transform', `translate(${(Math.sin(t * 1.4) * 14).toFixed(1)}, ${(Math.cos(t * 2.2) * 8).toFixed(1)}) scale(${(0.65 + Math.abs(Math.sin(t * 7)) * 0.35).toFixed(2)}, 1)`);
-        b2.setAttribute('transform', `translate(${(Math.cos(t * 1.2) * 16).toFixed(1)}, ${(Math.sin(t * 1.9) * 9).toFixed(1)}) scale(${(0.65 + Math.abs(Math.cos(t * 6.5)) * 0.35).toFixed(2)}, 1)`);
-
-        if (bloom.active && now >= bloom.startMs) {
-          bloom.progress = clamp((now - bloom.startMs) / bloom.durationMs, 0, 1);
-          renderTulipBloom(bloom.progress, t);
-          if (bloom.progress >= 1) bloom.active = false;
-        } else if (bloom.startedOnce) {
-          renderTulipBloom(bloom.progress, t);
-        }
-
-        if (now < wateringUntil) {
-          const wp = 1 - (wateringUntil - now) / 1800;
-          const tilt = Math.sin(wp * Math.PI) * 24;
-          elWaterCanInner.setAttribute('transform', `rotate(${tilt.toFixed(1)})`);
-          elWaterDrops.setAttribute('opacity', (Math.sin(wp * Math.PI) * 0.95).toFixed(2));
-          elWaterDrops.setAttribute('transform', `translate(0, ${((now % 320) / 16).toFixed(1)})`);
-        } else {
-          elWaterCanInner.setAttribute('transform', 'rotate(0)');
-          elWaterDrops.setAttribute('opacity', '0');
-        }
-
-        for (let i = 0; i < smokePuffs.length; i++) {
-          const sp = (t * 0.45 + i * 0.33) % 1;
-          smokePuffs[i].setAttribute('cy', (-124 - sp * 46).toFixed(1));
-          smokePuffs[i].setAttribute('cx', (56 + Math.sin(t * 2 + i) * 6).toFixed(1));
-          smokePuffs[i].setAttribute('opacity', ((1 - sp) * 0.55).toFixed(2));
-        }
-
-        if (shootingStarStart > 0) {
-          const sp = (now - shootingStarStart) / 1500;
-          if (sp <= 1) {
-            const sx = lerp(4120, 4880, sp);
-            const sy = lerp(165, 295, sp);
-            elShootingStar.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
-            elShootingStar.setAttribute('opacity', Math.sin(sp * Math.PI).toFixed(2));
-          } else {
-            elShootingStar.setAttribute('opacity', '0');
-            shootingStarStart = -1;
-          }
-        }
-
-        for (let i = 0; i < treeLightNodes.length; i++) {
-          let op = 0.78 + Math.sin(t * 2.8 + i * 0.9) * 0.22;
-          if (now < treeCascadeUntil) {
-            const wave = Math.sin(t * 14 - i * 0.75);
-            op = 0.55 + (wave * 0.5 + 0.5) * 0.45;
-          }
-          treeLightNodes[i].setAttribute('opacity', op.toFixed(2));
-        }
-
-        Object.keys(pets).forEach((key, idx) => {
+      function updatePets(now, tSec) {
+        const keys = ['fluffy', 'chewy', 'mango'];
+        for (let i = 0; i < keys.length; i++) {
+          const key = keys[i];
           const p = pets[key];
-          let hopY = 0;
 
-          if (p.traveling && now >= p.travelStart) {
-            const tp = clamp((now - p.travelStart) / p.travelDur, 0, 1);
-            const ease = easeInOutCubic(tp);
-            p.x = lerp(p.fromX, p.toX, ease);
-            p.y = lerp(p.fromY, p.toY, ease);
-            if (key === 'mango') {
-              hopY = -Math.sin(tp * Math.PI) * 58 + Math.sin(t * 10) * 5;
-            } else {
-              hopY = -Math.abs(Math.sin(tp * Math.PI * 7)) * 14;
-            }
-            if (tp >= 1) {
+          let walkBob = 0;
+          if (p.traveling) {
+            const rawT = (now - p.travelStart) / p.travelDur;
+            if (rawT >= 1) {
+              p.x = p.toX;
+              p.y = p.toY;
               p.traveling = false;
-              p.hopUntil = now + 460;
+            } else if (rawT > 0) {
+              const e = easeInOutCubic(rawT);
+              p.x = lerp(p.fromX, p.toX, e);
+              p.y = lerp(p.fromY, p.toY, e);
+              if (key === 'mango') {
+                walkBob = -Math.sin(rawT * Math.PI) * 58 + Math.sin(tSec * 14) * 5;
+              } else {
+                walkBob = -Math.abs(Math.sin(rawT * Math.PI * 10)) * 12;
+              }
             }
-          } else if (now < p.hopUntil) {
-            hopY = -Math.abs(Math.sin(t * 11 + idx)) * 12;
           }
 
-          if (t >= p.nextIdle) {
-            p.idleUntil = t + (key === 'mango' ? 0.8 : 1.05);
-            p.nextIdle = t + 4.2 + Math.random() * 3.6;
+          let hopY = 0;
+          let squashX = 1;
+          let squashY = 1;
+          if (now < p.hopUntil) {
+            const rem = (p.hopUntil - now) / 720;
+            const bounce = Math.abs(Math.sin(rem * Math.PI * 2));
+            hopY = -bounce * (key === 'mango' ? 16 : 22);
+            squashX = 1 - bounce * 0.05;
+            squashY = 1 + bounce * 0.06;
+          } else {
+            const breath = Math.sin(tSec * 2.4 + i * 1.4);
+            squashX = 1 + breath * 0.015;
+            squashY = 1 - breath * 0.015;
           }
-          const idling = !p.traveling && t < p.idleUntil;
-          const breatheY = Math.sin(t * 2.1 + idx * 1.4) * 1.1;
 
-          p.el.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${(p.y + hopY).toFixed(1)})`);
-          p.body.setAttribute('transform', `translate(0, ${breatheY.toFixed(2)})`);
+          p.el.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${(p.y + walkBob).toFixed(1)})`);
+          p.body.setAttribute('transform', `translate(0, ${hopY.toFixed(1)}) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`);
+
+          const isHappy = now < p.happyUntil;
+          if (tSec > p.nextIdle && !p.traveling) {
+            p.idleUntil = tSec + 1.3;
+            p.nextIdle = tSec + 4.5 + Math.random() * 4.5;
+          }
+          const headTilt = isHappy
+            ? Math.sin(tSec * 12 + i) * 5.5
+            : tSec < p.idleUntil
+              ? Math.sin((tSec - (p.idleUntil - 1.3)) * Math.PI / 1.3) * (i % 2 === 0 ? 7 : -7)
+              : Math.sin(tSec * 1.6 + i) * 1.8;
 
           if (key === 'fluffy') {
-            const wagSpeed = (now < p.hopUntil || idling) ? 16 : 6.5;
-            const wag = Math.sin(t * wagSpeed) * (idling ? 17 : 14);
-            const headRot = idling ? Math.sin(t * 13) * 5.2 : Math.sin(t * 1.9) * 2.4;
-            p.tail.setAttribute('transform', `translate(20, -14) rotate(${wag.toFixed(1)})`);
-            p.head.setAttribute('transform', `translate(0, -45) rotate(${headRot.toFixed(2)})`);
+            p.head.setAttribute('transform', `translate(0, -45) rotate(${headTilt.toFixed(2)})`);
+            const wagSpeed = isHappy ? 22 : (p.traveling ? 15 : 6.2);
+            const wagAmp = isHappy ? 24 : (p.traveling ? 16 : 9);
+            p.tail.setAttribute('transform', `translate(20, -14) rotate(${(Math.sin(tSec * wagSpeed) * wagAmp).toFixed(1)})`);
           } else if (key === 'chewy') {
-            const wagSpeed = (now < p.hopUntil || idling) ? 18 : 7.2;
-            const wag = Math.sin(t * wagSpeed + 1) * (idling ? 20 : 16);
-            const lookAtFlower = (currentZone === 2 && !p.traveling) ? -5.5 : 0;
-            const headRot = lookAtFlower + Math.sin(t * 2.1 + 1.2) * 2.4;
-            p.tail.setAttribute('transform', `translate(19, -12) rotate(${wag.toFixed(1)})`);
-            p.head.setAttribute('transform', `translate(0, -46) rotate(${headRot.toFixed(2)})`);
+            p.head.setAttribute('transform', `translate(0, -46) rotate(${headTilt.toFixed(2)})`);
+            const wagSpeed = isHappy ? 24 : (p.traveling ? 16 : 7.0);
+            const wagAmp = isHappy ? 26 : (p.traveling ? 17 : 10);
+            p.tail.setAttribute('transform', `translate(19, -12) rotate(${(Math.sin(tSec * wagSpeed + 0.9) * wagAmp).toFixed(1)})`);
           } else if (key === 'mango') {
-            let flap = Math.sin(t * 2.4) * 4;
-            if (p.traveling || now < p.hopUntil) flap = Math.sin(t * 24) * 26;
-            else if (idling) flap = Math.sin(t * 22) * 17;
-            p.wing.setAttribute('transform', `translate(-8, -17) rotate(${flap.toFixed(1)})`);
-            const tilt = (now < p.hopUntil || idling) ? Math.sin(t * 10) * 6.5 : Math.sin(t * 1.6) * 2;
-            p.head.setAttribute('transform', `rotate(${tilt.toFixed(1)} 6 -28)`);
+            p.head.setAttribute('transform', `rotate(${headTilt.toFixed(2)}, 2, -26)`);
+            const flapSpeed = (isHappy || p.traveling || now < p.hopUntil) ? 26 : 3.2;
+            const flapAmp = (isHappy || p.traveling || now < p.hopUntil) ? 22 : 3.5;
+            p.wing.setAttribute('transform', `translate(-8, -17) rotate(${(Math.sin(tSec * flapSpeed) * flapAmp).toFixed(1)})`);
           }
 
-          if (t >= p.nextBlink) {
-            p.blinkEnd = t + 0.14;
-            p.nextBlink = t + 3.2 + Math.random() * 2.8;
-          }
-          const eyeScaleY = t < p.blinkEnd ? 0.12 : 1;
-          for (let e = 0; e < p.eyes.length; e++) {
-            p.eyes[e].setAttribute('transform', `scale(1, ${eyeScaleY})`);
+          // happy ^ ^ smiling eyes vs normal blinking eyes
+          if (isHappy) {
+            p.eyes.forEach((el) => {
+              el.setAttribute('opacity', '0');
+              el.removeAttribute('transform');
+            });
+            p.happyEyes.forEach((el) => el.setAttribute('opacity', '1'));
+          } else {
+            p.happyEyes.forEach((el) => el.setAttribute('opacity', '0'));
+            if (tSec >= p.nextBlink) {
+              p.blinkEnd = tSec + 0.14;
+              p.nextBlink = tSec + 2.8 + Math.random() * 3.4;
+            }
+            const blinking = tSec < p.blinkEnd;
+            p.eyes.forEach((el) => {
+              el.setAttribute('opacity', '1');
+              el.setAttribute('transform', blinking ? 'scale(1, 0.12)' : 'scale(1, 1)');
+            });
           }
 
           if (p.bubble.classList.contains('show')) {
-            if (now > p.bubbleUntil) {
+            if (now >= p.bubbleUntil) {
               p.bubble.classList.remove('show');
             } else {
               positionPetBubble(key);
             }
           }
+        }
+      }
+
+      function updateWorldProps(now, tSec) {
+        // gentle sways & cue pulses
+        document.querySelectorAll('.js-sway').forEach((el) => {
+          const phase = parseFloat(el.dataset.phase || '0');
+          const deg = Math.sin(tSec * 1.85 + phase) * 3.2;
+          el.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
         });
 
-        if (activeCard) positionAnchoredCard();
+        document.querySelectorAll('.js-cue').forEach((el) => {
+          const phase = parseFloat(el.dataset.phase || '0');
+          const s = 1 + Math.sin(tSec * 3.2 + phase) * 0.11;
+          el.setAttribute('transform', `scale(${s.toFixed(3)})`);
+        });
 
-        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-        snowWind *= 0.96;
-
-        const isSnowZone = zFloat > 4.4;
-        const isFireflyZone = zFloat > 3.5 && !isSnowZone;
-
-        for (let i = 0; i < ambientParticles.length; i++) {
-          const pt = ambientParticles[i];
-          if (isSnowZone) {
-            pt.x += (pt.vx * 0.5 + Math.sin(t + pt.phase) * 14 + snowWind) * dt;
-            pt.y += (pt.vy * 1.25 + 14) * dt;
-          } else if (isFireflyZone) {
-            pt.x += Math.sin(t * 0.9 + pt.phase) * 16 * dt;
-            pt.y += Math.cos(t * 0.7 + pt.phase) * 12 * dt;
-          } else {
-            pt.x += (pt.vx * 0.35 + Math.sin(t * 0.7 + pt.phase) * 8) * dt;
-            pt.y -= (6 + pt.vy * 0.2) * dt;
+        document.querySelectorAll('.sprout-pop').forEach((el) => {
+          const born = parseFloat(el.dataset.born || '0');
+          const p = clamp((now - born) / 560, 0, 1);
+          if (p < 1) {
+            el.setAttribute('transform', `scale(${easeOutBack(p).toFixed(3)})`);
+          } else if (el.getAttribute('transform') !== 'scale(1)') {
+            el.setAttribute('transform', 'scale(1)');
           }
+        });
 
-          if (pt.x < -10) pt.x = fxCanvas.width + 10;
-          if (pt.x > fxCanvas.width + 10) pt.x = -10;
-          if (pt.y < -10) pt.y = fxCanvas.height + 10;
-          if (pt.y > fxCanvas.height + 10) pt.y = -10;
-
-          fxCtx.beginPath();
-          if (isSnowZone) {
-            fxCtx.fillStyle = 'rgba(255, 252, 248, 0.82)';
-            fxCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-          } else if (isFireflyZone) {
-            const glow = 0.35 + Math.sin(t * 2.5 + pt.phase) * 0.35;
-            fxCtx.fillStyle = `rgba(255, 232, 148, ${glow.toFixed(2)})`;
-            fxCtx.arc(pt.x, pt.y, pt.r * 1.15, 0, Math.PI * 2);
-          } else {
-            fxCtx.fillStyle = 'rgba(255, 249, 235, 0.45)';
-            fxCtx.arc(pt.x, pt.y, pt.r * 0.85, 0, Math.PI * 2);
-          }
-          fxCtx.fill();
+        // sun & moon click wiggle
+        if (now < sunWiggleUntil) {
+          const k = (sunWiggleUntil - now) / 920;
+          const rot = Math.sin(k * Math.PI * 4) * 14 * k;
+          const sc = 1 + Math.sin(k * Math.PI) * 0.14;
+          sunInner.setAttribute('transform', `rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+        } else {
+          sunInner.setAttribute('transform', 'scale(1)');
         }
 
+        if (now < moonWiggleUntil) {
+          const k = (moonWiggleUntil - now) / 1000;
+          const rot = Math.sin(k * Math.PI * 3) * 16 * k;
+          const sc = 1 + Math.sin(k * Math.PI) * 0.14;
+          moonInner.setAttribute('transform', `rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+        } else {
+          moonInner.setAttribute('transform', 'scale(1)');
+        }
+
+        // zone 2 butterflies
+        [
+          { el: elBfly1, inner: elBfly1Inner, bx: 1440, by: 415, f: bflyFlights[0], ph: 0 },
+          { el: elBfly2, inner: elBfly2Inner, bx: 1615, by: 375, f: bflyFlights[1], ph: 1.9 }
+        ].forEach((b) => {
+          let x = b.bx + Math.sin(tSec * 1.1 + b.ph) * 26;
+          let y = b.by + Math.sin(tSec * 2.2 + b.ph) * 14;
+          let flapSpd = 9;
+          if (b.f.active) {
+            const p = (now - b.f.start) / b.f.dur;
+            if (p >= 1) {
+              b.f.active = false;
+            } else {
+              const ang = p * Math.PI * 2;
+              x += Math.sin(ang) * 95 * b.f.dir;
+              y -= Math.sin(p * Math.PI) * 85 + Math.cos(ang * 2) * 18;
+              flapSpd = 18;
+            }
+          }
+          b.el.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+          const ws = 0.45 + Math.abs(Math.sin(tSec * flapSpd + b.ph)) * 0.55;
+          b.inner.setAttribute('transform', `scale(${ws.toFixed(2)}, 1)`);
+        });
+
+        // zone 3 concrete tulip bloom
+        if (bloom.active) {
+          const elapsed = now - bloom.startMs;
+          if (elapsed >= 0) {
+            bloom.progress = clamp(elapsed / bloom.durationMs, 0, 1);
+            if (bloom.progress >= 1) {
+              bloom.active = false;
+              celebrateTulipBloom(now);
+            }
+          }
+        }
+        if (bloom.startedOnce) {
+          renderTulipBloom(bloom.progress, tSec);
+        }
+
+        // zone 4 watering can tilt & drops
+        if (now < wateringUntil) {
+          const rem = (wateringUntil - now) / 1800;
+          const tilt = Math.sin(rem * Math.PI) * 26;
+          elWaterCanInner.setAttribute('transform', `rotate(${tilt.toFixed(1)})`);
+          elWaterDrops.setAttribute('opacity', '1');
+          const dropY = ((tSec * 45) % 18);
+          elWaterDrops.setAttribute('transform', `translate(0, ${dropY.toFixed(1)})`);
+        } else {
+          elWaterCanInner.setAttribute('transform', 'rotate(0)');
+          elWaterDrops.setAttribute('opacity', '0');
+        }
+
+        // zone 5 golden 5-wish constellation
+        if (constellationStart >= 0 && elWishConstellation && elConstellationClipRect) {
+          const cp = clamp((now - constellationStart) / 2200, 0, 1);
+          const clipW = 490 * easeInOutCubic(cp);
+          elConstellationClipRect.setAttribute('width', clipW.toFixed(1));
+          const shimmer = (0.74 + Math.sin(tSec * 2.8) * 0.2) * clamp(cp * 1.8, 0, 1);
+          elWishConstellation.setAttribute('opacity', shimmer.toFixed(3));
+        }
+
+        // zone 5 shooting star
+        if (shootingStarStart >= 0 && elShootingStar) {
+          const sp = (now - shootingStarStart) / 1550;
+          if (sp >= 1) {
+            elShootingStar.setAttribute('opacity', '0');
+            shootingStarStart = -1;
+          } else {
+            const sx = lerp(4140, 4880, easeInOutCubic(sp));
+            const sy = lerp(142, 232, easeInOutCubic(sp));
+            const sop = Math.sin(sp * Math.PI);
+            elShootingStar.setAttribute('opacity', sop.toFixed(3));
+            elShootingStar.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) rotate(8)`);
+          }
+        }
+
+        // zone 5 cottage chimney smoke & blush-lavender heart puffs
+        const smokeSpeed = now < extraHeartSmokeUntil ? 0.52 : 0.28;
+        smokePuffs.forEach((puff, idx) => {
+          const cyc = (tSec * 0.24 + idx / smokePuffs.length) % 1;
+          const px = 56 + Math.sin(cyc * Math.PI * 2 + idx) * 7 + cyc * 14;
+          const py = -124 - cyc * 58;
+          const pr = 6 + cyc * 8;
+          const op = Math.sin(cyc * Math.PI) * (cottageLightsOn ? 0.55 : 0.2);
+          puff.setAttribute('cx', px.toFixed(1));
+          puff.setAttribute('cy', py.toFixed(1));
+          puff.setAttribute('r', pr.toFixed(1));
+          puff.setAttribute('opacity', op.toFixed(3));
+        });
+
+        smokeHearts.forEach((heart, idx) => {
+          if (!cottageLightsOn) {
+            heart.setAttribute('opacity', '0');
+            return;
+          }
+          const cyc = (tSec * smokeSpeed + idx * 0.5) % 1;
+          const hx = 56 + Math.sin(cyc * Math.PI * 2.4 + idx * 1.7) * 11 + cyc * 18;
+          const hy = -126 - cyc * 84;
+          const hs = 0.72 + cyc * 0.75;
+          const hop = Math.sin(cyc * Math.PI) * (now < extraHeartSmokeUntil ? 0.96 : 0.78);
+          heart.setAttribute('transform', `translate(${hx.toFixed(1)}, ${hy.toFixed(1)}) scale(${hs.toFixed(3)})`);
+          heart.setAttribute('opacity', hop.toFixed(3));
+        });
+
+        if (cottageLightsOn && currentZone === 4 && now < extraHeartSmokeUntil && now - lastExtraSmokeBurstMs > 420) {
+          lastExtraSmokeBurstMs = now;
+          spawnHearts(4556, 430, 2, ['#F3DCE8', '#E8DCF6', '#F6C6D4']);
+        }
+
+        // zone 6 tree light twinkle & star cascade
+        const cascading = now < treeCascadeUntil;
+        treeLights.forEach((bulb, idx) => {
+          if (bulb.classList.contains('rung')) {
+            bulb.setAttribute('opacity', '1');
+            return;
+          }
+          if (cascading) {
+            const wave = 0.55 + 0.45 * Math.sin(tSec * 11 - idx * 0.85);
+            bulb.setAttribute('opacity', wave.toFixed(2));
+          } else {
+            const twinkle = 0.78 + 0.22 * Math.sin(tSec * 2.4 + idx * 1.15);
+            bulb.setAttribute('opacity', twinkle.toFixed(2));
+          }
+        });
+      }
+
+      function updateAndDrawParticles(dt, tSec) {
+        const w = fxCanvas.width;
+        const h = fxCanvas.height;
+        fxCtx.clearRect(0, 0, w, h);
+
+        const zoneFloat = clamp((camX - 500) / 1000, 0, 5);
+        const snowMode = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
+        const fireflyMode = clamp(1 - Math.abs(zoneFloat - 4.0) * 1.4, 0, 1);
+        snowWind = Math.sin(tSec * 0.45) * 14 + pointerNormX * 16;
+
+        // ambient particles (blossoms -> fireflies -> snow)
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const pt = ambientParticles[i];
+          if (snowMode > 0.35) {
+            pt.x += (pt.vx * 0.35 + snowWind) * dt;
+            pt.y += (pt.vy * 1.35) * dt;
+            if (pt.y > h + 10) { pt.y = -10; pt.x = Math.random() * w; }
+            if (pt.x > w + 10) pt.x = -10;
+            if (pt.x < -10) pt.x = w + 10;
+            fxCtx.fillStyle = `rgba(255, 253, 249, ${(0.55 + Math.sin(tSec * 2 + pt.phase) * 0.25) * snowMode})`;
+            fxCtx.beginPath();
+            fxCtx.arc(pt.x, pt.y, pt.r * 1.05, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else if (fireflyMode > 0.25) {
+            pt.x += Math.cos(tSec * 0.8 + pt.phase) * 16 * dt;
+            pt.y += Math.sin(tSec * 0.9 + pt.phase) * 12 * dt;
+            if (pt.x > w + 12) pt.x = -12;
+            if (pt.x < -12) pt.x = w + 12;
+            if (pt.y > h + 12) pt.y = -12;
+            if (pt.y < -12) pt.y = h + 12;
+            const glow = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * 3.1 + pt.phase))) * fireflyMode;
+            fxCtx.fillStyle = `rgba(255, 236, 152, ${glow.toFixed(3)})`;
+            fxCtx.beginPath();
+            fxCtx.arc(pt.x, pt.y, pt.r * 1.1, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else {
+            pt.x += (pt.vx + 10) * dt;
+            pt.y += (pt.vy * 0.55) * dt;
+            if (pt.y > h + 10) { pt.y = -10; pt.x = Math.random() * w; }
+            if (pt.x > w + 10) pt.x = -10;
+            if (pt.x < -10) pt.x = w + 10;
+            fxCtx.fillStyle = i % 2 === 0 ? 'rgba(246, 198, 212, 0.42)' : 'rgba(255, 248, 232, 0.48)';
+            fxCtx.beginPath();
+            fxCtx.ellipse(pt.x, pt.y, pt.r * 1.4, pt.r * 0.85, tSec + pt.phase, 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+        }
+
+        // extra tapped fireflies in zone 5
         if (currentZone === 4) {
           for (let i = 0; i < extraFireflies.length; i++) {
             const ff = extraFireflies[i];
-            ff.x += (ff.vx + Math.sin(t * 1.8 + ff.phase) * 14) * dt;
-            ff.y += (ff.vy + Math.cos(t * 1.4 + ff.phase) * 10) * dt;
-            if (ff.y < -15) ff.y = fxCanvas.height + 15;
-            const g = 0.45 + Math.sin(t * 3.4 + ff.phase) * 0.4;
+            ff.x += (ff.vx + Math.sin(tSec * 1.8 + ff.phase) * 14) * dt;
+            ff.y += (ff.vy * 0.35 + Math.cos(tSec * 1.5 + ff.phase) * 10) * dt;
+            if (ff.y < 20) ff.y = h * 0.65;
+            const op = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * 4 + ff.phase));
+            fxCtx.fillStyle = `rgba(255, 238, 150, ${op.toFixed(3)})`;
             fxCtx.beginPath();
-            fxCtx.fillStyle = `rgba(255, 236, 154, ${g.toFixed(2)})`;
             fxCtx.arc(ff.x, ff.y, ff.r, 0, Math.PI * 2);
             fxCtx.fill();
           }
         }
 
+        // extra tapped snowflakes in zone 6
+        for (let i = extraSnowflakes.length - 1; i >= 0; i--) {
+          const sf = extraSnowflakes[i];
+          sf.x += (sf.vx + snowWind * 0.8) * dt;
+          sf.y += sf.vy * dt;
+          sf.life -= dt * 0.14;
+          if (sf.life <= 0 || sf.y > h + 16) {
+            extraSnowflakes.splice(i, 1);
+            continue;
+          }
+          fxCtx.fillStyle = `rgba(255, 253, 250, ${(sf.life * 0.9).toFixed(3)})`;
+          fxCtx.beginPath();
+          fxCtx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+
+        // burst sparkles & floating hearts
         for (let i = burstParticles.length - 1; i >= 0; i--) {
           const bp = burstParticles[i];
-          bp.x += bp.vx * dt;
-          bp.y += bp.vy * dt;
-          bp.vy += 90 * dt;
           bp.life -= bp.decay * dt;
           if (bp.life <= 0) {
             burstParticles.splice(i, 1);
             continue;
           }
-          fxCtx.globalAlpha = clamp(bp.life, 0, 1);
-          fxCtx.fillStyle = bp.color;
-          fxCtx.beginPath();
-          fxCtx.arc(bp.x, bp.y, bp.r, 0, Math.PI * 2);
-          fxCtx.fill();
-          fxCtx.globalAlpha = 1;
+          if (bp.shape === 'heart') {
+            bp.x += (bp.vx + Math.sin(tSec * 4.5 + bp.phase) * 18) * dt;
+            bp.y += bp.vy * dt;
+            bp.vy *= 0.985;
+            fxCtx.save();
+            fxCtx.globalAlpha = clamp(bp.life, 0, 1);
+            fxCtx.fillStyle = bp.color;
+            drawCanvasHeart(fxCtx, bp.x, bp.y, bp.r);
+            fxCtx.restore();
+          } else {
+            bp.x += bp.vx * dt;
+            bp.y += bp.vy * dt;
+            bp.vy += 120 * dt;
+            fxCtx.save();
+            fxCtx.globalAlpha = clamp(bp.life, 0, 1);
+            fxCtx.fillStyle = bp.color;
+            fxCtx.beginPath();
+            fxCtx.arc(bp.x, bp.y, bp.r, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          }
+        }
+      }
+
+      function tick(now) {
+        const dt = clamp((now - lastFrameMs) * 0.001, 0.001, 0.06);
+        lastFrameMs = now;
+        const tSec = now * 0.001;
+
+        if (camAnim.active) {
+          const p = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
+          camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(p));
+          if (p >= 1) {
+            camX = camAnim.to;
+            camAnim.active = false;
+            refreshSafariBars();
+          }
+          applyViewBox();
+          if (activeCard) positionAnchoredCard();
         }
 
-        requestAnimationFrame(animate);
+        updateSkyAndParallax(tSec);
+        updatePets(now, tSec);
+        updateWorldProps(now, tSec);
+        updateAndDrawParticles(dt, tSec);
+
+        requestAnimationFrame(tick);
       }
 
-      function boot() {
-        if (loopStarted) return;
+      // boot
+      goToZone(0, true);
+      updateMusicUi();
+      petWelcomeTimer = setTimeout(() => {
+        if (!petTappedOnce && currentZone === 0) {
+          showPetBubble('fluffy', 'Hi Amarita! Tap the wax seal!', 4200);
+        }
+      }, 3200);
+
+      if (!loopStarted) {
         loopStarted = true;
-        updateViewportMetrics();
-        renderStoryCaption(0);
-        requestAnimationFrame(animate);
-        setTimeout(refreshSafariBars, 120);
-      }
-
-      if (document.readyState === 'complete') {
-        boot();
-      } else {
-        window.addEventListener('load', boot);
+        lastFrameMs = performance.now();
+        requestAnimationFrame(tick);
       }
     })();
   </script>
