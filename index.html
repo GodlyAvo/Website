@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta id="themeColorMeta" name="theme-color" content="#D8D2F2" />
+  <meta id="themeColorMeta" name="theme-color" content="#E9D6E8" />
   <title>For Amarita | A Little World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,16 +39,11 @@
     html, body {
       width: 100%;
       height: 100%;
-      overflow: hidden;
       overscroll-behavior: none;
-      background-color: #D8D2F2;
+      background-color: #E9D6E8;
       font-family: var(--font-body);
       color: var(--ink);
       touch-action: manipulation;
-    }
-
-    body {
-      background-color: #B9D8B4;
     }
 
     #stage {
@@ -59,17 +54,18 @@
       overflow: hidden;
     }
 
-    /* edge strips for safari bar tint */
+    /* edge strips for iOS safari bar tint (must be >= 3px tall & full width) */
     #topEdgeTint, #botEdgeTint {
       position: fixed;
       left: 0;
       right: 0;
-      height: 2px;
+      width: 100%;
+      height: 6px;
       pointer-events: none;
       z-index: 20;
     }
-    #topEdgeTint { top: 0; background-color: #D8D2F2; }
-    #botEdgeTint { bottom: 0; background-color: #B9D8B4; }
+    #topEdgeTint { top: 0; background-color: #E9D6E8; }
+    #botEdgeTint { bottom: 0; background-color: #A9CDA6; }
 
     #worldSvg {
       position: absolute;
@@ -532,7 +528,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
@@ -544,7 +540,8 @@
       transition: opacity 0.35s ease;
     }
 
-    #letterOverlay.open { opacity: 1; pointer-events: auto; }
+    #letterOverlay.showing { display: flex; }
+    #letterOverlay.open { display: flex; opacity: 1; pointer-events: auto; }
 
     #letterCard {
       position: relative;
@@ -642,6 +639,7 @@
     .letter-action-btn.secondary { background: rgba(255, 251, 246, 0.9); border-color: rgba(226, 190, 124, 0.75); }
 
     @media (max-width: 640px) {
+      #vignette { display: none; }
       #sceneCaption { top: calc(max(12px, env(safe-area-inset-top)) + 36px); padding: 12px 18px 13px; border-radius: 22px; }
       .caption-divider { margin: 5px auto 6px; width: 132px; }
       #musicBtn { padding: 5px 10px; font-size: 0.74rem; }
@@ -1640,11 +1638,11 @@
       </div>
       <h2 id="letterHeading">Merry Christmas, Amarita</h2>
       <p>I wanted to make something small and cozy just for you this Christmas, somewhere quiet where you can just relax for a bit with Fluffy and Chewy right beside you.</p>
-      <p>I know this year was not easy at times, especially these past few weeks, and I am really proud of how you have kept pushing through it. Even on the days you feel tired or overwhelmed, you still stay so genuine and somehow make everyone around you feel better just by being yourself.</p>
+      <p>I know this year was not easy at times and I am really proud of how you have kept pushing through it. Even on the days you feel tired or overwhelmed, you still stay so genuine and somehow make everyone around you feel better just by being yourself.</p>
       <p>More than anything, I just want you to know how much I care about you and how loved you are, Amarita. You never have to deal with the hard days by yourself, and you never have to pretend you are okay when you just need a break. No matter what next year brings, I am always going to be right here in your corner, looking out for you and cheering you on.</p>
       <p>I hope tonight brings you good food, warm cookies, real rest, and a good laugh. You deserve so much good coming your way, and I am really grateful to have you in my life.</p>
       <div class="letter-sign">
-        With all my love,<br />
+        With love,<br />
         Pedrito (and yes, Pedirot too)
       </div>
       <div class="letter-footer-actions">
@@ -2109,14 +2107,13 @@
         };
       }
 
-      function syncBrowserChrome(topHex, isSnow) {
-        const botHex = isSnow ? '#E8EDF2' : '#A9CDA6';
+      function syncBrowserChrome(topHex, botHex) {
         const key = `${topHex}|${botHex}`;
         if (key === lastChromeKey) return;
         lastChromeKey = key;
         if (themeColorMeta) themeColorMeta.setAttribute('content', topHex);
         document.documentElement.style.backgroundColor = topHex;
-        document.body.style.backgroundColor = botHex;
+        document.body.style.backgroundColor = topHex;
         if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
         if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
       }
@@ -2733,14 +2730,23 @@
         });
       });
 
+      let letterCloseTimer = null;
+
       function openLetter() {
+        clearTimeout(letterCloseTimer);
         closeAnchoredCard();
+        letterOverlay.classList.add('showing');
+        void letterOverlay.offsetWidth;
         letterOverlay.classList.add('open');
         playChime([523.25, 659.25, 783.99, 1046.5], 0.07);
       }
 
       function closeLetter() {
         letterOverlay.classList.remove('open');
+        clearTimeout(letterCloseTimer);
+        letterCloseTimer = setTimeout(() => {
+          letterOverlay.classList.remove('showing');
+        }, 360);
       }
 
       function walkThroughAgain() {
@@ -2840,21 +2846,33 @@
         const p0 = SKY_PALETTES[i0];
         const p1 = SKY_PALETTES[i1];
 
-        const topHex = rgbToHex(lerp(p0.top[0], p1.top[0], pf), lerp(p0.top[1], p1.top[1], pf), lerp(p0.top[2], p1.top[2], pf));
-        const midHex = rgbToHex(lerp(p0.mid[0], p1.mid[0], pf), lerp(p0.mid[1], p1.mid[1], pf), lerp(p0.mid[2], p1.mid[2], pf));
+        const topR = lerp(p0.top[0], p1.top[0], pf);
+        const topG = lerp(p0.top[1], p1.top[1], pf);
+        const topB = lerp(p0.top[2], p1.top[2], pf);
+        const midR = lerp(p0.mid[0], p1.mid[0], pf);
+        const midG = lerp(p0.mid[1], p1.mid[1], pf);
+        const midB = lerp(p0.mid[2], p1.mid[2], pf);
+
+        const topHex = rgbToHex(topR, topG, topB);
+        const midHex = rgbToHex(midR, midG, midB);
         const botHex = rgbToHex(lerp(p0.bot[0], p1.bot[0], pf), lerp(p0.bot[1], p1.bot[1], pf), lerp(p0.bot[2], p1.bot[2], pf));
         const cldHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], pf), lerp(p0.cloud[1], p1.cloud[1], pf), lerp(p0.cloud[2], p1.cloud[2], pf));
+
+        const snowFade = clamp((zFloat - 4.35) / 0.55, 0, 1);
+        const topGradFrac = clamp(((viewTop + 1200) / 3200) / 0.56, 0, 1);
+        const visTopHex = rgbToHex(lerp(topR, midR, topGradFrac), lerp(topG, midG, topGradFrac), lerp(topB, midB, topGradFrac));
+        const visBotHex = rgbToHex(lerp(169, 232, snowFade), lerp(205, 237, snowFade), lerp(166, 242, snowFade));
 
         skyStopTop.setAttribute('stop-color', topHex);
         skyStopMid.setAttribute('stop-color', midHex);
         skyStopBot.setAttribute('stop-color', botHex);
-        syncBrowserChrome(topHex, zFloat > 4.6);
+        syncBrowserChrome(visTopHex, visBotHex);
 
         celestialSun.setAttribute('opacity', lerp(p0.sun, p1.sun, pf).toFixed(2));
         celestialMoon.setAttribute('opacity', lerp(p0.moon, p1.moon, pf).toFixed(2));
         ambientStars.setAttribute('opacity', lerp(p0.stars, p1.stars, pf).toFixed(2));
         auroraWash.setAttribute('opacity', lerp(p0.aurora, p1.aurora, pf).toFixed(2));
-        zone6SnowGround.setAttribute('opacity', clamp((zFloat - 4.35) / 0.55, 0, 1).toFixed(3));
+        zone6SnowGround.setAttribute('opacity', snowFade.toFixed(3));
 
         for (let i = 0; i < cloudShapes.length; i++) {
           cloudShapes[i].setAttribute('fill', cldHex);
