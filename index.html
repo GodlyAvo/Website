@@ -64,8 +64,6 @@
     body {
       width: 100%;
       height: 100%;
-      min-height: 100%;
-      min-height: 100dvh;
       overflow: hidden;
       overscroll-behavior: none;
       background-color: transparent;
@@ -79,28 +77,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      height: 100dvh;
       overflow: hidden;
-    }
-
-    /* fixed full-width edge bars sampled natively by iOS Safari for top & bottom bar tint */
-    #topEdgeTint, #botEdgeTint {
-      position: fixed;
-      left: 0;
-      right: 0;
-      width: 100%;
-      pointer-events: none;
-      z-index: 15;
-    }
-    #topEdgeTint {
-      top: 0;
-      height: max(12px, env(safe-area-inset-top));
-      background-color: var(--edge-top, #E9D6E8);
-    }
-    #botEdgeTint {
-      bottom: 0;
-      height: max(14px, env(safe-area-inset-bottom));
-      background-color: var(--edge-bot, #A9CDA6);
     }
 
     #worldSvg {
@@ -354,7 +331,7 @@
     /* bottom hud & nav */
     #bottomHud {
       position: fixed;
-      bottom: max(14px, env(safe-area-inset-bottom));
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 30;
@@ -728,9 +705,6 @@
   </style>
 </head>
 <body>
-  <div id="topEdgeTint" aria-hidden="true"></div>
-  <div id="botEdgeTint" aria-hidden="true"></div>
-
   <div id="stage">
     <svg id="worldSvg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" aria-label="Interactive storybook world for Amarita">
       <defs>
@@ -1979,8 +1953,6 @@
 
       const musicBtn = document.getElementById('musicBtn');
       const musicLabel = document.getElementById('musicLabel');
-      const topEdgeTint = document.getElementById('topEdgeTint');
-      const botEdgeTint = document.getElementById('botEdgeTint');
       const zone6SnowGround = document.getElementById('zone6SnowGround');
 
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -2433,9 +2405,6 @@
         return viewTop + (viewH - rect.height / scale) / 2;
       }
 
-      let chromeRefreshTimer = null;
-      let safariEdgeToggle = false;
-
       function sampleSkyHexAtY(worldY, topRgb, midRgb, botRgb) {
         // Matches <rect y="-1200" height="3200" fill="url(#skyGrad)"> (stops at 0%, 56%, 100%)
         const u = clamp((worldY - (-1200)) / 3200, 0, 1);
@@ -2462,43 +2431,16 @@
         document.documentElement.style.setProperty('--edge-top', topHex);
         document.documentElement.style.setProperty('--edge-bot', botHex);
         document.documentElement.style.backgroundColor = topHex;
-        if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
-        if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
-      }
-
-      function refreshSafariBars() {
-        // Subtle 1px layout nudge prompts Safari's FixedContainerEdges sampler to re-read both bars
-        safariEdgeToggle = !safariEdgeToggle;
-        if (topEdgeTint) {
-          topEdgeTint.style.height = safariEdgeToggle
-            ? 'max(13px, env(safe-area-inset-top))'
-            : 'max(12px, env(safe-area-inset-top))';
-        }
-        if (botEdgeTint) {
-          botEdgeTint.style.height = safariEdgeToggle
-            ? 'max(15px, env(safe-area-inset-bottom))'
-            : 'max(14px, env(safe-area-inset-bottom))';
-        }
-      }
-
-      function scheduleSafariBarRefresh() {
-        refreshSafariBars();
-        if (chromeRefreshTimer) clearTimeout(chromeRefreshTimer);
-        chromeRefreshTimer = setTimeout(() => {
-          chromeRefreshTimer = null;
-          refreshSafariBars();
-        }, 120);
       }
 
       function handleViewportResize() {
         updateViewportMetrics();
         lastChromeKey = '';
         updateSkyAndParallax(performance.now() * 0.001);
-        scheduleSafariBarRefresh();
       }
 
       window.addEventListener('resize', handleViewportResize);
-      window.addEventListener('orientationchange', () => setTimeout(() => { handleViewportResize(); refreshSafariBars(); }, 180));
+      window.addEventListener('orientationchange', () => setTimeout(handleViewportResize, 180));
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', handleViewportResize);
       }
@@ -4129,7 +4071,7 @@
             const ff = extraFireflies[i];
             ff.x += (ff.vx + Math.sin(tSec * 1.8 + ff.phase) * 14) * dt;
             ff.y += (ff.vy * 0.35 + Math.cos(tSec * 1.5 + ff.phase) * 10) * dt;
-            if (ff.y < 20) ff.y = h * 0.65;
+            if (ff.y < -12) ff.y = h * 0.68;
             const op = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * 4 + ff.phase));
             fxCtx.fillStyle = `rgba(255, 238, 150, ${op.toFixed(3)})`;
             fxCtx.beginPath();
@@ -4191,23 +4133,18 @@
         lastFrameMs = now;
         const tSec = now * 0.001;
 
-        let camJustSettled = false;
         if (camAnim.active) {
           const p = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
           camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(p));
           if (p >= 1) {
             camX = camAnim.to;
             camAnim.active = false;
-            camJustSettled = true;
           }
           applyViewBox();
           if (activeCard) positionAnchoredCard();
         }
 
         updateSkyAndParallax(tSec);
-        if (camJustSettled) {
-          scheduleSafariBarRefresh();
-        }
         updatePets(now, tSec);
         updateWorldProps(now, tSec);
         updateAndDrawParticles(dt, tSec);
@@ -4219,7 +4156,6 @@
       setCottageLights(false);
       goToZone(0, true);
       updateSkyAndParallax(performance.now() * 0.001);
-      scheduleSafariBarRefresh();
       updateMusicUi();
       petWelcomeTimer = setTimeout(() => {
         if (!petTappedOnce && currentZone === 0) {
