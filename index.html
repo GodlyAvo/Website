@@ -13,7 +13,8 @@
   <meta property="og:title" content="For Amarita | A quiet surprise for you" />
   <meta property="og:description" content="Someone put together a tiny cozy place just for you this Christmas. Open with your sound on when you have a quiet minute." />
   <meta property="og:url" content="https://godlyavo.github.io/Website/" />
-  <meta property="og:image" content="https://godlyavo.github.io/Website/preview.png" />
+  <meta property="og:image" content="https://godlyavo.github.io/Website/preview.png?v=2" />
+  <meta property="og:image:secure_url" content="https://godlyavo.github.io/Website/preview.png?v=2" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -21,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="For Amarita | A quiet surprise for you" />
   <meta name="twitter:description" content="Someone put together a tiny cozy place just for you this Christmas. Open with your sound on when you have a quiet minute." />
-  <meta name="twitter:image" content="https://godlyavo.github.io/Website/preview.png" />
+  <meta name="twitter:image" content="https://godlyavo.github.io/Website/preview.png?v=2" />
   <meta name="twitter:image:alt" content="A cozy interactive Christmas storybook world for Amarita with Fluffy, Chewy, and Mango." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='8' fill='%23FFF8EE' stroke='%235B443E' stroke-width='4'/%3E%3Cpath d='M6 16 L32 36 L58 16' fill='none' stroke='%235B443E' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='35' r='9' fill='%23E896AE' stroke='%235B443E' stroke-width='3'/%3E%3Cpath d='M32 39 C27 35 27 31 30 30.5 C31.3 30.3 32 31.8 32 32.5 C32 31.8 32.7 30.3 34 30.5 C37 31 37 35 32 39 Z' fill='%23FFFBF6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,11 +57,23 @@
     html, body {
       width: 100%;
       height: 100%;
+      min-height: 100%;
+      min-height: 100dvh;
       overscroll-behavior: none;
-      background-color: #E9D6E8;
+      background-color: var(--edge-top, #E9D6E8);
       font-family: var(--font-body);
       color: var(--ink);
       touch-action: manipulation;
+    }
+
+    body {
+      background-image: linear-gradient(
+        to bottom,
+        var(--edge-top, #E9D6E8) 0%,
+        var(--edge-top, #E9D6E8) 50%,
+        var(--edge-bot, #A9CDA6) 50%,
+        var(--edge-bot, #A9CDA6) 100%
+      );
     }
 
     #stage {
@@ -68,21 +81,29 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
     }
 
-    /* edge strips for iOS safari bar tint */
+    /* edge strips for iOS safari top & bottom bar tint */
     #topEdgeTint, #botEdgeTint {
       position: fixed;
       left: 0;
       right: 0;
       width: 100%;
-      height: 12px;
       pointer-events: none;
-      z-index: 50;
+      z-index: 15;
     }
-    #topEdgeTint { top: -8px; background-color: #E9D6E8; }
-    #botEdgeTint { bottom: -8px; background-color: #A9CDA6; }
+    #topEdgeTint {
+      top: 0;
+      height: 4px;
+      background-color: var(--edge-top, #E9D6E8);
+    }
+    #botEdgeTint {
+      bottom: 0;
+      height: max(6px, env(safe-area-inset-bottom));
+      background-color: var(--edge-bot, #A9CDA6);
+    }
 
     #worldSvg {
       position: absolute;
@@ -1274,8 +1295,8 @@
 
           <!-- cozy cottage -->
           <g id="propCottage" class="clickable" transform="translate(4500, 560)">
-            <ellipse id="cottageLightSpill" cx="0" cy="8" rx="108" ry="18" fill="url(#lampGlow)" opacity="0.9" />
-            <g id="cottageSmoke" opacity="0.85">
+            <ellipse id="cottageLightSpill" cx="0" cy="8" rx="108" ry="18" fill="url(#lampGlow)" opacity="0" />
+            <g id="cottageSmoke" opacity="0.25">
               <circle class="smoke-puff" cx="56" cy="-115" r="7" fill="#D8D4EC" />
               <circle class="smoke-puff" cx="60" cy="-130" r="9.5" fill="#D8D4EC" />
               <circle class="smoke-puff" cx="54" cy="-145" r="11.5" fill="#D8D4EC" />
@@ -1290,22 +1311,22 @@
               <rect x="44" y="-128" width="24" height="44" rx="3" fill="#A68D88" stroke="#5B443E" stroke-width="2.4" />
               <rect x="-86" y="-82" width="172" height="82" rx="6" fill="#FBF2E8" stroke="#5B443E" stroke-width="2.6" />
               <path d="M-104 -80 L0 -148 L104 -80 Z" fill="#9E8BB8" stroke="#5B443E" stroke-width="2.6" stroke-linejoin="round" />
-              <circle id="cottageAtticWin" cx="0" cy="-106" r="11" fill="#FFE28A" stroke="#5B443E" stroke-width="2.2" />
+              <circle id="cottageAtticWin" cx="0" cy="-106" r="11" fill="#6B658E" stroke="#5B443E" stroke-width="2.2" />
 
               <!-- windows -->
-              <rect id="cottageWinL" x="-66" y="-58" width="32" height="28" rx="4" fill="#FFE28A" stroke="#5B443E" stroke-width="2.2" />
+              <rect id="cottageWinL" x="-66" y="-58" width="32" height="28" rx="4" fill="#6B658E" stroke="#5B443E" stroke-width="2.2" />
               <line x1="-50" y1="-58" x2="-50" y2="-30" stroke="#5B443E" stroke-width="1.8" />
               <line x1="-66" y1="-44" x2="-34" y2="-44" stroke="#5B443E" stroke-width="1.8" />
 
-              <rect id="cottageWinR" x="34" y="-58" width="32" height="28" rx="4" fill="#FFE28A" stroke="#5B443E" stroke-width="2.2" />
+              <rect id="cottageWinR" x="34" y="-58" width="32" height="28" rx="4" fill="#6B658E" stroke="#5B443E" stroke-width="2.2" />
               <line x1="50" y1="-58" x2="50" y2="-30" stroke="#5B443E" stroke-width="1.8" />
               <line x1="34" y1="-44" x2="66" y2="-44" stroke="#5B443E" stroke-width="1.8" />
 
               <!-- door & porch lamp -->
               <path d="M-18 0 L-18 -40 A18 18 0 0 1 18 -40 L18 0 Z" fill="#B98E74" stroke="#5B443E" stroke-width="2.4" />
               <circle cx="9" cy="-22" r="2.6" fill="#FFE69A" stroke="#5B443E" stroke-width="1.2" />
-              <circle id="porchHalo" cx="25" cy="-42" r="14" fill="url(#lampGlow)" opacity="0.85" />
-              <rect id="porchLamp" x="21" y="-47" width="8" height="10" rx="2.5" fill="#FFE69A" stroke="#5B443E" stroke-width="1.6" />
+              <circle id="porchHalo" cx="25" cy="-42" r="14" fill="url(#lampGlow)" opacity="0" />
+              <rect id="porchLamp" x="21" y="-47" width="8" height="10" rx="2.5" fill="#6B658E" stroke="#5B443E" stroke-width="1.6" />
             </g>
           </g>
         </g>
@@ -1960,7 +1981,7 @@
 
       const musicBtn = document.getElementById('musicBtn');
       const musicLabel = document.getElementById('musicLabel');
-      const themeColorMeta = document.getElementById('themeColorMeta');
+      let themeColorMeta = document.getElementById('themeColorMeta');
       let topEdgeTint = document.getElementById('topEdgeTint');
       let botEdgeTint = document.getElementById('botEdgeTint');
       const zone6SnowGround = document.getElementById('zone6SnowGround');
@@ -2008,7 +2029,7 @@
           bubble: document.getElementById('petBubbleFluffy'),
           x: 360, y: 565, fromX: 360, fromY: 565, toX: 360, toY: 565,
           travelStart: 0, travelDur: 3000, traveling: false,
-          hopUntil: 0, happyUntil: 0, nextBlink: 1.8, blinkEnd: 0, nextIdle: 4.2, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, happyUntil: 0, nextBlink: 1.8, blinkEnd: 0, nextIdle: 4.2, idleUntil: 0, bubbleUntil: 0, lineIdx: 0, visualYOffset: 0
         },
         chewy: {
           el: document.getElementById('charChewy'),
@@ -2020,7 +2041,7 @@
           bubble: document.getElementById('petBubbleChewy'),
           x: 640, y: 565, fromX: 640, fromY: 565, toX: 640, toY: 565,
           travelStart: 0, travelDur: 2900, traveling: false,
-          hopUntil: 0, happyUntil: 0, nextBlink: 2.6, blinkEnd: 0, nextIdle: 3.5, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, happyUntil: 0, nextBlink: 2.6, blinkEnd: 0, nextIdle: 3.5, idleUntil: 0, bubbleUntil: 0, lineIdx: 0, visualYOffset: 0
         },
         mango: {
           el: document.getElementById('charMango'),
@@ -2032,14 +2053,14 @@
           bubble: document.getElementById('petBubbleMango'),
           x: 695, y: 428, fromX: 695, fromY: 428, toX: 695, toY: 428,
           travelStart: 0, travelDur: 2800, traveling: false,
-          hopUntil: 0, happyUntil: 0, nextBlink: 2.1, blinkEnd: 0, nextIdle: 3.1, idleUntil: 0, bubbleUntil: 0, lineIdx: 0
+          hopUntil: 0, happyUntil: 0, nextBlink: 2.1, blinkEnd: 0, nextIdle: 3.1, idleUntil: 0, bubbleUntil: 0, lineIdx: 0, visualYOffset: 0
         }
       };
 
       const discoveredZ4 = new Set();
       const discoveredWishes = new Set();
       let envelopeOpened = false;
-      let cottageLightsOn = true;
+      let cottageLightsOn = false;
       let cookiesOpen = false;
       let innoutOpen = false;
       let treeCascadeUntil = 0;
@@ -2067,6 +2088,46 @@
       let masterGain = null;
       let lullabyTimer = null;
       let melodyStep = 0;
+      let iosSilentAudio = null;
+      const SILENT_WAV_URI = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+
+      function enableIosPlaybackSession() {
+        // Safari 17+ / iOS 17+: switch from 'ambient' (obeys Silent Mode) to 'playback' (plays with volume even in Silent Mode)
+        if ('audioSession' in navigator) {
+          try {
+            if (navigator.audioSession.type !== 'playback') {
+              navigator.audioSession.type = 'playback';
+            }
+            return;
+          } catch (_) {}
+        }
+        // Fallback for older iOS Safari: a silent looping <audio> element promotes the audio session to playback
+        try {
+          if (!iosSilentAudio) {
+            iosSilentAudio = new Audio(SILENT_WAV_URI);
+            iosSilentAudio.loop = true;
+            iosSilentAudio.setAttribute('playsinline', '');
+            iosSilentAudio.playsInline = true;
+          }
+          if (iosSilentAudio.paused) {
+            const p = iosSilentAudio.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function releaseIosPlaybackSession() {
+        if (iosSilentAudio && !iosSilentAudio.paused) {
+          try { iosSilentAudio.pause(); } catch (_) {}
+        }
+        if ('audioSession' in navigator) {
+          try {
+            if (navigator.audioSession.type === 'playback') {
+              navigator.audioSession.type = 'auto';
+            }
+          } catch (_) {}
+        }
+      }
 
       const DAY_LULLABY_NOTES = [
         349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00,
@@ -2106,6 +2167,7 @@
 
       function initAudio() {
         if (!audioEnabled) return;
+        enableIosPlaybackSession();
         try {
           if (!audioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -2121,10 +2183,21 @@
             lp.connect(audioCtx.destination);
           }
           if (audioCtx.state === 'suspended') {
+            // 1-sample silent buffer nudges strict iOS Safari WebAudio unlock
+            try {
+              const silentBuf = audioCtx.createBuffer(1, 1, 22050);
+              const silentSrc = audioCtx.createBufferSource();
+              silentSrc.buffer = silentBuf;
+              silentSrc.connect(audioCtx.destination);
+              silentSrc.start(0);
+            } catch (_) {}
             audioCtx.resume().then(() => {
-              if (masterGain && audioEnabled && audioCtx.state === 'running') {
+              if (masterGain && audioEnabled && !document.hidden && audioCtx.state === 'running') {
                 masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
                 masterGain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.8);
+              }
+              if (audioEnabled && !document.hidden && !lullabyTimer) {
+                scheduleLullabyTick();
               }
               updateMusicUi();
             }).catch(() => {});
@@ -2209,11 +2282,52 @@
         });
       }
 
+      let audioPausedByHidden = false;
+
+      function pauseAudioForBackground() {
+        releaseIosPlaybackSession();
+        if (lullabyTimer) {
+          clearTimeout(lullabyTimer);
+          lullabyTimer = null;
+        }
+        if (audioCtx && audioCtx.state === 'running') {
+          audioPausedByHidden = true;
+          try {
+            if (masterGain) {
+              masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+              masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            }
+            audioCtx.suspend().catch(() => {});
+          } catch (_) {}
+        }
+        updateMusicUi();
+      }
+
+      function resumeAudioFromBackground() {
+        if (!audioEnabled || document.hidden) return;
+        if (audioPausedByHidden || (audioCtx && audioCtx.state === 'suspended')) {
+          audioPausedByHidden = false;
+          initAudio();
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pauseAudioForBackground();
+        else resumeAudioFromBackground();
+      });
+      window.addEventListener('pagehide', pauseAudioForBackground);
+      window.addEventListener('pageshow', resumeAudioFromBackground);
+
       function unlockAudioOnce(e) {
         if (e && e.target && musicBtn.contains(e.target)) return;
-        if (audioEnabled) initAudio();
+        if (!audioEnabled || document.hidden) return;
+        if (!audioCtx || audioCtx.state !== 'running') {
+          initAudio();
+        }
       }
       window.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+      window.addEventListener('touchend', unlockAudioOnce, { passive: true });
+      window.addEventListener('click', unlockAudioOnce, { passive: true });
       window.addEventListener('keydown', unlockAudioOnce, { passive: true });
 
       musicBtn.addEventListener('click', (e) => {
@@ -2230,6 +2344,7 @@
           initAudio();
           playChime([523.25, 659.25, 783.99], 0.06);
         } else {
+          releaseIosPlaybackSession();
           if (lullabyTimer) {
             clearTimeout(lullabyTimer);
             lullabyTimer = null;
@@ -2321,18 +2436,57 @@
         return viewTop + (viewH - rect.height / scale) / 2;
       }
 
-      function syncBrowserChrome(topHex, botHex) {
+      let lastMetaSyncMs = 0;
+      let lastMetaTopHex = '';
+      let chromeRefreshTimer = null;
+
+      function sampleSkyHexAtY(worldY, topRgb, midRgb, botRgb) {
+        // Matches <rect y="-1200" height="3200" fill="url(#skyGrad)"> (stops at 0%, 56%, 100%)
+        const u = clamp((worldY - (-1200)) / 3200, 0, 1);
+        if (u <= 0.56) {
+          const t = u / 0.56;
+          return rgbToHex(
+            lerp(topRgb[0], midRgb[0], t),
+            lerp(topRgb[1], midRgb[1], t),
+            lerp(topRgb[2], midRgb[2], t)
+          );
+        }
+        const t = (u - 0.56) / 0.44;
+        return rgbToHex(
+          lerp(midRgb[0], botRgb[0], t),
+          lerp(midRgb[1], botRgb[1], t),
+          lerp(midRgb[2], botRgb[2], t)
+        );
+      }
+
+      function syncBrowserChrome(topHex, botHex, forceMeta = false) {
         const key = `${topHex}|${botHex}`;
-        if (key === lastChromeKey) return;
-        lastChromeKey = key;
-        if (themeColorMeta) themeColorMeta.setAttribute('content', topHex);
-        document.documentElement.style.backgroundColor = topHex;
-        document.body.style.backgroundColor = topHex;
-        if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
-        if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
+        if (key !== lastChromeKey) {
+          lastChromeKey = key;
+          document.documentElement.style.setProperty('--edge-top', topHex);
+          document.documentElement.style.setProperty('--edge-bot', botHex);
+          document.documentElement.style.backgroundColor = topHex;
+          document.body.style.backgroundColor = botHex;
+          if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
+          if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
+        }
+
+        const nowMs = performance.now();
+        if (themeColorMeta && topHex !== lastMetaTopHex && (forceMeta || nowMs - lastMetaSyncMs >= 110)) {
+          lastMetaTopHex = topHex;
+          lastMetaSyncMs = nowMs;
+          themeColorMeta.setAttribute('content', topHex);
+        }
       }
 
       function refreshSafariBars() {
+        // Re-commit theme-color & edge strips so iOS Safari repaints both top and bottom bars cleanly
+        if (themeColorMeta && themeColorMeta.parentNode) {
+          const nextMeta = themeColorMeta.cloneNode(true);
+          if (lastMetaTopHex) nextMeta.setAttribute('content', lastMetaTopHex);
+          themeColorMeta.replaceWith(nextMeta);
+          themeColorMeta = nextMeta;
+        }
         if (topEdgeTint && topEdgeTint.parentNode) {
           const nextTop = topEdgeTint.cloneNode(true);
           topEdgeTint.replaceWith(nextTop);
@@ -2345,9 +2499,21 @@
         }
       }
 
+      function scheduleSafariBarRefresh() {
+        refreshSafariBars();
+        if (chromeRefreshTimer) clearTimeout(chromeRefreshTimer);
+        chromeRefreshTimer = setTimeout(() => {
+          chromeRefreshTimer = null;
+          refreshSafariBars();
+        }, 120);
+      }
+
       function handleViewportResize() {
         updateViewportMetrics();
         lastChromeKey = '';
+        lastMetaTopHex = '';
+        updateSkyAndParallax(performance.now() * 0.001, true);
+        scheduleSafariBarRefresh();
       }
 
       window.addEventListener('resize', handleViewportResize);
@@ -2487,7 +2653,7 @@
         const p = pets[key];
         if (!p || !p.bubble.classList.contains('show')) return;
         const headLift = key === 'mango' ? 58 : 78;
-        const pt = worldToScreen(p.x, p.y - headLift);
+        const pt = worldToScreen(p.x, p.y + (p.visualYOffset || 0) - headLift);
         const bw = p.bubble.offsetWidth || 140;
         const clampedX = clamp(pt.x, bw / 2 + 10, window.innerWidth - bw / 2 - 10);
         const clampedY = Math.max(70, pt.y);
@@ -2637,7 +2803,7 @@
         [0.56, 'Reaching for the light'],
         [0.68, 'Leaves unfurling'],
         [0.80, 'A soft bud forms'],
-        [0.92, 'Petals opening'],
+        [0.94, 'Petals opening'],
         [1.01, 'In full bloom']
       ];
 
@@ -2651,9 +2817,8 @@
       }
 
       function celebrateTulipBloom(now) {
-        if (bloom.celebrated) return;
+        if (bloom.celebrated || currentZone !== 2) return;
         bloom.celebrated = true;
-        if (currentZone !== 2) return;
         playChime([523.25, 659.25, 783.99, 1046.5], 0.075);
         spawnBurst(2514, 385, 22, ['#FFE69A', '#F6C6D4', '#FFFBF6', '#D8CCF2']);
         Object.keys(pets).forEach((k) => {
@@ -2913,15 +3078,7 @@
 
       document.getElementById('propCottage').addEventListener('click', (e) => {
         e.stopPropagation();
-        cottageLightsOn = !cottageLightsOn;
-        const winColor = cottageLightsOn ? '#FFE28A' : '#6B658E';
-        document.getElementById('cottageWinL').setAttribute('fill', winColor);
-        document.getElementById('cottageWinR').setAttribute('fill', winColor);
-        document.getElementById('cottageAtticWin').setAttribute('fill', winColor);
-        document.getElementById('porchLamp').setAttribute('fill', cottageLightsOn ? '#FFE69A' : '#6B658E');
-        document.getElementById('porchHalo').setAttribute('opacity', cottageLightsOn ? '0.85' : '0');
-        document.getElementById('cottageLightSpill').setAttribute('opacity', cottageLightsOn ? '0.9' : '0');
-        document.getElementById('cottageSmoke').setAttribute('opacity', cottageLightsOn ? '0.85' : '0.25');
+        setCottageLights(!cottageLightsOn);
         playChime(cottageLightsOn ? [523.25, 659.25, 783.99] : [440, 349.23], 0.06);
         if (cottageLightsOn) {
           const nowTs = performance.now();
@@ -3411,13 +3568,94 @@
         }, 360);
       }
 
+      function setCottageLights(on) {
+        cottageLightsOn = on;
+        const winColor = on ? '#FFE28A' : '#6B658E';
+        document.getElementById('cottageWinL').setAttribute('fill', winColor);
+        document.getElementById('cottageWinR').setAttribute('fill', winColor);
+        document.getElementById('cottageAtticWin').setAttribute('fill', winColor);
+        document.getElementById('porchLamp').setAttribute('fill', on ? '#FFE69A' : '#6B658E');
+        document.getElementById('porchHalo').setAttribute('opacity', on ? '0.85' : '0');
+        document.getElementById('cottageLightSpill').setAttribute('opacity', on ? '0.9' : '0');
+        document.getElementById('cottageSmoke').setAttribute('opacity', on ? '0.85' : '0.25');
+      }
+
       function walkThroughAgain() {
         closeLetter();
+        closeAnchoredCard();
+
+        // zone 1: envelope
         resetZone1Envelope();
+
+        // zone 2: planted meadow tulips
+        plantedTulipsGroup.innerHTML = '';
+        plantedTulipCount = 0;
+
+        // zone 3: concrete tulip bloom
         bloom.active = false;
         bloom.startedOnce = false;
         bloom.celebrated = false;
         bloom.progress = 0;
+        renderTulipBloom(0, performance.now() * 0.001);
+
+        // zone 4: five keepsakes
+        discoveredZ4.clear();
+        document.querySelectorAll('.keepsake-prop').forEach((el) => el.classList.remove('found'));
+        document.getElementById('mailboxFlag').setAttribute('transform', 'translate(8, -2) rotate(0)');
+        wateringUntil = 0;
+
+        // zone 5: wish stars, golden constellation, shooting star, cottage & fireflies
+        discoveredWishes.clear();
+        document.querySelectorAll('.wish-star').forEach((starEl) => {
+          const idx = parseInt(starEl.dataset.idx, 10);
+          const isCenter = idx === 2;
+          starEl.classList.remove('lit');
+          delete starEl.dataset.litAt;
+          const ring = starEl.querySelector('.wish-ring');
+          const halo = starEl.querySelector('.wish-halo');
+          const shape = starEl.querySelector('.wish-star-shape');
+          const rays = starEl.querySelector('.wish-rays');
+          const core = starEl.querySelector('.wish-core');
+          if (ring) ring.setAttribute('opacity', isCenter ? '0.76' : '0.72');
+          if (halo) {
+            halo.setAttribute('r', isCenter ? '34' : '30');
+            halo.setAttribute('opacity', isCenter ? '0.32' : '0.28');
+          }
+          if (shape) {
+            shape.setAttribute('fill', '#DCD6F7');
+            shape.setAttribute('stroke', '#FFFDF9');
+          }
+          if (rays) rays.setAttribute('opacity', '0');
+          if (core) core.setAttribute('opacity', isCenter ? '0.5' : '0.45');
+        });
+        constellationStart = -1;
+        shootingStarStart = -1;
+        extraHeartSmokeUntil = 0;
+        if (elWishConstellation) elWishConstellation.setAttribute('opacity', '0');
+        if (elConstellationClipRect) elConstellationClipRect.setAttribute('width', '0');
+        if (elShootingStar) elShootingStar.setAttribute('opacity', '0');
+        setCottageLights(false);
+        extraFireflies.length = 0;
+
+        // zone 6: gift boxes, ornaments & extra snow
+        cookiesOpen = false;
+        document.getElementById('cookiesLid').removeAttribute('transform');
+        document.getElementById('cookiesPop').setAttribute('transform', 'translate(0, 0) scale(0.4)');
+        document.getElementById('cookiesPop').setAttribute('opacity', '0');
+        innoutOpen = false;
+        document.getElementById('innoutLid').removeAttribute('transform');
+        document.getElementById('innoutPop').setAttribute('transform', 'translate(0, 0) scale(0.4)');
+        document.getElementById('innoutPop').setAttribute('opacity', '0');
+        treeCascadeUntil = 0;
+        treeLights.forEach((bulb) => bulb.classList.remove('rung'));
+        extraSnowflakes.length = 0;
+
+        // clear any active pet speech bubbles
+        Object.keys(pets).forEach((k) => {
+          pets[k].bubble.classList.remove('show');
+          pets[k].bubbleUntil = 0;
+        });
+
         goToZone(0);
       }
 
@@ -3514,7 +3752,7 @@
       let lastFrameMs = performance.now();
       let lastExtraSmokeBurstMs = 0;
 
-      function updateSkyAndParallax(tSec) {
+      function updateSkyAndParallax(tSec, forceChromeSync = false) {
         const zoneFloat = clamp((camX - 500) / 1000, 0, SKY_PALETTES.length - 1);
         const i0 = Math.floor(zoneFloat);
         const i1 = Math.min(SKY_PALETTES.length - 1, i0 + 1);
@@ -3522,9 +3760,13 @@
         const p0 = SKY_PALETTES[i0];
         const p1 = SKY_PALETTES[i1];
 
-        const topHex = rgbToHex(lerp(p0.top[0], p1.top[0], f), lerp(p0.top[1], p1.top[1], f), lerp(p0.top[2], p1.top[2], f));
-        const midHex = rgbToHex(lerp(p0.mid[0], p1.mid[0], f), lerp(p0.mid[1], p1.mid[1], f), lerp(p0.mid[2], p1.mid[2], f));
-        const botHex = rgbToHex(lerp(p0.bot[0], p1.bot[0], f), lerp(p0.bot[1], p1.bot[1], f), lerp(p0.bot[2], p1.bot[2], f));
+        const topRgb = [lerp(p0.top[0], p1.top[0], f), lerp(p0.top[1], p1.top[1], f), lerp(p0.top[2], p1.top[2], f)];
+        const midRgb = [lerp(p0.mid[0], p1.mid[0], f), lerp(p0.mid[1], p1.mid[1], f), lerp(p0.mid[2], p1.mid[2], f)];
+        const botRgb = [lerp(p0.bot[0], p1.bot[0], f), lerp(p0.bot[1], p1.bot[1], f), lerp(p0.bot[2], p1.bot[2], f)];
+
+        const topHex = rgbToHex(topRgb[0], topRgb[1], topRgb[2]);
+        const midHex = rgbToHex(midRgb[0], midRgb[1], midRgb[2]);
+        const botHex = rgbToHex(botRgb[0], botRgb[1], botRgb[2]);
         const cloudHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], f), lerp(p0.cloud[1], p1.cloud[1], f), lerp(p0.cloud[2], p1.cloud[2], f));
 
         skyStopTop.setAttribute('stop-color', topHex);
@@ -3548,12 +3790,13 @@
         const snowMix = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
         zone6SnowGround.setAttribute('opacity', snowMix.toFixed(3));
 
+        const visibleTopHex = sampleSkyHexAtY(getVisibleTopY(), topRgb, midRgb, botRgb);
         const groundHex = rgbToHex(
           lerp(169, 232, snowMix),
           lerp(205, 237, snowMix),
           lerp(166, 242, snowMix)
         );
-        syncBrowserChrome(topHex, groundHex);
+        syncBrowserChrome(visibleTopHex, groundHex, forceChromeSync);
 
         const skyShiftX = (camX - 500) * 0.8 + pointerNormX * 8;
         const skyShiftY = Math.min(0, getVisibleTopY() * 0.35) + pointerNormY * 4;
@@ -3617,6 +3860,8 @@
             squashY = 1 - breath * 0.015;
           }
 
+          const bodyScale = key === 'mango' ? 1 : 1.12;
+          p.visualYOffset = walkBob + hopY * bodyScale;
           p.el.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${(p.y + walkBob).toFixed(1)})`);
           p.body.setAttribute('transform', `translate(0, ${hopY.toFixed(1)}) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`);
 
@@ -3752,12 +3997,14 @@
             bloom.progress = clamp(elapsed / bloom.durationMs, 0, 1);
             if (bloom.progress >= 1) {
               bloom.active = false;
-              celebrateTulipBloom(now);
             }
           }
         }
         if (bloom.startedOnce) {
           renderTulipBloom(bloom.progress, tSec);
+          if (!bloom.celebrated && bloom.progress > 0.94 && currentZone === 2 && !camAnim.active) {
+            celebrateTulipBloom(now);
+          }
         }
 
         // zone 4 watering can tilt & drops
@@ -3963,19 +4210,23 @@
         lastFrameMs = now;
         const tSec = now * 0.001;
 
+        let camJustSettled = false;
         if (camAnim.active) {
           const p = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
           camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(p));
           if (p >= 1) {
             camX = camAnim.to;
             camAnim.active = false;
-            refreshSafariBars();
+            camJustSettled = true;
           }
           applyViewBox();
           if (activeCard) positionAnchoredCard();
         }
 
-        updateSkyAndParallax(tSec);
+        updateSkyAndParallax(tSec, camJustSettled);
+        if (camJustSettled) {
+          scheduleSafariBarRefresh();
+        }
         updatePets(now, tSec);
         updateWorldProps(now, tSec);
         updateAndDrawParticles(dt, tSec);
@@ -3984,7 +4235,10 @@
       }
 
       // boot
+      setCottageLights(false);
       goToZone(0, true);
+      updateSkyAndParallax(performance.now() * 0.001, true);
+      scheduleSafariBarRefresh();
       updateMusicUi();
       petWelcomeTimer = setTimeout(() => {
         if (!petTappedOnce && currentZone === 0) {
