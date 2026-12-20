@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta id="themeColorMeta" name="theme-color" content="#E9D6E8" />
   <title>For Amarita | A Little World</title>
   <meta name="description" content="A quiet little interactive Christmas world made just for you, with Fluffy, Chewy, and Mango." />
   <meta property="og:type" content="website" />
@@ -54,26 +53,25 @@
       -webkit-user-select: none;
     }
 
-    html, body {
+    html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: var(--edge-top, #E9D6E8);
+    }
+
+    body {
       width: 100%;
       height: 100%;
       min-height: 100%;
       min-height: 100dvh;
+      overflow: hidden;
       overscroll-behavior: none;
-      background-color: var(--edge-top, #E9D6E8);
+      background-color: transparent;
       font-family: var(--font-body);
       color: var(--ink);
       touch-action: manipulation;
-    }
-
-    body {
-      background-image: linear-gradient(
-        to bottom,
-        var(--edge-top, #E9D6E8) 0%,
-        var(--edge-top, #E9D6E8) 50%,
-        var(--edge-bot, #A9CDA6) 50%,
-        var(--edge-bot, #A9CDA6) 100%
-      );
     }
 
     #stage {
@@ -85,7 +83,7 @@
       overflow: hidden;
     }
 
-    /* edge strips for iOS safari top & bottom bar tint */
+    /* fixed full-width edge bars sampled natively by iOS Safari for top & bottom bar tint */
     #topEdgeTint, #botEdgeTint {
       position: fixed;
       left: 0;
@@ -96,12 +94,12 @@
     }
     #topEdgeTint {
       top: 0;
-      height: 4px;
+      height: max(12px, env(safe-area-inset-top));
       background-color: var(--edge-top, #E9D6E8);
     }
     #botEdgeTint {
       bottom: 0;
-      height: max(6px, env(safe-area-inset-bottom));
+      height: max(14px, env(safe-area-inset-bottom));
       background-color: var(--edge-bot, #A9CDA6);
     }
 
@@ -1981,9 +1979,8 @@
 
       const musicBtn = document.getElementById('musicBtn');
       const musicLabel = document.getElementById('musicLabel');
-      let themeColorMeta = document.getElementById('themeColorMeta');
-      let topEdgeTint = document.getElementById('topEdgeTint');
-      let botEdgeTint = document.getElementById('botEdgeTint');
+      const topEdgeTint = document.getElementById('topEdgeTint');
+      const botEdgeTint = document.getElementById('botEdgeTint');
       const zone6SnowGround = document.getElementById('zone6SnowGround');
 
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -2436,9 +2433,8 @@
         return viewTop + (viewH - rect.height / scale) / 2;
       }
 
-      let lastMetaSyncMs = 0;
-      let lastMetaTopHex = '';
       let chromeRefreshTimer = null;
+      let safariEdgeToggle = false;
 
       function sampleSkyHexAtY(worldY, topRgb, midRgb, botRgb) {
         // Matches <rect y="-1200" height="3200" fill="url(#skyGrad)"> (stops at 0%, 56%, 100%)
@@ -2459,43 +2455,29 @@
         );
       }
 
-      function syncBrowserChrome(topHex, botHex, forceMeta = false) {
+      function syncBrowserChrome(topHex, botHex) {
         const key = `${topHex}|${botHex}`;
-        if (key !== lastChromeKey) {
-          lastChromeKey = key;
-          document.documentElement.style.setProperty('--edge-top', topHex);
-          document.documentElement.style.setProperty('--edge-bot', botHex);
-          document.documentElement.style.backgroundColor = topHex;
-          document.body.style.backgroundColor = botHex;
-          if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
-          if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
-        }
-
-        const nowMs = performance.now();
-        if (themeColorMeta && topHex !== lastMetaTopHex && (forceMeta || nowMs - lastMetaSyncMs >= 110)) {
-          lastMetaTopHex = topHex;
-          lastMetaSyncMs = nowMs;
-          themeColorMeta.setAttribute('content', topHex);
-        }
+        if (key === lastChromeKey) return;
+        lastChromeKey = key;
+        document.documentElement.style.setProperty('--edge-top', topHex);
+        document.documentElement.style.setProperty('--edge-bot', botHex);
+        document.documentElement.style.backgroundColor = topHex;
+        if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
+        if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
       }
 
       function refreshSafariBars() {
-        // Re-commit theme-color & edge strips so iOS Safari repaints both top and bottom bars cleanly
-        if (themeColorMeta && themeColorMeta.parentNode) {
-          const nextMeta = themeColorMeta.cloneNode(true);
-          if (lastMetaTopHex) nextMeta.setAttribute('content', lastMetaTopHex);
-          themeColorMeta.replaceWith(nextMeta);
-          themeColorMeta = nextMeta;
+        // Subtle 1px layout nudge prompts Safari's FixedContainerEdges sampler to re-read both bars
+        safariEdgeToggle = !safariEdgeToggle;
+        if (topEdgeTint) {
+          topEdgeTint.style.height = safariEdgeToggle
+            ? 'max(13px, env(safe-area-inset-top))'
+            : 'max(12px, env(safe-area-inset-top))';
         }
-        if (topEdgeTint && topEdgeTint.parentNode) {
-          const nextTop = topEdgeTint.cloneNode(true);
-          topEdgeTint.replaceWith(nextTop);
-          topEdgeTint = nextTop;
-        }
-        if (botEdgeTint && botEdgeTint.parentNode) {
-          const nextBot = botEdgeTint.cloneNode(true);
-          botEdgeTint.replaceWith(nextBot);
-          botEdgeTint = nextBot;
+        if (botEdgeTint) {
+          botEdgeTint.style.height = safariEdgeToggle
+            ? 'max(15px, env(safe-area-inset-bottom))'
+            : 'max(14px, env(safe-area-inset-bottom))';
         }
       }
 
@@ -2511,8 +2493,7 @@
       function handleViewportResize() {
         updateViewportMetrics();
         lastChromeKey = '';
-        lastMetaTopHex = '';
-        updateSkyAndParallax(performance.now() * 0.001, true);
+        updateSkyAndParallax(performance.now() * 0.001);
         scheduleSafariBarRefresh();
       }
 
@@ -3752,7 +3733,7 @@
       let lastFrameMs = performance.now();
       let lastExtraSmokeBurstMs = 0;
 
-      function updateSkyAndParallax(tSec, forceChromeSync = false) {
+      function updateSkyAndParallax(tSec) {
         const zoneFloat = clamp((camX - 500) / 1000, 0, SKY_PALETTES.length - 1);
         const i0 = Math.floor(zoneFloat);
         const i1 = Math.min(SKY_PALETTES.length - 1, i0 + 1);
@@ -3796,7 +3777,7 @@
           lerp(205, 237, snowMix),
           lerp(166, 242, snowMix)
         );
-        syncBrowserChrome(visibleTopHex, groundHex, forceChromeSync);
+        syncBrowserChrome(visibleTopHex, groundHex);
 
         const skyShiftX = (camX - 500) * 0.8 + pointerNormX * 8;
         const skyShiftY = Math.min(0, getVisibleTopY() * 0.35) + pointerNormY * 4;
@@ -4223,7 +4204,7 @@
           if (activeCard) positionAnchoredCard();
         }
 
-        updateSkyAndParallax(tSec, camJustSettled);
+        updateSkyAndParallax(tSec);
         if (camJustSettled) {
           scheduleSafariBarRefresh();
         }
@@ -4237,7 +4218,7 @@
       // boot
       setCottageLights(false);
       goToZone(0, true);
-      updateSkyAndParallax(performance.now() * 0.001, true);
+      updateSkyAndParallax(performance.now() * 0.001);
       scheduleSafariBarRefresh();
       updateMusicUi();
       petWelcomeTimer = setTimeout(() => {
