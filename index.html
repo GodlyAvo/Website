@@ -54,18 +54,18 @@
       overflow: hidden;
     }
 
-    /* edge strips for iOS safari bar tint (must be >= 3px tall & full width) */
+    /* edge strips for iOS safari bar tint (> 10px tall so Safari reads CSS background-color live instead of stale pixel samples) */
     #topEdgeTint, #botEdgeTint {
       position: fixed;
       left: 0;
       right: 0;
       width: 100%;
-      height: 6px;
+      height: 12px;
       pointer-events: none;
-      z-index: 20;
+      z-index: 50;
     }
-    #topEdgeTint { top: 0; background-color: #E9D6E8; }
-    #botEdgeTint { bottom: 0; background-color: #A9CDA6; }
+    #topEdgeTint { top: -8px; background-color: #E9D6E8; }
+    #botEdgeTint { bottom: -8px; background-color: #A9CDA6; }
 
     #worldSvg {
       position: absolute;
@@ -638,8 +638,11 @@
     .letter-action-btn:hover { background: var(--blush); transform: scale(1.03); }
     .letter-action-btn.secondary { background: rgba(255, 251, 246, 0.9); border-color: rgba(226, 190, 124, 0.75); }
 
-    @media (max-width: 640px) {
+    @media (max-width: 768px), (pointer: coarse) {
       #vignette { display: none; }
+    }
+
+    @media (max-width: 640px) {
       #sceneCaption { top: calc(max(12px, env(safe-area-inset-top)) + 36px); padding: 12px 18px 13px; border-radius: 22px; }
       .caption-divider { margin: 5px auto 6px; width: 132px; }
       #musicBtn { padding: 5px 10px; font-size: 0.74rem; }
@@ -1836,8 +1839,8 @@
       const musicBtn = document.getElementById('musicBtn');
       const musicLabel = document.getElementById('musicLabel');
       const themeColorMeta = document.getElementById('themeColorMeta');
-      const topEdgeTint = document.getElementById('topEdgeTint');
-      const botEdgeTint = document.getElementById('botEdgeTint');
+      let topEdgeTint = document.getElementById('topEdgeTint');
+      let botEdgeTint = document.getElementById('botEdgeTint');
       const zone6SnowGround = document.getElementById('zone6SnowGround');
 
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -2107,6 +2110,13 @@
         };
       }
 
+      function getVisibleTopY() {
+        const rect = worldSvg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return viewTop;
+        const scale = Math.max(rect.width / viewW, rect.height / viewH);
+        return viewTop + (viewH - rect.height / scale) / 2;
+      }
+
       function syncBrowserChrome(topHex, botHex) {
         const key = `${topHex}|${botHex}`;
         if (key === lastChromeKey) return;
@@ -2118,7 +2128,29 @@
         if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
       }
 
-      window.addEventListener('resize', updateViewportMetrics);
+      function refreshSafariBars() {
+        if (topEdgeTint && topEdgeTint.parentNode) {
+          const nextTop = topEdgeTint.cloneNode(true);
+          topEdgeTint.replaceWith(nextTop);
+          topEdgeTint = nextTop;
+        }
+        if (botEdgeTint && botEdgeTint.parentNode) {
+          const nextBot = botEdgeTint.cloneNode(true);
+          botEdgeTint.replaceWith(nextBot);
+          botEdgeTint = nextBot;
+        }
+      }
+
+      function handleViewportResize() {
+        updateViewportMetrics();
+        lastChromeKey = '';
+      }
+
+      window.addEventListener('resize', handleViewportResize);
+      window.addEventListener('orientationchange', () => setTimeout(() => { handleViewportResize(); refreshSafariBars(); }, 180));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', handleViewportResize);
+      }
       updateViewportMetrics();
 
       // canvas particles
@@ -2746,6 +2778,7 @@
         clearTimeout(letterCloseTimer);
         letterCloseTimer = setTimeout(() => {
           letterOverlay.classList.remove('showing');
+          refreshSafariBars();
         }, 360);
       }
 
@@ -2832,10 +2865,14 @@
         lastFrame = now;
         const t = now * 0.001;
 
+        let camJustSettled = false;
         if (camAnim.active) {
           const cp = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
           camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(cp));
-          if (cp >= 1) camAnim.active = false;
+          if (cp >= 1) {
+            camAnim.active = false;
+            camJustSettled = true;
+          }
         }
         applyViewBox();
 
@@ -2852,21 +2889,32 @@
         const midR = lerp(p0.mid[0], p1.mid[0], pf);
         const midG = lerp(p0.mid[1], p1.mid[1], pf);
         const midB = lerp(p0.mid[2], p1.mid[2], pf);
+        const botR = lerp(p0.bot[0], p1.bot[0], pf);
+        const botG = lerp(p0.bot[1], p1.bot[1], pf);
+        const botB = lerp(p0.bot[2], p1.bot[2], pf);
 
         const topHex = rgbToHex(topR, topG, topB);
         const midHex = rgbToHex(midR, midG, midB);
-        const botHex = rgbToHex(lerp(p0.bot[0], p1.bot[0], pf), lerp(p0.bot[1], p1.bot[1], pf), lerp(p0.bot[2], p1.bot[2], pf));
+        const botHex = rgbToHex(botR, botG, botB);
         const cldHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], pf), lerp(p0.cloud[1], p1.cloud[1], pf), lerp(p0.cloud[2], p1.cloud[2], pf));
 
         const snowFade = clamp((zFloat - 4.35) / 0.55, 0, 1);
-        const topGradFrac = clamp(((viewTop + 1200) / 3200) / 0.56, 0, 1);
-        const visTopHex = rgbToHex(lerp(topR, midR, topGradFrac), lerp(topG, midG, topGradFrac), lerp(topB, midB, topGradFrac));
+        const skyGradFrac = clamp((getVisibleTopY() + 1200) / 3200, 0, 1);
+        let visTopHex;
+        if (skyGradFrac <= 0.56) {
+          const seg = skyGradFrac / 0.56;
+          visTopHex = rgbToHex(lerp(topR, midR, seg), lerp(topG, midG, seg), lerp(topB, midB, seg));
+        } else {
+          const seg = (skyGradFrac - 0.56) / 0.44;
+          visTopHex = rgbToHex(lerp(midR, botR, seg), lerp(midG, botG, seg), lerp(midB, botB, seg));
+        }
         const visBotHex = rgbToHex(lerp(169, 232, snowFade), lerp(205, 237, snowFade), lerp(166, 242, snowFade));
 
         skyStopTop.setAttribute('stop-color', topHex);
         skyStopMid.setAttribute('stop-color', midHex);
         skyStopBot.setAttribute('stop-color', botHex);
         syncBrowserChrome(visTopHex, visBotHex);
+        if (camJustSettled) refreshSafariBars();
 
         celestialSun.setAttribute('opacity', lerp(p0.sun, p1.sun, pf).toFixed(2));
         celestialMoon.setAttribute('opacity', lerp(p0.moon, p1.moon, pf).toFixed(2));
@@ -3151,6 +3199,7 @@
         updateViewportMetrics();
         renderStoryCaption(0);
         requestAnimationFrame(animate);
+        setTimeout(refreshSafariBars, 120);
       }
 
       if (document.readyState === 'complete') {
