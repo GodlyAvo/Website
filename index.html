@@ -375,6 +375,10 @@
       pointer-events: auto;
     }
 
+    #cottageCue {
+      transition: opacity 0.35s ease;
+    }
+
     #hintPill {
       padding: 6px 14px;
       border-radius: 999px;
@@ -385,6 +389,8 @@
       color: var(--ink);
       font-size: 0.82rem;
       font-weight: 700;
+      text-align: center;
+      text-wrap: balance;
       box-shadow: 0 4px 14px rgba(91, 68, 62, 0.08);
       transition: background 0.8s ease, color 0.8s ease, border-color 0.8s ease;
     }
@@ -1009,12 +1015,14 @@
             <polygon id="tulipSunbeam" points="-175,-460 35,-460 155,48 -115,48" fill="url(#sunbeamGrad)" opacity="0" pointer-events="none" />
 
             <!-- concrete slab -->
-            <path d="M-142 12 L142 12 L154 44 L-154 44 Z" fill="#B5B1BC" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
-            <path d="M-154 44 L154 44 L150 56 L-150 56 Z" fill="#8F8A97" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
-            <circle cx="-92" cy="28" r="2.2" fill="#8A8592" />
-            <circle cx="-54" cy="20" r="1.8" fill="#8A8592" />
-            <circle cx="88" cy="30" r="2.3" fill="#8A8592" />
-            <circle cx="52" cy="22" r="1.7" fill="#8A8592" />
+            <g id="tulipSlabHit" class="clickable">
+              <path d="M-142 12 L142 12 L154 44 L-154 44 Z" fill="#B5B1BC" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M-154 44 L154 44 L150 56 L-150 56 Z" fill="#8F8A97" stroke="#5B443E" stroke-width="2.4" stroke-linejoin="round" />
+              <circle cx="-92" cy="28" r="2.2" fill="#8A8592" />
+              <circle cx="-54" cy="20" r="1.8" fill="#8A8592" />
+              <circle cx="88" cy="30" r="2.3" fill="#8A8592" />
+              <circle cx="52" cy="22" r="1.7" fill="#8A8592" />
+            </g>
 
             <ellipse id="tulipShadow" cx="0" cy="28" rx="8" ry="4" fill="#5B443E" opacity="0.16" />
 
@@ -1054,6 +1062,7 @@
               </g>
 
               <g id="tulipHead" class="clickable" transform="translate(0, 26)">
+                <circle cx="0" cy="-22" r="38" fill="transparent" />
                 <circle id="tulipHalo" cx="0" cy="-22" r="46" fill="url(#tulipHaloGrad)" opacity="0" />
 
                 <g id="petalBackL" transform="scale(0)">
@@ -1325,6 +1334,11 @@
               <circle cx="9" cy="-22" r="2.6" fill="#FFE69A" stroke="#5B443E" stroke-width="1.2" />
               <circle id="porchHalo" cx="25" cy="-42" r="14" fill="url(#lampGlow)" opacity="0" />
               <rect id="porchLamp" x="21" y="-47" width="8" height="10" rx="2.5" fill="#6B658E" stroke="#5B443E" stroke-width="1.6" />
+              <g id="cottageCue" transform="translate(25, -42)" opacity="1" pointer-events="none">
+                <g class="js-cue" data-phase="1.8">
+                  <path d="M0 -8.5 L2.3 -2.3 L8.5 0 L2.3 2.3 L0 8.5 L-2.3 2.3 L-8.5 0 L-2.3 -2.3 Z" fill="#FFE680" stroke="#5B443E" stroke-width="1.2" />
+                </g>
+              </g>
             </g>
           </g>
         </g>
@@ -1819,7 +1833,7 @@
           lines: [
             'No rush at all here. Just soft clouds, drifting butterflies, and tulips waiting to sprout.'
           ],
-          hint: 'Tap the meadow grass to plant tulips, or tap a butterfly',
+          hint: 'Tap the grass to plant tulips, or a butterfly',
           night: false
         },
         {
@@ -1852,7 +1866,7 @@
           lines: [
             'A letter is waiting for you on the tree, and two favorite treats are tucked right underneath.'
           ],
-          hint: 'Tap the letter on the tree, the star, or the two gifts',
+          hint: 'Tap the letter, gifts, or play the ornaments',
           night: true
         }
       ];
@@ -2899,12 +2913,23 @@
         startTulipBloom(performance.now());
       });
 
-      elTulipHead.addEventListener('click', (e) => {
+      function handleTulipTap(e) {
         e.stopPropagation();
-        if (bloom.progress < 0.75) return;
+        if (currentZone !== 2) return;
+        const stemP = easeInOutCubic(clamp((bloom.progress - 0.36) / 0.30, 0, 1));
+        const tipWorldX = 2500 + 14 * stemP;
+        const tipWorldY = 560 + (26 - 196 * stemP) - (bloom.progress >= 0.75 ? 24 : 8);
+        if (bloom.progress < 0.75) {
+          playChime([523.25, 659.25], 0.055);
+          spawnBurst(tipWorldX, tipWorldY, 10, ['#FFE69A', '#A9CDA6', '#FFFBF6']);
+          return;
+        }
         playChime([659.25, 783.99, 1046.5], 0.06);
         spawnBurst(2514, 385, 20, ['#FFE69A', '#F6C6D4', '#FFFBF6', '#D8CCF2']);
-      });
+      }
+
+      elTulipHead.addEventListener('click', handleTulipTap);
+      document.getElementById('tulipSlabHit').addEventListener('click', handleTulipTap);
 
       // interactions
       const propEnvelope = document.getElementById('propEnvelope');
@@ -2940,8 +2965,10 @@
       document.getElementById('meadowPlantArea').addEventListener('click', (e) => {
         e.stopPropagation();
         if (currentZone !== 1) return;
-        if (plantedTulipCount >= 18) {
-          plantedTulipsGroup.removeChild(plantedTulipsGroup.firstChild);
+        if (plantedTulipCount >= 18 && plantedTulipsGroup.firstChild) {
+          const oldGroup = plantedTulipsGroup.firstChild;
+          plantedTulipsGroup.removeChild(oldGroup);
+          pruneDetachedSwayNodes();
         } else {
           plantedTulipCount++;
         }
@@ -2950,12 +2977,19 @@
         const ty = clamp(w.y, 542, 655);
         const color = TULIP_COLORS[Math.floor(Math.random() * TULIP_COLORS.length)];
         const h = 24 + Math.random() * 14;
-        const phase = (Math.random() * 6).toFixed(2);
+        const phaseNum = Math.random() * 6;
+        const bornNow = performance.now();
 
         const g = document.createElementNS(svgNS, 'g');
         g.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`);
-        g.innerHTML = `<g class="js-sway" data-phase="${phase}"><g class="sprout-pop" data-born="${performance.now().toFixed(0)}"><path d="M0 0 Q -2 ${(-h * 0.5).toFixed(1)} 0 ${(-h).toFixed(1)}" stroke="#7AA378" stroke-width="2.4" fill="none" /><path d="M-6 ${(-h).toFixed(1)} C -7 ${(-h - 11).toFixed(1)}, 0 ${(-h - 16).toFixed(1)}, 0 ${(-h - 16).toFixed(1)} C 0 ${(-h - 16).toFixed(1)}, 7 ${(-h - 11).toFixed(1)}, 6 ${(-h).toFixed(1)} C 4 ${(-h + 5).toFixed(1)}, -4 ${(-h + 5).toFixed(1)}, -6 ${(-h).toFixed(1)} Z" fill="${color}" stroke="#5B443E" stroke-width="1.5" /></g></g>`;
+        g.innerHTML = `<g class="js-sway" data-phase="${phaseNum.toFixed(2)}"><g class="sprout-pop" data-born="${bornNow.toFixed(0)}"><path d="M0 0 Q -2 ${(-h * 0.5).toFixed(1)} 0 ${(-h).toFixed(1)}" stroke="#7AA378" stroke-width="2.4" fill="none" /><path d="M-6 ${(-h).toFixed(1)} C -7 ${(-h - 11).toFixed(1)}, 0 ${(-h - 16).toFixed(1)}, 0 ${(-h - 16).toFixed(1)} C 0 ${(-h - 16).toFixed(1)}, 7 ${(-h - 11).toFixed(1)}, 6 ${(-h).toFixed(1)} C 4 ${(-h + 5).toFixed(1)}, -4 ${(-h + 5).toFixed(1)}, -6 ${(-h).toFixed(1)} Z" fill="${color}" stroke="#5B443E" stroke-width="1.5" /></g></g>`;
         plantedTulipsGroup.appendChild(g);
+
+        const newSway = g.querySelector('.js-sway');
+        const newSprout = g.querySelector('.sprout-pop');
+        if (newSway) swayNodes.push({ el: newSway, phase: phaseNum });
+        if (newSprout) activeSprouts.push({ el: newSprout, born: bornNow });
+
         playChime([587.33, 783.99], 0.05);
         spawnBurst(tx, ty - h, 8, [color, '#FFFBF6']);
       });
@@ -3563,6 +3597,8 @@
         document.getElementById('porchHalo').setAttribute('opacity', on ? '0.85' : '0');
         document.getElementById('cottageLightSpill').setAttribute('opacity', on ? '0.9' : '0');
         document.getElementById('cottageSmoke').setAttribute('opacity', on ? '0.85' : '0.25');
+        const cueEl = document.getElementById('cottageCue');
+        if (cueEl) cueEl.setAttribute('opacity', on ? '0' : '1');
       }
 
       function walkThroughAgain() {
@@ -3575,6 +3611,8 @@
         // zone 2: planted meadow tulips
         plantedTulipsGroup.innerHTML = '';
         plantedTulipCount = 0;
+        pruneDetachedSwayNodes();
+        activeSprouts.length = 0;
 
         // zone 3: concrete tulip bloom
         bloom.active = false;
@@ -3733,6 +3771,24 @@
       const smokePuffs = Array.from(document.querySelectorAll('#cottageSmoke .smoke-puff'));
       const smokeHearts = Array.from(document.querySelectorAll('#cottageSmoke .smoke-heart'));
       const treeLights = Array.from(document.querySelectorAll('.tree-light'));
+      const swayNodes = Array.from(document.querySelectorAll('.js-sway')).map((el) => ({
+        el,
+        phase: parseFloat(el.dataset.phase || '0')
+      }));
+      const cueNodes = Array.from(document.querySelectorAll('.js-cue')).map((el) => ({
+        el,
+        phase: parseFloat(el.dataset.phase || '0')
+      }));
+      const activeSprouts = [];
+
+      function pruneDetachedSwayNodes() {
+        for (let i = swayNodes.length - 1; i >= 0; i--) {
+          if (!swayNodes[i].el.isConnected) swayNodes.splice(i, 1);
+        }
+        for (let i = activeSprouts.length - 1; i >= 0; i--) {
+          if (!activeSprouts[i].el.isConnected) activeSprouts.splice(i, 1);
+        }
+      }
 
       let lastFrameMs = performance.now();
       let lastExtraSmokeBurstMs = 0;
@@ -3912,28 +3968,29 @@
       }
 
       function updateWorldProps(now, tSec) {
-        // gentle sways & cue pulses
-        document.querySelectorAll('.js-sway').forEach((el) => {
-          const phase = parseFloat(el.dataset.phase || '0');
-          const deg = Math.sin(tSec * 1.85 + phase) * 3.2;
-          el.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
-        });
+        // gentle sways & cue pulses (cached nodes)
+        for (let i = 0; i < swayNodes.length; i++) {
+          const n = swayNodes[i];
+          const deg = Math.sin(tSec * 1.85 + n.phase) * 3.2;
+          n.el.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
+        }
 
-        document.querySelectorAll('.js-cue').forEach((el) => {
-          const phase = parseFloat(el.dataset.phase || '0');
-          const s = 1 + Math.sin(tSec * 3.2 + phase) * 0.11;
-          el.setAttribute('transform', `scale(${s.toFixed(3)})`);
-        });
+        for (let i = 0; i < cueNodes.length; i++) {
+          const n = cueNodes[i];
+          const s = 1 + Math.sin(tSec * 3.2 + n.phase) * 0.11;
+          n.el.setAttribute('transform', `scale(${s.toFixed(3)})`);
+        }
 
-        document.querySelectorAll('.sprout-pop').forEach((el) => {
-          const born = parseFloat(el.dataset.born || '0');
-          const p = clamp((now - born) / 560, 0, 1);
+        for (let i = activeSprouts.length - 1; i >= 0; i--) {
+          const sp = activeSprouts[i];
+          const p = clamp((now - sp.born) / 560, 0, 1);
           if (p < 1) {
-            el.setAttribute('transform', `scale(${easeOutBack(p).toFixed(3)})`);
-          } else if (el.getAttribute('transform') !== 'scale(1)') {
-            el.setAttribute('transform', 'scale(1)');
+            sp.el.setAttribute('transform', `scale(${easeOutBack(p).toFixed(3)})`);
+          } else {
+            sp.el.setAttribute('transform', 'scale(1)');
+            activeSprouts.splice(i, 1);
           }
-        });
+        }
 
         // sun & moon click wiggle
         if (now < sunWiggleUntil) {
@@ -4256,7 +4313,7 @@
       updateMusicUi();
       petWelcomeTimer = setTimeout(() => {
         if (!petTappedOnce && currentZone === 0) {
-          showPetBubble('fluffy', 'Hi Amarita! Tap the wax seal!', 4200);
+          showPetBubble('fluffy', 'Hi Amarita!', 4200);
         }
       }, 3200);
 
