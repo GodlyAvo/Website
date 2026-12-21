@@ -64,6 +64,8 @@
     body {
       width: 100%;
       height: 100%;
+      min-height: 100%;
+      min-height: 100dvh;
       overflow: hidden;
       overscroll-behavior: none;
       background-color: transparent;
@@ -77,7 +79,28 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
+    }
+
+    /* fixed full-width edge bars sampled natively by iOS Safari for top & bottom bar tint */
+    #topEdgeTint, #botEdgeTint {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+    #topEdgeTint {
+      top: 0;
+      height: max(12px, env(safe-area-inset-top));
+      background-color: var(--edge-top, #E9D6E8);
+    }
+    #botEdgeTint {
+      bottom: 0;
+      height: max(14px, env(safe-area-inset-bottom));
+      background-color: var(--edge-bot, #A9CDA6);
     }
 
     #worldSvg {
@@ -331,7 +354,7 @@
     /* bottom hud & nav */
     #bottomHud {
       position: fixed;
-      bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
+      bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 30;
@@ -420,7 +443,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid rgba(212, 188, 178, 0.52);
-      box-shadow: 0 8px 24px rgba(91, 68, 62, 0.13);
+      box-shadow: 0 4px 12px rgba(91, 68, 62, 0.12);
       transition: background 0.8s ease, border-color 0.8s ease;
     }
 
@@ -705,6 +728,9 @@
   </style>
 </head>
 <body>
+  <div id="topEdgeTint" aria-hidden="true"></div>
+  <div id="botEdgeTint" aria-hidden="true"></div>
+
   <div id="stage">
     <svg id="worldSvg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" aria-label="Interactive storybook world for Amarita">
       <defs>
@@ -1953,6 +1979,8 @@
 
       const musicBtn = document.getElementById('musicBtn');
       const musicLabel = document.getElementById('musicLabel');
+      const topEdgeTint = document.getElementById('topEdgeTint');
+      const botEdgeTint = document.getElementById('botEdgeTint');
       const zone6SnowGround = document.getElementById('zone6SnowGround');
 
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -2405,6 +2433,9 @@
         return viewTop + (viewH - rect.height / scale) / 2;
       }
 
+      let chromeRefreshTimer = null;
+      let safariEdgeToggle = false;
+
       function sampleSkyHexAtY(worldY, topRgb, midRgb, botRgb) {
         // Matches <rect y="-1200" height="3200" fill="url(#skyGrad)"> (stops at 0%, 56%, 100%)
         const u = clamp((worldY - (-1200)) / 3200, 0, 1);
@@ -2431,16 +2462,43 @@
         document.documentElement.style.setProperty('--edge-top', topHex);
         document.documentElement.style.setProperty('--edge-bot', botHex);
         document.documentElement.style.backgroundColor = topHex;
+        if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
+        if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
+      }
+
+      function refreshSafariBars() {
+        // Subtle 1px layout nudge prompts Safari's FixedContainerEdges sampler to re-read both bars
+        safariEdgeToggle = !safariEdgeToggle;
+        if (topEdgeTint) {
+          topEdgeTint.style.height = safariEdgeToggle
+            ? 'max(13px, env(safe-area-inset-top))'
+            : 'max(12px, env(safe-area-inset-top))';
+        }
+        if (botEdgeTint) {
+          botEdgeTint.style.height = safariEdgeToggle
+            ? 'max(15px, env(safe-area-inset-bottom))'
+            : 'max(14px, env(safe-area-inset-bottom))';
+        }
+      }
+
+      function scheduleSafariBarRefresh() {
+        refreshSafariBars();
+        if (chromeRefreshTimer) clearTimeout(chromeRefreshTimer);
+        chromeRefreshTimer = setTimeout(() => {
+          chromeRefreshTimer = null;
+          refreshSafariBars();
+        }, 120);
       }
 
       function handleViewportResize() {
         updateViewportMetrics();
         lastChromeKey = '';
         updateSkyAndParallax(performance.now() * 0.001);
+        scheduleSafariBarRefresh();
       }
 
       window.addEventListener('resize', handleViewportResize);
-      window.addEventListener('orientationchange', () => setTimeout(handleViewportResize, 180));
+      window.addEventListener('orientationchange', () => setTimeout(() => { handleViewportResize(); refreshSafariBars(); }, 180));
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', handleViewportResize);
       }
@@ -3674,6 +3732,7 @@
 
       let lastFrameMs = performance.now();
       let lastExtraSmokeBurstMs = 0;
+      let lastSafariNudgeMs = 0;
 
       function updateSkyAndParallax(tSec) {
         const zoneFloat = clamp((camX - 500) / 1000, 0, SKY_PALETTES.length - 1);
@@ -3713,7 +3772,9 @@
         const snowMix = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
         zone6SnowGround.setAttribute('opacity', snowMix.toFixed(3));
 
-        const visibleTopHex = sampleSkyHexAtY(getVisibleTopY(), topRgb, midRgb, botRgb);
+        const svgRect = worldSvg.getBoundingClientRect();
+        const worldUnitsPerPx = svgRect.height ? (viewH / Math.max(svgRect.height, 1)) : 1;
+        const visibleTopHex = sampleSkyHexAtY(getVisibleTopY() + 12 * worldUnitsPerPx, topRgb, midRgb, botRgb);
         const groundHex = rgbToHex(
           lerp(169, 232, snowMix),
           lerp(205, 237, snowMix),
@@ -4017,6 +4078,12 @@
         });
       }
 
+      function edgeFadeAlpha(y, h) {
+        const topF = clamp((y - 16) / 26, 0, 1);
+        const botF = clamp((h - 18 - y) / 26, 0, 1);
+        return topF * botF;
+      }
+
       function updateAndDrawParticles(dt, tSec) {
         const w = fxCanvas.width;
         const h = fxCanvas.height;
@@ -4033,10 +4100,12 @@
           if (snowMode > 0.35) {
             pt.x += (pt.vx * 0.35 + snowWind) * dt;
             pt.y += (pt.vy * 1.35) * dt;
-            if (pt.y > h + 10) { pt.y = -10; pt.x = Math.random() * w; }
+            if (pt.y > h - 14) { pt.y = 14; pt.x = Math.random() * w; }
             if (pt.x > w + 10) pt.x = -10;
             if (pt.x < -10) pt.x = w + 10;
-            fxCtx.fillStyle = `rgba(255, 253, 249, ${(0.55 + Math.sin(tSec * 2 + pt.phase) * 0.25) * snowMode})`;
+            const ef = edgeFadeAlpha(pt.y, h);
+            if (ef <= 0.01) continue;
+            fxCtx.fillStyle = `rgba(255, 253, 249, ${((0.55 + Math.sin(tSec * 2 + pt.phase) * 0.25) * snowMode * ef).toFixed(3)})`;
             fxCtx.beginPath();
             fxCtx.arc(pt.x, pt.y, pt.r * 1.05, 0, Math.PI * 2);
             fxCtx.fill();
@@ -4045,9 +4114,11 @@
             pt.y += Math.sin(tSec * 0.9 + pt.phase) * 12 * dt;
             if (pt.x > w + 12) pt.x = -12;
             if (pt.x < -12) pt.x = w + 12;
-            if (pt.y > h + 12) pt.y = -12;
-            if (pt.y < -12) pt.y = h + 12;
-            const glow = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * 3.1 + pt.phase))) * fireflyMode;
+            if (pt.y > h - 18) pt.y = 22;
+            if (pt.y < 18) pt.y = h - 22;
+            const ef = edgeFadeAlpha(pt.y, h);
+            if (ef <= 0.01) continue;
+            const glow = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * 3.1 + pt.phase))) * fireflyMode * ef;
             fxCtx.fillStyle = `rgba(255, 236, 152, ${glow.toFixed(3)})`;
             fxCtx.beginPath();
             fxCtx.arc(pt.x, pt.y, pt.r * 1.1, 0, Math.PI * 2);
@@ -4055,10 +4126,15 @@
           } else {
             pt.x += (pt.vx + 10) * dt;
             pt.y += (pt.vy * 0.55) * dt;
-            if (pt.y > h + 10) { pt.y = -10; pt.x = Math.random() * w; }
+            if (pt.y > h - 14) { pt.y = 14; pt.x = Math.random() * w; }
             if (pt.x > w + 10) pt.x = -10;
             if (pt.x < -10) pt.x = w + 10;
-            fxCtx.fillStyle = i % 2 === 0 ? 'rgba(246, 198, 212, 0.42)' : 'rgba(255, 248, 232, 0.48)';
+            const ef = edgeFadeAlpha(pt.y, h);
+            if (ef <= 0.01) continue;
+            const baseA = (i % 2 === 0 ? 0.42 : 0.48) * ef;
+            fxCtx.fillStyle = i % 2 === 0
+              ? `rgba(246, 198, 212, ${baseA.toFixed(3)})`
+              : `rgba(255, 248, 232, ${baseA.toFixed(3)})`;
             fxCtx.beginPath();
             fxCtx.ellipse(pt.x, pt.y, pt.r * 1.4, pt.r * 0.85, tSec + pt.phase, 0, Math.PI * 2);
             fxCtx.fill();
@@ -4071,8 +4147,10 @@
             const ff = extraFireflies[i];
             ff.x += (ff.vx + Math.sin(tSec * 1.8 + ff.phase) * 14) * dt;
             ff.y += (ff.vy * 0.35 + Math.cos(tSec * 1.5 + ff.phase) * 10) * dt;
-            if (ff.y < -12) ff.y = h * 0.68;
-            const op = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * 4 + ff.phase));
+            if (ff.y < 14) ff.y = h * 0.65;
+            const ef = edgeFadeAlpha(ff.y, h);
+            if (ef <= 0.01) continue;
+            const op = (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * 4 + ff.phase))) * ef;
             fxCtx.fillStyle = `rgba(255, 238, 150, ${op.toFixed(3)})`;
             fxCtx.beginPath();
             fxCtx.arc(ff.x, ff.y, ff.r, 0, Math.PI * 2);
@@ -4086,11 +4164,13 @@
           sf.x += (sf.vx + snowWind * 0.8) * dt;
           sf.y += sf.vy * dt;
           sf.life -= dt * 0.14;
-          if (sf.life <= 0 || sf.y > h + 16) {
+          if (sf.life <= 0 || sf.y > h - 14) {
             extraSnowflakes.splice(i, 1);
             continue;
           }
-          fxCtx.fillStyle = `rgba(255, 253, 250, ${(sf.life * 0.9).toFixed(3)})`;
+          const ef = edgeFadeAlpha(sf.y, h);
+          if (ef <= 0.01) continue;
+          fxCtx.fillStyle = `rgba(255, 253, 250, ${(sf.life * 0.9 * ef).toFixed(3)})`;
           fxCtx.beginPath();
           fxCtx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
           fxCtx.fill();
@@ -4104,12 +4184,14 @@
             burstParticles.splice(i, 1);
             continue;
           }
+          const ef = edgeFadeAlpha(bp.y, h);
           if (bp.shape === 'heart') {
             bp.x += (bp.vx + Math.sin(tSec * 4.5 + bp.phase) * 18) * dt;
             bp.y += bp.vy * dt;
             bp.vy *= 0.985;
+            if (ef <= 0.01) continue;
             fxCtx.save();
-            fxCtx.globalAlpha = clamp(bp.life, 0, 1);
+            fxCtx.globalAlpha = clamp(bp.life * ef, 0, 1);
             fxCtx.fillStyle = bp.color;
             drawCanvasHeart(fxCtx, bp.x, bp.y, bp.r);
             fxCtx.restore();
@@ -4117,8 +4199,9 @@
             bp.x += bp.vx * dt;
             bp.y += bp.vy * dt;
             bp.vy += 120 * dt;
+            if (ef <= 0.01) continue;
             fxCtx.save();
-            fxCtx.globalAlpha = clamp(bp.life, 0, 1);
+            fxCtx.globalAlpha = clamp(bp.life * ef, 0, 1);
             fxCtx.fillStyle = bp.color;
             fxCtx.beginPath();
             fxCtx.arc(bp.x, bp.y, bp.r, 0, Math.PI * 2);
@@ -4133,18 +4216,27 @@
         lastFrameMs = now;
         const tSec = now * 0.001;
 
+        let camJustSettled = false;
         if (camAnim.active) {
           const p = clamp((now - camAnim.start) / camAnim.dur, 0, 1);
           camX = lerp(camAnim.from, camAnim.to, easeInOutCubic(p));
           if (p >= 1) {
             camX = camAnim.to;
             camAnim.active = false;
+            camJustSettled = true;
           }
           applyViewBox();
           if (activeCard) positionAnchoredCard();
         }
 
         updateSkyAndParallax(tSec);
+        if (camJustSettled) {
+          lastSafariNudgeMs = now;
+          scheduleSafariBarRefresh();
+        } else if (camAnim.active && now - lastSafariNudgeMs >= 320) {
+          lastSafariNudgeMs = now;
+          refreshSafariBars();
+        }
         updatePets(now, tSec);
         updateWorldProps(now, tSec);
         updateAndDrawParticles(dt, tSec);
@@ -4156,6 +4248,7 @@
       setCottageLights(false);
       goToZone(0, true);
       updateSkyAndParallax(performance.now() * 0.001);
+      scheduleSafariBarRefresh();
       updateMusicUi();
       petWelcomeTimer = setTimeout(() => {
         if (!petTappedOnce && currentZone === 0) {
