@@ -180,7 +180,7 @@
       transition: opacity 0.55s ease, fill 0.55s ease;
     }
 
-    #sunFace, #sunNote, #constellationWhisper {
+    #sunFace, #sunNote, #moonFace, #moonNote, #constellationWhisper {
       transition: opacity 0.55s ease;
     }
 
@@ -861,25 +861,36 @@
           <g id="moonInner" class="hover-glow">
             <circle cx="0" cy="0" r="88" fill="url(#moonGlow)" />
             <path d="M 10 -34 A 34 34 0 1 0 34 18 A 26 26 0 1 1 10 -34 Z" fill="#FFF3CF" stroke="#DFC78B" stroke-width="1.6" stroke-linejoin="round" />
+            <g id="moonFace" opacity="0" transform="translate(-14, 6)" pointer-events="none">
+              <ellipse cx="-10" cy="4.5" rx="3.4" ry="2.1" fill="#F5A1AE" opacity="0.78" />
+              <ellipse cx="9" cy="4.5" rx="3.4" ry="2.1" fill="#F5A1AE" opacity="0.78" />
+              <path d="M -8.5 -1 Q -6 2, -3.5 -1" fill="none" stroke="#5B443E" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M 2.5 -1 Q 5 2, 7.5 -1" fill="none" stroke="#5B443E" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M -3.2 4.5 Q -0.5 7.5, 2.2 4.5" fill="none" stroke="#5B443E" stroke-width="1.7" stroke-linecap="round" />
+            </g>
+          </g>
+          <g id="moonNote" opacity="0" transform="translate(0, 56)" pointer-events="none">
+            <rect x="-72" y="-14" width="144" height="26" rx="13" fill="#23244A" fill-opacity="0.92" stroke="#E8C37A" stroke-width="1.5" />
+            <text x="0" y="4" text-anchor="middle" font-family="Caveat, cursive" font-size="18" font-weight="700" fill="#FFF7E4">always in your corner</text>
           </g>
         </g>
 
-        <g class="cloud-wrap" transform="translate(160, 168)">
+        <g class="cloud-wrap clickable" transform="translate(160, 168)">
           <path class="cloud-shape" d="M-46 12 H46 A16 16 0 0 0 42 -16 A24 24 0 0 0 0 -22 A20 20 0 0 0 -36 -10 A14 14 0 0 0 -46 12 Z" fill="#FFFBF6" opacity="0.92" />
         </g>
-        <g class="cloud-wrap" transform="translate(520, 134)">
+        <g class="cloud-wrap clickable" transform="translate(520, 134)">
           <path class="cloud-shape" d="M-38 10 H38 A14 14 0 0 0 34 -14 A20 20 0 0 0 -2 -18 A17 17 0 0 0 -30 -8 A12 12 0 0 0 -38 10 Z" fill="#FFFBF6" opacity="0.88" />
         </g>
-        <g class="cloud-wrap" transform="translate(910, 195)">
+        <g class="cloud-wrap clickable" transform="translate(910, 195)">
           <path class="cloud-shape" d="M-50 13 H50 A17 17 0 0 0 44 -17 A26 26 0 0 0 0 -24 A22 22 0 0 0 -40 -11 A15 15 0 0 0 -50 13 Z" fill="#FFFBF6" opacity="0.9" />
         </g>
-        <g class="cloud-wrap" transform="translate(1280, 152)">
+        <g class="cloud-wrap clickable" transform="translate(1280, 152)">
           <path class="cloud-shape" d="M-42 11 H42 A15 15 0 0 0 38 -15 A22 22 0 0 0 0 -20 A18 18 0 0 0 -33 -9 A13 13 0 0 0 -42 11 Z" fill="#FFFBF6" opacity="0.86" />
         </g>
-        <g class="cloud-wrap" transform="translate(1680, 215)">
+        <g class="cloud-wrap clickable" transform="translate(1680, 215)">
           <path class="cloud-shape" d="M-46 12 H46 A16 16 0 0 0 42 -16 A24 24 0 0 0 0 -22 A20 20 0 0 0 -36 -10 A14 14 0 0 0 -46 12 Z" fill="#FFFBF6" opacity="0.85" />
         </g>
-        <g class="cloud-wrap" transform="translate(2060, 162)">
+        <g class="cloud-wrap clickable" transform="translate(2060, 162)">
           <path class="cloud-shape" d="M-40 10 H40 A14 14 0 0 0 36 -14 A21 21 0 0 0 0 -19 A17 17 0 0 0 -32 -8 A12 12 0 0 0 -40 10 Z" fill="#FFFBF6" opacity="0.88" />
         </g>
       </g>
@@ -949,16 +960,18 @@
         </g>
 
         <g id="zone2Props">
-          <g transform="translate(1222, 548)">
+          <g id="propMeadowTree" class="clickable" transform="translate(1222, 548)">
             <ellipse cx="0" cy="6" rx="34" ry="8" fill="#5B443E" opacity="0.1" />
             <rect x="-10" y="-84" width="20" height="88" rx="4" fill="#B68E74" stroke="#5B443E" stroke-width="2.4" />
-            <g class="js-sway" data-phase="1.1">
-              <circle cx="0" cy="-118" r="46" fill="#A9CDA6" stroke="#5B443E" stroke-width="2.4" />
-              <circle cx="-30" cy="-98" r="30" fill="#B9D8B4" stroke="#5B443E" stroke-width="2.4" />
-              <circle cx="28" cy="-100" r="28" fill="#B9D8B4" stroke="#5B443E" stroke-width="2.4" />
-              <circle cx="-12" cy="-124" r="5" fill="#F6C6D4" />
-              <circle cx="16" cy="-108" r="4.5" fill="#FFF4BF" />
-              <circle cx="-26" cy="-96" r="4" fill="#FFF4BF" />
+            <g id="meadowTreeShake" class="hover-glow">
+              <g class="js-sway" data-phase="1.1">
+                <circle cx="0" cy="-118" r="46" fill="#A9CDA6" stroke="#5B443E" stroke-width="2.4" />
+                <circle cx="-30" cy="-98" r="30" fill="#B9D8B4" stroke="#5B443E" stroke-width="2.4" />
+                <circle cx="28" cy="-100" r="28" fill="#B9D8B4" stroke="#5B443E" stroke-width="2.4" />
+                <circle cx="-12" cy="-124" r="5" fill="#F6C6D4" />
+                <circle cx="16" cy="-108" r="4.5" fill="#FFF4BF" />
+                <circle cx="-26" cy="-96" r="4" fill="#FFF4BF" />
+              </g>
             </g>
           </g>
 
@@ -2028,7 +2041,7 @@
       const cloudShapes = Array.from($$('.cloud-shape'));
       const cloudWraps = Array.from($$('.cloud-wrap')).map((el, i) => {
         const m = el.getAttribute('transform').match(/translate\(([^,]+),\s*([^)]+)\)/);
-        return { el, baseX: parseFloat(m[1]), baseY: parseFloat(m[2]), speed: 5.5 + (i % 3) * 2.8 };
+        return { el, shape: el.querySelector('.cloud-shape'), baseX: parseFloat(m[1]), baseY: parseFloat(m[2]), speed: 5.5 + (i % 3) * 2.8, puffUntil: 0 };
       });
 
       const storyTitle = $('storyTitle');
@@ -2148,6 +2161,8 @@
       let sunWiggleUntil = 0;
       let sunSmileUntil = 0;
       let moonWiggleUntil = 0;
+      let moonSmileUntil = 0;
+      let meadowTreeRustleUntil = 0;
       let petWelcomeTimer = null;
       let petTappedOnce = false;
 
@@ -3194,11 +3209,32 @@
 
       function triggerMoonEasterEgg() {
         if (currentZone < 4) return;
-        moonWiggleUntil = performance.now() + 1000;
+        const nowTs = performance.now();
+        moonWiggleUntil = nowTs + 1000;
+        moonSmileUntil = nowTs + 3600;
         const r = celestialMoon.getBoundingClientRect();
         spawnScreenBurst(r.left + r.width / 2, r.top + r.height / 2, 24, ['#FFF5D6', '#FFE69A', '#D8CCF2', '#FFFFFF']);
         playChime([659.25, 783.99, 987.77, 1318.5], 0.065);
       }
+
+      cloudWraps.forEach((cw) => {
+        cw.el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (currentZone >= 4) return;
+          cw.puffUntil = performance.now() + 580;
+          const r = cw.el.getBoundingClientRect();
+          spawnScreenBurst(r.left + r.width / 2, r.top + r.height / 2, 12, ['#FFFBF6', '#F6C6D4', '#C5E0F5', '#FFE69A']);
+          playChime([659.25, 880], 0.05);
+        });
+      });
+
+      $('propMeadowTree').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentZone !== 1) return;
+        meadowTreeRustleUntil = performance.now() + 860;
+        playChime([523.25, 659.25, 783.99], 0.055);
+        spawnBurst(1222, 442, 22, ['#F6C6D4', '#FFF4BF', '#FFFBF6', '#D8CCF2']);
+      });
 
       function isPointOnMoon(clientX, clientY) {
         if (currentZone < 4) return false;
@@ -3715,8 +3751,12 @@
         shootingStarStart = -1;
         extraHeartSmokeUntil = 0;
         sunSmileUntil = 0;
+        moonSmileUntil = 0;
+        meadowTreeRustleUntil = 0;
         if (elSunFace) elSunFace.setAttribute('opacity', '0');
         if (elSunNote) elSunNote.setAttribute('opacity', '0');
+        if (elMoonFace) elMoonFace.setAttribute('opacity', '0');
+        if (elMoonNote) elMoonNote.setAttribute('opacity', '0');
         if (elWishConstellation) elWishConstellation.setAttribute('opacity', '0');
         if (elConstellationWhisper) elConstellationWhisper.setAttribute('opacity', '0');
         if (elConstellationClipRect) elConstellationClipRect.setAttribute('width', '0');
@@ -3824,6 +3864,9 @@
       const elConstellationWhisper = $('constellationWhisper');
       const elSunFace = $('sunFace');
       const elSunNote = $('sunNote');
+      const elMoonFace = $('moonFace');
+      const elMoonNote = $('moonNote');
+      const elMeadowTreeShake = $('meadowTreeShake');
       const elConstellationClipRect = $('constellationClipRect');
       const elShootingStar = $('shootingStar');
       const elWaterCanInner = $('waterCanInner');
@@ -3926,11 +3969,23 @@
         layerBack.setAttribute('transform', `translate(${((camX - 500) * 0.22 + pointerNormX * 4).toFixed(2)}, 0)`);
         layerFore.setAttribute('transform', `translate(${((camX - 500) * -0.06 - pointerNormX * 5).toFixed(2)}, 0)`);
 
+        const nowMs = tSec * 1000;
         for (let i = 0; i < cloudWraps.length; i++) {
           const cw = cloudWraps[i];
           const x = ((cw.baseX + tSec * cw.speed) % 2400) - 120;
           const y = cw.baseY + Math.sin(tSec * 0.6 + i) * 3;
           cw.el.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+          if (cw.shape) {
+            if (nowMs < cw.puffUntil) {
+              const p = 1 - (cw.puffUntil - nowMs) / 580;
+              const bounce = Math.sin(p * Math.PI * 2) * (1 - p);
+              const sx = 1 + bounce * 0.16;
+              const sy = 1 - bounce * 0.13;
+              cw.shape.setAttribute('transform', `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
+            } else if (cw.shape.getAttribute('transform')) {
+              cw.shape.removeAttribute('transform');
+            }
+          }
         }
 
         if (starsOp > 0.02) {
@@ -4087,6 +4142,19 @@
           moonInner.setAttribute('transform', `rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
         } else {
           moonInner.setAttribute('transform', 'scale(1)');
+        }
+        const moonSmiling = now < moonSmileUntil && currentZone >= 4;
+        if (elMoonFace) elMoonFace.setAttribute('opacity', moonSmiling ? '1' : '0');
+        if (elMoonNote) elMoonNote.setAttribute('opacity', moonSmiling ? '1' : '0');
+
+        if (elMeadowTreeShake) {
+          if (now < meadowTreeRustleUntil) {
+            const k = (meadowTreeRustleUntil - now) / 860;
+            const rot = Math.sin(k * Math.PI * 5) * 6.5 * k;
+            elMeadowTreeShake.setAttribute('transform', `rotate(${rot.toFixed(2)} 0 -84)`);
+          } else if (elMeadowTreeShake.getAttribute('transform')) {
+            elMeadowTreeShake.removeAttribute('transform');
+          }
         }
 
         [
