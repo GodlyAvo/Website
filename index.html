@@ -2090,16 +2090,16 @@
 
       function buildAuroraSprite(c1, c2, c3) {
         const oc = document.createElement('canvas');
-        oc.width = 240;
-        oc.height = 110;
+        oc.width = 320;
+        oc.height = 180;
         const octx = oc.getContext('2d');
         const blobs = [
-          [42, 64, 58, c1, 0.34],
-          [92, 48, 66, c1, 0.44],
-          [138, 44, 68, c2, 0.42],
-          [184, 56, 60, c3, 0.34],
-          [116, 62, 74, c2, 0.28],
-          [68, 56, 54, c3, 0.22]
+          [82, 98, 64, c1, 0.34],
+          [132, 84, 72, c1, 0.44],
+          [182, 82, 74, c2, 0.42],
+          [232, 94, 66, c3, 0.34],
+          [158, 96, 76, c2, 0.28],
+          [106, 92, 58, c3, 0.22]
         ];
         blobs.forEach(([bx, by, br, col, alpha]) => {
           const g = octx.createRadialGradient(bx, by, 2, bx, by, br);
@@ -4399,10 +4399,12 @@
             shootingStarStart = -1;
           } else {
             const e = easeInOutCubic(sp);
-            const sx = lerp(4120, 4885, e);
+            const startX = isMobileView ? 4235 : 4120;
+            const endX = isMobileView ? 4745 : 4885;
+            const sx = lerp(startX, endX, e);
             const sy = lerp(138, 224, e) - Math.sin(e * Math.PI) * 34;
             const prevE = Math.max(0, e - 0.01);
-            const psx = lerp(4120, 4885, prevE);
+            const psx = lerp(startX, endX, prevE);
             const psy = lerp(138, 224, prevE) - Math.sin(prevE * Math.PI) * 34;
             const ang = Math.atan2(sy - psy, sx - psx) * 180 / Math.PI;
             const sop = clamp(Math.min(sp / 0.14, (1 - sp) / 0.22), 0, 1);
