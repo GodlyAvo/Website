@@ -789,19 +789,24 @@
           <stop offset="100%" stop-color="#FFF7D6" stop-opacity="0" />
         </linearGradient>
 
-        <linearGradient id="auroraGrad" x1="0" y1="0" x2="1" y2="0.25">
-          <stop offset="0%" stop-color="#6FE3B8" stop-opacity="0" />
-          <stop offset="22%" stop-color="#76E6BE" stop-opacity="0.34" />
-          <stop offset="52%" stop-color="#C89CF2" stop-opacity="0.36" />
-          <stop offset="80%" stop-color="#F4B2CE" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="#F4B2CE" stop-opacity="0" />
+        <filter id="auroraBlur" x="-15%" y="-35%" width="130%" height="170%">
+          <feGaussianBlur stdDeviation="16" />
+        </filter>
+
+        <linearGradient id="auroraGrad" x1="0" y1="1" x2="0.18" y2="0">
+          <stop offset="0%" stop-color="#5CE8B0" stop-opacity="0" />
+          <stop offset="24%" stop-color="#68F0B8" stop-opacity="0.52" />
+          <stop offset="56%" stop-color="#C58EF7" stop-opacity="0.46" />
+          <stop offset="82%" stop-color="#F3A6CE" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#F3A6CE" stop-opacity="0" />
         </linearGradient>
 
-        <linearGradient id="auroraGrad2" x1="0" y1="0.2" x2="1" y2="0">
-          <stop offset="0%" stop-color="#C89CF2" stop-opacity="0" />
-          <stop offset="30%" stop-color="#84E8C4" stop-opacity="0.26" />
-          <stop offset="62%" stop-color="#D9A8F5" stop-opacity="0.32" />
-          <stop offset="100%" stop-color="#84E8C4" stop-opacity="0" />
+        <linearGradient id="auroraGrad2" x1="0" y1="1" x2="-0.15" y2="0">
+          <stop offset="0%" stop-color="#78F0C2" stop-opacity="0" />
+          <stop offset="28%" stop-color="#78F0C2" stop-opacity="0.42" />
+          <stop offset="62%" stop-color="#B987F5" stop-opacity="0.44" />
+          <stop offset="88%" stop-color="#EFA3CC" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#EFA3CC" stop-opacity="0" />
         </linearGradient>
 
         <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
@@ -840,10 +845,10 @@
       <rect x="-1400" y="-1200" width="9600" height="3200" fill="url(#skyGrad)" />
 
       <g id="layerSky">
-        <g id="auroraWash" opacity="0">
-          <path id="auroraBand1" d="M840 112 Q 1220 26, 1580 122 T 2380 86 L 2380 248 Q 1860 296, 1490 218 T 840 258 Z" fill="url(#auroraGrad)" />
-          <path id="auroraBand2" d="M980 164 Q 1390 88, 1810 162 T 2520 124 L 2520 278 Q 1980 320, 1630 252 T 980 292 Z" fill="url(#auroraGrad2)" opacity="0.82" />
-          <path id="auroraBand3" d="M1080 94 Q 1460 156, 1880 98 T 2460 148 L 2460 224 Q 1940 248, 1540 202 T 1080 198 Z" fill="url(#auroraGrad)" opacity="0.58" />
+        <g id="auroraWash" opacity="0" filter="url(#auroraBlur)">
+          <path id="auroraBand1" d="M760 210 C 980 95, 1180 165, 1380 75 C 1580 -10, 1780 125, 2060 55 L 2060 175 C 1780 235, 1580 115, 1380 185 C 1180 255, 980 195, 760 275 Z" fill="url(#auroraGrad)" />
+          <path id="auroraBand2" d="M820 150 C 1060 20, 1290 115, 1520 30 C 1740 -45, 1940 90, 2180 25 L 2180 145 C 1920 210, 1720 95, 1510 160 C 1290 225, 1060 135, 820 225 Z" fill="url(#auroraGrad2)" opacity="0.88" />
+          <path id="auroraBand3" d="M900 255 C 1120 175, 1330 225, 1550 145 C 1760 75, 1950 175, 2140 125 L 2140 215 C 1940 265, 1750 180, 1550 235 C 1330 295, 1120 250, 900 315 Z" fill="url(#auroraGrad)" opacity="0.65" />
         </g>
 
         <g id="ambientStars" opacity="0"></g>
@@ -1960,8 +1965,8 @@
         { top: [197, 224, 245], mid: [228, 240, 250], bot: [255, 248, 236], cloud: [255, 252, 248], sun: 1.0,  moon: 0.0, stars: 0.0, aurora: 0.0 },
         { top: [210, 206, 224], mid: [236, 225, 232], bot: [248, 241, 236], cloud: [250, 246, 246], sun: 0.45, moon: 0.0, stars: 0.0, aurora: 0.0 },
         { top: [239, 198, 178], mid: [249, 219, 198], bot: [255, 243, 224], cloud: [255, 246, 236], sun: 0.85, moon: 0.0, stars: 0.0, aurora: 0.0 },
-        { top: [34,  37,  74],  mid: [58,  56,  102], bot: [94,  86,  132], cloud: [78,  74,  118], sun: 0.0,  moon: 0.92, stars: 0.88, aurora: 0.28 },
-        { top: [24,  28,  58],  mid: [45,  50,  90],  bot: [76,  82,  124], cloud: [66,  70,  110], sun: 0.0,  moon: 0.96, stars: 1.0,  aurora: 0.95 }
+        { top: [34,  37,  74],  mid: [58,  56,  102], bot: [94,  86,  132], cloud: [78,  74,  118], sun: 0.0,  moon: 0.92, stars: 0.88, aurora: 0.78 },
+        { top: [24,  28,  58],  mid: [45,  50,  90],  bot: [76,  82,  124], cloud: [66,  70,  110], sun: 0.0,  moon: 0.96, stars: 1.0,  aurora: 1.0 }
       ];
 
       const PET_TARGETS = [
@@ -3004,6 +3009,14 @@
 
         const swayDeg = Math.sin(tSec * 1.35) * 2.2 * stemP;
         elTulipSway.setAttribute('transform', `rotate(${swayDeg.toFixed(2)} 0 26)`);
+        if (activeCard && activeCard.id === 'tulip-bloom') {
+          const rad = swayDeg * Math.PI / 180;
+          const dx = 14;
+          const dy = -244;
+          activeCard.x = 2500 + dx * Math.cos(rad) - dy * Math.sin(rad);
+          activeCard.y = 586 + dx * Math.sin(rad) + dy * Math.cos(rad);
+          positionAnchoredCard();
+        }
 
         const visitP = clamp((p - 0.86) / 0.14, 0, 1);
         if (visitP > 0) {
