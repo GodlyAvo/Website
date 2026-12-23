@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" id="themeColorMeta" content="#E9D6E8" />
   <title>For Amarita | A Little World</title>
   <meta name="description" content="A quiet little interactive Christmas world made just for you, with Fluffy, Chewy, and Mango." />
   <meta property="og:type" content="website" />
@@ -94,12 +93,12 @@
     }
     #topEdgeTint {
       top: 0;
-      height: 4px;
+      height: max(12px, env(safe-area-inset-top));
       background-color: var(--edge-top, #E9D6E8);
     }
     #botEdgeTint {
       bottom: 0;
-      height: 4px;
+      height: max(14px, env(safe-area-inset-bottom));
       background-color: var(--edge-bot, #9AC097);
     }
 
@@ -1004,7 +1003,7 @@
         </g>
 
         <g id="zone2Props">
-          <g id="propMeadowTree" class="clickable" transform="translate(1258, 548)">
+          <g id="propMeadowTree" class="clickable" transform="translate(1288, 548)">
             <ellipse cx="0" cy="6" rx="34" ry="8" fill="#5B443E" opacity="0.1" />
             <rect x="-10" y="-84" width="20" height="88" rx="4" fill="#B68E74" stroke="#5B443E" stroke-width="2.4" />
             <g id="meadowTreeShake" class="hover-glow">
@@ -2152,7 +2151,6 @@
       const musicLabel = $('musicLabel');
       const topEdgeTint = $('topEdgeTint');
       const botEdgeTint = $('botEdgeTint');
-      const themeColorMeta = $('themeColorMeta');
       const zone6SnowGround = $('zone6SnowGround');
 
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -2559,9 +2557,9 @@
         fxCanvas.height = h;
 
         if (aspect < 0.85) {
-          viewW = 650;
+          viewW = 565;
           viewH = viewW / aspect;
-          viewTop = 405 - viewH * 0.51;
+          viewTop = 415 - viewH * 0.52;
         } else {
           viewH = 720;
           viewW = clamp(720 * aspect, 780, 1340);
@@ -2651,17 +2649,22 @@
         document.documentElement.style.setProperty('--edge-top', topHex);
         document.documentElement.style.setProperty('--edge-bot', botHex);
         document.documentElement.style.backgroundColor = topHex;
-        document.body.style.backgroundColor = botHex;
-        if (themeColorMeta) themeColorMeta.setAttribute('content', topHex);
         if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
         if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
       }
 
       function refreshSafariBars() {
         safariEdgeToggle = !safariEdgeToggle;
-        const h = safariEdgeToggle ? '5px' : '4px';
-        if (topEdgeTint) topEdgeTint.style.height = h;
-        if (botEdgeTint) botEdgeTint.style.height = h;
+        if (topEdgeTint) {
+          topEdgeTint.style.height = safariEdgeToggle
+            ? 'max(13px, env(safe-area-inset-top))'
+            : 'max(12px, env(safe-area-inset-top))';
+        }
+        if (botEdgeTint) {
+          botEdgeTint.style.height = safariEdgeToggle
+            ? 'max(15px, env(safe-area-inset-bottom))'
+            : 'max(14px, env(safe-area-inset-bottom))';
+        }
       }
 
       function scheduleSafariBarRefresh() {
@@ -3361,7 +3364,7 @@
         if (currentZone !== 1) return;
         meadowTreeRustleUntil = performance.now() + 860;
         playChime([523.25, 659.25, 783.99], 0.055);
-        spawnBurst(1258, 442, 22, ['#F6C6D4', '#FFF4BF', '#FFFBF6', '#D8CCF2']);
+        spawnBurst(1288, 442, 22, ['#F6C6D4', '#FFF4BF', '#FFFBF6', '#D8CCF2']);
       });
 
       function isPointOnMoon(clientX, clientY) {
