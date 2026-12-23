@@ -180,6 +180,10 @@
       transition: opacity 0.55s ease, fill 0.55s ease;
     }
 
+    #sunFace, #sunNote, #constellationWhisper {
+      transition: opacity 0.55s ease;
+    }
+
     .tree-light {
       transform-box: fill-box;
       transform-origin: center;
@@ -839,6 +843,17 @@
           <g id="sunInner" class="hover-glow">
             <circle cx="0" cy="0" r="95" fill="url(#sunGlow)" />
             <circle cx="0" cy="0" r="38" fill="#FFF4BF" stroke="#E8C37A" stroke-width="2" />
+            <g id="sunFace" opacity="0" pointer-events="none">
+              <ellipse cx="-16" cy="5" rx="5.2" ry="3.2" fill="#F5A1AE" opacity="0.82" />
+              <ellipse cx="16" cy="5" rx="5.2" ry="3.2" fill="#F5A1AE" opacity="0.82" />
+              <circle cx="-11" cy="-2" r="2.6" fill="#5B443E" />
+              <circle cx="11" cy="-2" r="2.6" fill="#5B443E" />
+              <path d="M -5 3.5 Q 0 8.5, 5 3.5" fill="none" stroke="#5B443E" stroke-width="2.1" stroke-linecap="round" />
+            </g>
+          </g>
+          <g id="sunNote" opacity="0" transform="translate(0, 58)" pointer-events="none">
+            <rect x="-56" y="-14" width="112" height="26" rx="13" fill="#FFFBF6" stroke="#E8C37A" stroke-width="1.6" />
+            <text x="0" y="4" text-anchor="middle" font-family="Caveat, cursive" font-size="18" font-weight="700" fill="#5B443E">so proud of you!</text>
           </g>
         </g>
 
@@ -1325,6 +1340,7 @@
             <path d="M 4270 292 L 4380 250 L 4500 238 L 4620 250 L 4730 292" fill="none" stroke="#FFE99A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.26" />
             <path d="M 4270 292 L 4380 250 L 4500 238 L 4620 250 L 4730 292" fill="none" stroke="#FFF4C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" />
           </g>
+          <text id="constellationWhisper" x="4500" y="340" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#FFF4D2" opacity="0" pointer-events="none">when the path gets dark, look up</text>
 
           <g class="wish-star clickable" data-idx="0" transform="translate(4270, 292)">
             <circle cx="0" cy="0" r="34" fill="transparent" />
@@ -1842,7 +1858,7 @@
       <p>I wanted to make something small and cozy just for you this Christmas, somewhere quiet where you can just relax for a bit with Fluffy and Chewy right beside you.</p>
       <p>I know this year was not easy at times and I am really proud of how you have kept pushing through it. Even on the days you feel tired or overwhelmed, you still stay so genuine and somehow make everyone around you feel better just by being yourself.</p>
       <p>More than anything, I just want you to know how much I care about you and how loved you are, Amarita. You never have to deal with the hard days by yourself, and you never have to pretend you are okay when you just need a break. No matter what next year brings, I am always going to be right here in your corner, looking out for you and cheering you on.</p>
-      <p>I hope tonight brings you the kind of warmth and peace you always bring to everyone else. You deserve so much good coming your way, and I am really grateful to have you in my life.</p>
+      <p>I hope tonight brings you good food, warm cookies, real rest, and a good laugh. You deserve so much good coming your way, and I am really grateful to have you in my life.</p>
       <div class="letter-sign">
         With love,<br />
         Pedrito (and yes, Pedirot too)
@@ -2130,6 +2146,7 @@
       let wateringUntil = 0;
       let plantedTulipCount = 0;
       let sunWiggleUntil = 0;
+      let sunSmileUntil = 0;
       let moonWiggleUntil = 0;
       let petWelcomeTimer = null;
       let petTappedOnce = false;
@@ -2966,6 +2983,14 @@
         }
         playChime([659.25, 783.99, 1046.5], 0.06);
         spawnBurst(2514, 385, 20, ['#FFE69A', '#F6C6D4', '#FFFBF6', '#D8CCF2']);
+        openAnchoredCard({
+          id: 'tulip-bloom',
+          x: 2514,
+          y: 342,
+          below: false,
+          title: 'A flower that never wilts',
+          body: 'For every single time you kept going.'
+        });
       }
 
       elTulipHead.addEventListener('click', handleTulipTap);
@@ -3159,7 +3184,9 @@
 
       function triggerSunEasterEgg() {
         if (currentZone >= 4) return;
-        sunWiggleUntil = performance.now() + 920;
+        const nowTs = performance.now();
+        sunWiggleUntil = nowTs + 920;
+        sunSmileUntil = nowTs + 3600;
         const r = celestialSun.getBoundingClientRect();
         spawnScreenBurst(r.left + r.width / 2, r.top + r.height / 2, 22, ['#FFF4BF', '#FFE27A', '#FFD19A', '#FFFFFF']);
         playChime([523.25, 659.25, 783.99, 1046.5], 0.06);
@@ -3687,7 +3714,11 @@
         constellationStart = -1;
         shootingStarStart = -1;
         extraHeartSmokeUntil = 0;
+        sunSmileUntil = 0;
+        if (elSunFace) elSunFace.setAttribute('opacity', '0');
+        if (elSunNote) elSunNote.setAttribute('opacity', '0');
         if (elWishConstellation) elWishConstellation.setAttribute('opacity', '0');
+        if (elConstellationWhisper) elConstellationWhisper.setAttribute('opacity', '0');
         if (elConstellationClipRect) elConstellationClipRect.setAttribute('width', '0');
         if (elShootingStar) elShootingStar.setAttribute('opacity', '0');
         setCottageLights(false);
@@ -3790,6 +3821,9 @@
       }, { passive: true });
 
       const elWishConstellation = $('wishConstellation');
+      const elConstellationWhisper = $('constellationWhisper');
+      const elSunFace = $('sunFace');
+      const elSunNote = $('sunNote');
       const elConstellationClipRect = $('constellationClipRect');
       const elShootingStar = $('shootingStar');
       const elWaterCanInner = $('waterCanInner');
@@ -4042,6 +4076,9 @@
         } else {
           sunInner.setAttribute('transform', 'scale(1)');
         }
+        const sunSmiling = now < sunSmileUntil && currentZone < 4;
+        if (elSunFace) elSunFace.setAttribute('opacity', sunSmiling ? '1' : '0');
+        if (elSunNote) elSunNote.setAttribute('opacity', sunSmiling ? '1' : '0');
 
         if (now < moonWiggleUntil) {
           const k = (moonWiggleUntil - now) / 1000;
@@ -4109,6 +4146,9 @@
           elConstellationClipRect.setAttribute('width', clipW.toFixed(1));
           const shimmer = (0.74 + Math.sin(tSec * 2.8) * 0.2) * clamp(cp * 1.8, 0, 1);
           elWishConstellation.setAttribute('opacity', shimmer.toFixed(3));
+          if (elConstellationWhisper) {
+            elConstellationWhisper.setAttribute('opacity', cp > 0.55 ? '0.92' : '0');
+          }
         }
 
         if (shootingStarStart >= 0 && elShootingStar) {
