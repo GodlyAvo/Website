@@ -726,15 +726,37 @@
     }
 
     @media (max-width: 640px) {
-      #sceneCaption { top: calc(max(12px, env(safe-area-inset-top)) + 36px); padding: 12px 18px 13px; border-radius: 22px; }
-      .caption-divider { margin: 5px auto 6px; width: 132px; }
-      body.scene-3 #sceneCaption { padding: 9px 15px 10px; }
-      body.scene-3 #storyTitle { font-size: 1.12rem; }
-      body.scene-3 .caption-divider { margin: 4px auto 4px; }
+      #sceneCaption {
+        top: calc(max(10px, env(safe-area-inset-top)) + 34px);
+        width: min(560px, 92vw);
+        padding: 10px 16px 11px;
+        border-radius: 20px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: linear-gradient(180deg, rgba(255, 252, 248, 0.94) 0%, rgba(253, 243, 239, 0.90) 100%);
+      }
+      body.night-mode #sceneCaption {
+        background: linear-gradient(180deg, rgba(35, 34, 68, 0.90) 0%, rgba(24, 24, 52, 0.86) 100%);
+      }
+      #musicBtn, #hintPill, #navDock, #anchoredBubble {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      #musicBtn { padding: 5px 10px; font-size: 0.74rem; background: rgba(255, 251, 246, 0.94); }
+      body.night-mode #musicBtn { background: rgba(34, 34, 66, 0.90); }
+      #hintPill { background: rgba(255, 251, 246, 0.93); font-size: 0.77rem; padding: 5px 12px; }
+      body.night-mode #hintPill { background: rgba(34, 34, 66, 0.90); }
+      #navDock { background: rgba(255, 251, 246, 0.95); gap: 8px; padding: 5px 9px; }
+      body.night-mode #navDock { background: rgba(29, 30, 58, 0.92); }
+      #bottomHud { bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); gap: 6px; }
+      .action-pill { padding: 5px 12px; font-size: 0.77rem; }
+      .caption-divider { margin: 4px auto 5px; width: 124px; }
+      body.scene-3 #sceneCaption { padding: 8px 14px 9px; }
+      body.scene-3 #storyTitle { font-size: 1.08rem; }
+      body.scene-3 .caption-divider { margin: 3px auto 4px; }
       body.scene-3 #storyLines { gap: 3px; }
-      body.scene-3 .story-line { font-size: 0.78rem; line-height: 1.42; }
-      #musicBtn { padding: 5px 10px; font-size: 0.74rem; }
-      .pet-speech { max-width: 180px; font-size: 0.74rem; padding: 5px 10px; }
+      body.scene-3 .story-line { font-size: 0.76rem; line-height: 1.38; }
+      .pet-speech { max-width: 175px; font-size: 0.73rem; padding: 5px 10px; }
       #anchoredBubble { width: min(286px, 88vw); padding: 12px 42px 13px 15px; }
       #letterCard { padding: 24px 20px 26px; border-radius: 20px; }
       #letterClose { width: 34px; height: 34px; top: 12px; right: 12px; }
@@ -789,26 +811,6 @@
           <stop offset="100%" stop-color="#FFF7D6" stop-opacity="0" />
         </linearGradient>
 
-        <filter id="auroraBlur" x="-15%" y="-35%" width="130%" height="170%">
-          <feGaussianBlur stdDeviation="16" />
-        </filter>
-
-        <linearGradient id="auroraGrad" x1="0" y1="1" x2="0.18" y2="0">
-          <stop offset="0%" stop-color="#5CE8B0" stop-opacity="0" />
-          <stop offset="24%" stop-color="#68F0B8" stop-opacity="0.52" />
-          <stop offset="56%" stop-color="#C58EF7" stop-opacity="0.46" />
-          <stop offset="82%" stop-color="#F3A6CE" stop-opacity="0.34" />
-          <stop offset="100%" stop-color="#F3A6CE" stop-opacity="0" />
-        </linearGradient>
-
-        <linearGradient id="auroraGrad2" x1="0" y1="1" x2="-0.15" y2="0">
-          <stop offset="0%" stop-color="#78F0C2" stop-opacity="0" />
-          <stop offset="28%" stop-color="#78F0C2" stop-opacity="0.42" />
-          <stop offset="62%" stop-color="#B987F5" stop-opacity="0.44" />
-          <stop offset="88%" stop-color="#EFA3CC" stop-opacity="0.24" />
-          <stop offset="100%" stop-color="#EFA3CC" stop-opacity="0" />
-        </linearGradient>
-
         <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#F9FAFC" />
           <stop offset="45%" stop-color="#F1F4F8" />
@@ -845,15 +847,9 @@
       <rect x="-1400" y="-1200" width="9600" height="3200" fill="url(#skyGrad)" />
 
       <g id="layerSky">
-        <g id="auroraWash" opacity="0" filter="url(#auroraBlur)">
-          <path id="auroraBand1" d="M760 210 C 980 95, 1180 165, 1380 75 C 1580 -10, 1780 125, 2060 55 L 2060 175 C 1780 235, 1580 115, 1380 185 C 1180 255, 980 195, 760 275 Z" fill="url(#auroraGrad)" />
-          <path id="auroraBand2" d="M820 150 C 1060 20, 1290 115, 1520 30 C 1740 -45, 1940 90, 2180 25 L 2180 145 C 1920 210, 1720 95, 1510 160 C 1290 225, 1060 135, 820 225 Z" fill="url(#auroraGrad2)" opacity="0.88" />
-          <path id="auroraBand3" d="M900 255 C 1120 175, 1330 225, 1550 145 C 1760 75, 1950 175, 2140 125 L 2140 215 C 1940 265, 1750 180, 1550 235 C 1330 295, 1120 250, 900 315 Z" fill="url(#auroraGrad)" opacity="0.65" />
-        </g>
-
         <g id="ambientStars" opacity="0"></g>
 
-        <g id="celestialSun" class="clickable" transform="translate(755, 182)" opacity="0.92">
+        <g id="celestialSun" class="clickable" transform="translate(680, 196)" opacity="0.92">
           <g id="sunInner" class="hover-glow">
             <circle cx="0" cy="0" r="95" fill="url(#sunGlow)" />
             <circle cx="0" cy="0" r="38" fill="#FFF4BF" stroke="#E8C37A" stroke-width="2" />
@@ -871,7 +867,7 @@
           </g>
         </g>
 
-        <g id="celestialMoon" class="clickable" transform="translate(1545, 188)" opacity="0">
+        <g id="celestialMoon" class="clickable" transform="translate(1470, 196)" opacity="0">
           <g id="moonInner" class="hover-glow">
             <circle cx="0" cy="0" r="88" fill="url(#moonGlow)" />
             <path d="M 10 -34 A 34 34 0 1 0 34 18 A 26 26 0 1 1 10 -34 Z" fill="#FFF3CF" stroke="#DFC78B" stroke-width="1.6" stroke-linejoin="round" />
@@ -974,7 +970,7 @@
         </g>
 
         <g id="zone2Props">
-          <g id="propMeadowTree" class="clickable" transform="translate(1222, 548)">
+          <g id="propMeadowTree" class="clickable" transform="translate(1258, 548)">
             <ellipse cx="0" cy="6" rx="34" ry="8" fill="#5B443E" opacity="0.1" />
             <rect x="-10" y="-84" width="20" height="88" rx="4" fill="#B68E74" stroke="#5B443E" stroke-width="2.4" />
             <g id="meadowTreeShake" class="hover-glow">
@@ -2051,10 +2047,39 @@
       const sunInner = $('sunInner');
       const moonInner = $('moonInner');
       const ambientStars = $('ambientStars');
-      const auroraWash = $('auroraWash');
-      const auroraBand1 = $('auroraBand1');
-      const auroraBand2 = $('auroraBand2');
-      const auroraBand3 = $('auroraBand3');
+      const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      let isMobileView = (window.innerWidth || 1000) <= 640;
+      let cachedSvgRect = { left: 0, top: 0, width: window.innerWidth || 1000, height: window.innerHeight || 720 };
+      let currentAuroraOp = 0;
+
+      function buildAuroraSprite(c1, c2, c3) {
+        const oc = document.createElement('canvas');
+        oc.width = 240;
+        oc.height = 110;
+        const octx = oc.getContext('2d');
+        const blobs = [
+          [42, 64, 58, c1, 0.34],
+          [92, 48, 66, c1, 0.44],
+          [138, 44, 68, c2, 0.42],
+          [184, 56, 60, c3, 0.34],
+          [116, 62, 74, c2, 0.28],
+          [68, 56, 54, c3, 0.22]
+        ];
+        blobs.forEach(([bx, by, br, col, alpha]) => {
+          const g = octx.createRadialGradient(bx, by, 2, bx, by, br);
+          g.addColorStop(0, `rgba(${col}, ${alpha})`);
+          g.addColorStop(0.55, `rgba(${col}, ${(alpha * 0.45).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${col}, 0)`);
+          octx.fillStyle = g;
+          octx.beginPath();
+          octx.arc(bx, by, br, 0, Math.PI * 2);
+          octx.fill();
+        });
+        return oc;
+      }
+
+      const auroraSpriteA = buildAuroraSprite('96, 236, 186', '196, 144, 246', '244, 170, 206');
+      const auroraSpriteB = buildAuroraSprite('124, 240, 202', '184, 138, 244', '238, 168, 208');
       const cloudShapes = Array.from($$('.cloud-shape'));
       const cloudWraps = Array.from($$('.cloud-wrap')).map((el, i) => {
         const m = el.getAttribute('transform').match(/translate\(([^,]+),\s*([^)]+)\)/);
@@ -2094,7 +2119,8 @@
 
       const svgNS = 'http://www.w3.org/2000/svg';
       const starNodes = [];
-      for (let i = 0; i < 85; i++) {
+      const starCount = (window.innerWidth || 1000) <= 640 ? 48 : 85;
+      for (let i = 0; i < starCount; i++) {
         const c = document.createElementNS(svgNS, 'circle');
         const baseOp = 0.42 + (i % 5) * 0.12;
         c.setAttribute('cx', (780 + ((i * 149) % 1900)).toFixed(1));
@@ -2487,20 +2513,27 @@
       function updateViewportMetrics() {
         const w = window.innerWidth || 1000;
         const h = Math.max(window.innerHeight || 720, stageEl ? stageEl.offsetHeight : 0);
+        isMobileView = w <= 640;
         const aspect = w / Math.max(h, 1);
         fxCanvas.width = w;
         fxCanvas.height = h;
 
         if (aspect < 0.85) {
-          viewW = 600;
+          viewW = 650;
           viewH = viewW / aspect;
-          viewTop = 395 - viewH * 0.52;
+          viewTop = 405 - viewH * 0.51;
         } else {
           viewH = 720;
           viewW = clamp(720 * aspect, 780, 1340);
           viewTop = 0;
         }
         applyViewBox();
+        const r = worldSvg.getBoundingClientRect();
+        if (r.width && r.height) {
+          cachedSvgRect = { left: r.left, top: r.top, width: r.width, height: r.height };
+        } else {
+          cachedSvgRect = { left: 0, top: 0, width: w, height: h };
+        }
       }
 
       function applyViewBox() {
@@ -2509,10 +2542,8 @@
       }
 
       function worldToScreen(wx, wy) {
-        const rect = worldSvg.getBoundingClientRect();
-        const scaleX = rect.width / viewW;
-        const scaleY = rect.height / viewH;
-        const scale = Math.max(scaleX, scaleY);
+        const rect = cachedSvgRect;
+        const scale = Math.max(rect.width / viewW, rect.height / viewH);
         const renderW = viewW * scale;
         const renderH = viewH * scale;
         const offsetX = rect.left + (rect.width - renderW) / 2;
@@ -2525,10 +2556,8 @@
       }
 
       function screenToWorld(clientX, clientY) {
-        const rect = worldSvg.getBoundingClientRect();
-        const scaleX = rect.width / viewW;
-        const scaleY = rect.height / viewH;
-        const scale = Math.max(scaleX, scaleY);
+        const rect = cachedSvgRect;
+        const scale = Math.max(rect.width / viewW, rect.height / viewH);
         const renderW = viewW * scale;
         const renderH = viewH * scale;
         const offsetX = rect.left + (rect.width - renderW) / 2;
@@ -2541,7 +2570,7 @@
       }
 
       function getVisibleTopY() {
-        const rect = worldSvg.getBoundingClientRect();
+        const rect = cachedSvgRect;
         if (!rect.width || !rect.height) return viewTop;
         const scale = Math.max(rect.width / viewW, rect.height / viewH);
         return viewTop + (viewH - rect.height / scale) / 2;
@@ -2605,7 +2634,7 @@
       function handleViewportResize() {
         updateViewportMetrics();
         lastChromeKey = '';
-        updateSkyAndParallax(performance.now() * 0.001);
+        updateSkyAndParallax(performance.now() * 0.001, true);
         scheduleSafariBarRefresh();
       }
 
@@ -2623,7 +2652,8 @@
       const starlightHearts = [];
       let nightSkyTapCount = 0;
 
-      for (let i = 0; i < 64; i++) {
+      const ambientCount = (window.innerWidth || 1000) <= 640 ? 34 : 64;
+      for (let i = 0; i < ambientCount; i++) {
         ambientParticles.push({
           x: Math.random() * 1400,
           y: Math.random() * 900,
@@ -3118,7 +3148,7 @@
 
         const newSway = g.querySelector('.js-sway');
         const newSprout = g.querySelector('.sprout-pop');
-        if (newSway) swayNodes.push({ el: newSway, phase: phaseNum });
+        if (newSway) swayNodes.push({ el: newSway, phase: phaseNum, zone: 1 });
         if (newSprout) activeSprouts.push({ el: newSprout, born: bornNow });
 
         playChime([587.33, 783.99], 0.05);
@@ -3285,7 +3315,7 @@
         if (currentZone !== 1) return;
         meadowTreeRustleUntil = performance.now() + 860;
         playChime([523.25, 659.25, 783.99], 0.055);
-        spawnBurst(1222, 442, 22, ['#F6C6D4', '#FFF4BF', '#FFFBF6', '#D8CCF2']);
+        spawnBurst(1258, 442, 22, ['#F6C6D4', '#FFF4BF', '#FFFBF6', '#D8CCF2']);
       });
 
       function isPointOnMoon(clientX, clientY) {
@@ -3958,13 +3988,24 @@
           if (gardenFairyHalos[i]) gardenFairyHalos[i].setAttribute('opacity', haloOp.toFixed(2));
         }
       }
+      function getNodeZone(el) {
+        if (el.closest('#zone1Props')) return 0;
+        if (el.closest('#zone2Props')) return 1;
+        if (el.closest('#zone3Props')) return 2;
+        if (el.closest('#zone4Props')) return 3;
+        if (el.closest('#zone5Props')) return 4;
+        if (el.closest('#zone6Props')) return 5;
+        return -1;
+      }
       const swayNodes = Array.from($$('.js-sway')).map((el) => ({
         el,
-        phase: parseFloat(el.dataset.phase || '0')
+        phase: parseFloat(el.dataset.phase || '0'),
+        zone: getNodeZone(el)
       }));
       const cueNodes = Array.from($$('.js-cue')).map((el) => ({
         el,
-        phase: parseFloat(el.dataset.phase || '0')
+        phase: parseFloat(el.dataset.phase || '0'),
+        zone: getNodeZone(el)
       }));
       const activeSprouts = [];
 
@@ -3979,72 +4020,71 @@
 
       let lastFrameMs = performance.now();
       let lastExtraSmokeBurstMs = 0;
-      let lastSafariNudgeMs = 0;
+      let lastSkyCamX = -99999;
+      let lastSkyStarsOp = 0;
+      let lastStarTwinkleMs = 0;
+      let lastParallaxKey = '';
 
-      function updateSkyAndParallax(tSec) {
-        const zoneFloat = clamp((camX - 500) / 1000, 0, SKY_PALETTES.length - 1);
-        const i0 = Math.floor(zoneFloat);
-        const i1 = Math.min(SKY_PALETTES.length - 1, i0 + 1);
-        const f = zoneFloat - i0;
-        const p0 = SKY_PALETTES[i0];
-        const p1 = SKY_PALETTES[i1];
+      function updateSkyAndParallax(tSec, force = false) {
+        if (force || Math.abs(camX - lastSkyCamX) > 0.05) {
+          lastSkyCamX = camX;
+          const zoneFloat = clamp((camX - 500) / 1000, 0, SKY_PALETTES.length - 1);
+          const i0 = Math.floor(zoneFloat);
+          const i1 = Math.min(SKY_PALETTES.length - 1, i0 + 1);
+          const f = zoneFloat - i0;
+          const p0 = SKY_PALETTES[i0];
+          const p1 = SKY_PALETTES[i1];
 
-        const topRgb = [lerp(p0.top[0], p1.top[0], f), lerp(p0.top[1], p1.top[1], f), lerp(p0.top[2], p1.top[2], f)];
-        const midRgb = [lerp(p0.mid[0], p1.mid[0], f), lerp(p0.mid[1], p1.mid[1], f), lerp(p0.mid[2], p1.mid[2], f)];
-        const botRgb = [lerp(p0.bot[0], p1.bot[0], f), lerp(p0.bot[1], p1.bot[1], f), lerp(p0.bot[2], p1.bot[2], f)];
+          const topRgb = [lerp(p0.top[0], p1.top[0], f), lerp(p0.top[1], p1.top[1], f), lerp(p0.top[2], p1.top[2], f)];
+          const midRgb = [lerp(p0.mid[0], p1.mid[0], f), lerp(p0.mid[1], p1.mid[1], f), lerp(p0.mid[2], p1.mid[2], f)];
+          const botRgb = [lerp(p0.bot[0], p1.bot[0], f), lerp(p0.bot[1], p1.bot[1], f), lerp(p0.bot[2], p1.bot[2], f)];
 
-        const topHex = rgbToHex(topRgb[0], topRgb[1], topRgb[2]);
-        const midHex = rgbToHex(midRgb[0], midRgb[1], midRgb[2]);
-        const botHex = rgbToHex(botRgb[0], botRgb[1], botRgb[2]);
-        const cloudHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], f), lerp(p0.cloud[1], p1.cloud[1], f), lerp(p0.cloud[2], p1.cloud[2], f));
+          const topHex = rgbToHex(topRgb[0], topRgb[1], topRgb[2]);
+          const midHex = rgbToHex(midRgb[0], midRgb[1], midRgb[2]);
+          const botHex = rgbToHex(botRgb[0], botRgb[1], botRgb[2]);
+          const cloudHex = rgbToHex(lerp(p0.cloud[0], p1.cloud[0], f), lerp(p0.cloud[1], p1.cloud[1], f), lerp(p0.cloud[2], p1.cloud[2], f));
 
-        skyStopTop.setAttribute('stop-color', topHex);
-        skyStopMid.setAttribute('stop-color', midHex);
-        skyStopBot.setAttribute('stop-color', botHex);
+          skyStopTop.setAttribute('stop-color', topHex);
+          skyStopMid.setAttribute('stop-color', midHex);
+          skyStopBot.setAttribute('stop-color', botHex);
 
-        for (let i = 0; i < cloudShapes.length; i++) {
-          cloudShapes[i].setAttribute('fill', cloudHex);
+          for (let i = 0; i < cloudShapes.length; i++) {
+            cloudShapes[i].setAttribute('fill', cloudHex);
+          }
+
+          const sunOp = lerp(p0.sun, p1.sun, f);
+          const moonOp = lerp(p0.moon, p1.moon, f);
+          lastSkyStarsOp = lerp(p0.stars, p1.stars, f);
+          currentAuroraOp = lerp(p0.aurora, p1.aurora, f);
+
+          celestialSun.setAttribute('opacity', sunOp.toFixed(3));
+          celestialMoon.setAttribute('opacity', moonOp.toFixed(3));
+          ambientStars.setAttribute('opacity', lastSkyStarsOp.toFixed(3));
+
+          const snowMix = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
+          zone6SnowGround.setAttribute('opacity', snowMix.toFixed(3));
+
+          const worldUnitsPerPx = cachedSvgRect.height ? (viewH / Math.max(cachedSvgRect.height, 1)) : 1;
+          const visibleTopHex = sampleSkyHexAtY(getVisibleTopY() + 12 * worldUnitsPerPx, topRgb, midRgb, botRgb);
+          const groundHex = rgbToHex(
+            lerp(169, 232, snowMix),
+            lerp(205, 237, snowMix),
+            lerp(166, 242, snowMix)
+          );
+          syncBrowserChrome(visibleTopHex, groundHex);
         }
 
-        const sunOp = lerp(p0.sun, p1.sun, f);
-        const moonOp = lerp(p0.moon, p1.moon, f);
-        const starsOp = lerp(p0.stars, p1.stars, f);
-        const auroraOp = lerp(p0.aurora, p1.aurora, f);
-
-        celestialSun.setAttribute('opacity', sunOp.toFixed(3));
-        celestialMoon.setAttribute('opacity', moonOp.toFixed(3));
-        ambientStars.setAttribute('opacity', starsOp.toFixed(3));
-        auroraWash.setAttribute('opacity', (auroraOp * (0.84 + Math.sin(tSec * 0.55) * 0.16)).toFixed(3));
-        if (auroraOp > 0.01) {
-          const b1x = Math.sin(tSec * 0.22) * 28;
-          const b1y = Math.cos(tSec * 0.31) * 9;
-          const b2x = Math.cos(tSec * 0.19) * -32;
-          const b2y = Math.sin(tSec * 0.27) * 11;
-          const b3x = Math.sin(tSec * 0.26 + 1.4) * 24;
-          const b3y = Math.cos(tSec * 0.23 + 0.8) * 8;
-          if (auroraBand1) auroraBand1.setAttribute('transform', `translate(${b1x.toFixed(1)}, ${b1y.toFixed(1)})`);
-          if (auroraBand2) auroraBand2.setAttribute('transform', `translate(${b2x.toFixed(1)}, ${b2y.toFixed(1)})`);
-          if (auroraBand3) auroraBand3.setAttribute('transform', `translate(${b3x.toFixed(1)}, ${b3y.toFixed(1)})`);
+        const pNormX = isCoarsePointer ? 0 : pointerNormX;
+        const pNormY = isCoarsePointer ? 0 : pointerNormY;
+        const skyShiftX = (camX - 500) * 0.8 + pNormX * 8;
+        const skyShiftY = (isMobileView ? 14 : Math.min(0, getVisibleTopY() * 0.35)) + pNormY * 4;
+        const pKey = `${skyShiftX.toFixed(1)}|${skyShiftY.toFixed(1)}`;
+        if (force || pKey !== lastParallaxKey) {
+          lastParallaxKey = pKey;
+          layerSky.setAttribute('transform', `translate(${skyShiftX.toFixed(2)}, ${skyShiftY.toFixed(2)})`);
+          layerBack.setAttribute('transform', `translate(${((camX - 500) * 0.22 + pNormX * 4).toFixed(2)}, 0)`);
+          layerFore.setAttribute('transform', `translate(${((camX - 500) * -0.06 - pNormX * 5).toFixed(2)}, 0)`);
         }
-
-        const snowMix = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
-        zone6SnowGround.setAttribute('opacity', snowMix.toFixed(3));
-
-        const svgRect = worldSvg.getBoundingClientRect();
-        const worldUnitsPerPx = svgRect.height ? (viewH / Math.max(svgRect.height, 1)) : 1;
-        const visibleTopHex = sampleSkyHexAtY(getVisibleTopY() + 12 * worldUnitsPerPx, topRgb, midRgb, botRgb);
-        const groundHex = rgbToHex(
-          lerp(169, 232, snowMix),
-          lerp(205, 237, snowMix),
-          lerp(166, 242, snowMix)
-        );
-        syncBrowserChrome(visibleTopHex, groundHex);
-
-        const skyShiftX = (camX - 500) * 0.8 + pointerNormX * 8;
-        const skyShiftY = Math.min(0, getVisibleTopY() * 0.35) + pointerNormY * 4;
-        layerSky.setAttribute('transform', `translate(${skyShiftX.toFixed(2)}, ${skyShiftY.toFixed(2)})`);
-        layerBack.setAttribute('transform', `translate(${((camX - 500) * 0.22 + pointerNormX * 4).toFixed(2)}, 0)`);
-        layerFore.setAttribute('transform', `translate(${((camX - 500) * -0.06 - pointerNormX * 5).toFixed(2)}, 0)`);
 
         const nowMs = tSec * 1000;
         for (let i = 0; i < cloudWraps.length; i++) {
@@ -4065,7 +4105,8 @@
           }
         }
 
-        if (starsOp > 0.02) {
+        if (lastSkyStarsOp > 0.02 && nowMs - lastStarTwinkleMs >= 85) {
+          lastStarTwinkleMs = nowMs;
           for (let i = 0; i < starNodes.length; i++) {
             const s = starNodes[i];
             const op = clamp(s.baseOp + Math.sin(tSec * s.speed + s.phase) * 0.25, 0.15, 1);
@@ -4177,14 +4218,17 @@
       }
 
       function updateWorldProps(now, tSec) {
+        const camZoneFloat = (camX - 500) / 1000;
         for (let i = 0; i < swayNodes.length; i++) {
           const n = swayNodes[i];
+          if (n.zone >= 0 && Math.abs(n.zone - camZoneFloat) > 1.15) continue;
           const deg = Math.sin(tSec * 1.85 + n.phase) * 3.2;
           n.el.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
         }
 
         for (let i = 0; i < cueNodes.length; i++) {
           const n = cueNodes[i];
+          if (n.zone >= 0 && Math.abs(n.zone - camZoneFloat) > 1.15) continue;
           const s = 1 + Math.sin(tSec * 3.2 + n.phase) * 0.11;
           n.el.setAttribute('transform', `scale(${s.toFixed(3)})`);
         }
@@ -4234,7 +4278,7 @@
           }
         }
 
-        [
+        if (Math.abs(camZoneFloat - 1) <= 1.2) [
           { el: elBfly1, inner: elBfly1Inner, bx: 1440, by: 415, f: bflyFlights[0], ph: 0 },
           { el: elBfly2, inner: elBfly2Inner, bx: 1615, by: 375, f: bflyFlights[1], ph: 1.9 }
         ].forEach((b) => {
@@ -4266,7 +4310,7 @@
             }
           }
         }
-        if (bloom.startedOnce) {
+        if (bloom.startedOnce && (bloom.active || Math.abs(camZoneFloat - 2) <= 1.15)) {
           renderTulipBloom(bloom.progress, tSec);
           if (!bloom.celebrated && bloom.progress > 0.94 && currentZone === 2 && !camAnim.active) {
             celebrateTulipBloom(now);
@@ -4310,6 +4354,7 @@
           }
         }
 
+        if (Math.abs(camZoneFloat - 4) <= 1.15) {
         const smokeSpeed = now < extraHeartSmokeUntil ? 0.52 : 0.28;
         smokePuffs.forEach((puff, idx) => {
           const cyc = (tSec * 0.24 + idx / smokePuffs.length) % 1;
@@ -4342,6 +4387,9 @@
           spawnHearts(4556, 430, 2, ['#F3DCE8', '#E8DCF6', '#F6C6D4']);
         }
 
+        }
+
+        if (Math.abs(camZoneFloat - 5) <= 1.15) {
         const cascading = now < treeCascadeUntil;
         treeLights.forEach((bulb, idx) => {
           if (bulb.classList.contains('rung')) {
@@ -4356,6 +4404,7 @@
             bulb.setAttribute('opacity', twinkle.toFixed(2));
           }
         });
+        }
       }
 
       function edgeFadeAlpha(y, h) {
@@ -4372,7 +4421,23 @@
         const zoneFloat = clamp((camX - 500) / 1000, 0, 5);
         const snowMode = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
         const fireflyMode = clamp(1 - Math.abs(zoneFloat - 4.0) * 1.4, 0, 1);
-        snowWind = Math.sin(tSec * 0.45) * 14 + pointerNormX * 16;
+        snowWind = Math.sin(tSec * 0.45) * 14 + (isCoarsePointer ? 0 : pointerNormX * 16);
+
+        if (currentAuroraOp > 0.01) {
+          fxCtx.imageSmoothingEnabled = true;
+          const aBase = currentAuroraOp * (0.82 + Math.sin(tSec * 0.55) * 0.18);
+          const aw = w * 1.38;
+          const ah = Math.min(h * 0.46, 320);
+          const ax1 = -w * 0.19 + Math.sin(tSec * 0.22) * (w * 0.06);
+          const ay1 = Math.max(14, h * 0.04) + Math.cos(tSec * 0.31) * 10;
+          fxCtx.globalAlpha = clamp(aBase * 0.85, 0, 1);
+          fxCtx.drawImage(auroraSpriteA, ax1, ay1, aw, ah);
+          const ax2 = -w * 0.16 + Math.cos(tSec * 0.18 + 1.1) * (w * 0.07);
+          const ay2 = Math.max(24, h * 0.09) + Math.sin(tSec * 0.26) * 12;
+          fxCtx.globalAlpha = clamp(aBase * 0.65, 0, 1);
+          fxCtx.drawImage(auroraSpriteB, ax2, ay2, aw * 0.94, ah * 0.92);
+          fxCtx.globalAlpha = 1;
+        }
 
         for (let i = 0; i < ambientParticles.length; i++) {
           const pt = ambientParticles[i];
@@ -4472,13 +4537,11 @@
             const ef = edgeFadeAlpha(py, h);
             if (ef <= 0.01) continue;
             const tw = 0.58 + 0.42 * Math.sin(tSec * 4.4 + d.phase);
-            fxCtx.save();
             fxCtx.globalAlpha = clamp(baseAlpha * tw * ef, 0, 1);
             fxCtx.fillStyle = d.color;
             fxCtx.beginPath();
             fxCtx.arc(px, py, d.r, 0, Math.PI * 2);
             fxCtx.fill();
-            fxCtx.restore();
           }
         }
 
@@ -4495,28 +4558,30 @@
             bp.y += bp.vy * dt;
             bp.vy *= 0.985;
             if (ef <= 0.01) continue;
-            fxCtx.save();
             fxCtx.globalAlpha = clamp(bp.life * ef, 0, 1);
             fxCtx.fillStyle = bp.color;
             drawCanvasHeart(fxCtx, bp.x, bp.y, bp.r);
-            fxCtx.restore();
           } else {
             bp.x += bp.vx * dt;
             bp.y += bp.vy * dt;
             bp.vy += 120 * dt;
             if (ef <= 0.01) continue;
-            fxCtx.save();
             fxCtx.globalAlpha = clamp(bp.life * ef, 0, 1);
             fxCtx.fillStyle = bp.color;
             fxCtx.beginPath();
             fxCtx.arc(bp.x, bp.y, bp.r, 0, Math.PI * 2);
             fxCtx.fill();
-            fxCtx.restore();
           }
         }
+        fxCtx.globalAlpha = 1;
       }
 
       function tick(now) {
+        if (document.hidden) {
+          lastFrameMs = now;
+          requestAnimationFrame(tick);
+          return;
+        }
         const dt = clamp((now - lastFrameMs) * 0.001, 0.001, 0.06);
         lastFrameMs = now;
         const tSec = now * 0.001;
@@ -4536,11 +4601,7 @@
 
         updateSkyAndParallax(tSec);
         if (camJustSettled) {
-          lastSafariNudgeMs = now;
           scheduleSafariBarRefresh();
-        } else if (camAnim.active && now - lastSafariNudgeMs >= 320) {
-          lastSafariNudgeMs = now;
-          refreshSafariBars();
         }
         updatePets(now, tSec);
         updateWorldProps(now, tSec);
@@ -4551,7 +4612,7 @@
 
       setCottageLights(false);
       goToZone(0, true);
-      updateSkyAndParallax(performance.now() * 0.001);
+      updateSkyAndParallax(performance.now() * 0.001, true);
       scheduleSafariBarRefresh();
       updateMusicUi();
       petWelcomeTimer = setTimeout(() => {
