@@ -789,11 +789,19 @@
           <stop offset="100%" stop-color="#FFF7D6" stop-opacity="0" />
         </linearGradient>
 
-        <linearGradient id="auroraGrad" x1="0" y1="0" x2="1" y2="0.2">
-          <stop offset="0%" stop-color="#9BE2D6" stop-opacity="0" />
-          <stop offset="30%" stop-color="#9BE2D6" stop-opacity="0.22" />
-          <stop offset="65%" stop-color="#D8B4F2" stop-opacity="0.25" />
-          <stop offset="100%" stop-color="#F6C6D4" stop-opacity="0" />
+        <linearGradient id="auroraGrad" x1="0" y1="0" x2="1" y2="0.25">
+          <stop offset="0%" stop-color="#6FE3B8" stop-opacity="0" />
+          <stop offset="22%" stop-color="#76E6BE" stop-opacity="0.34" />
+          <stop offset="52%" stop-color="#C89CF2" stop-opacity="0.36" />
+          <stop offset="80%" stop-color="#F4B2CE" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#F4B2CE" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="auroraGrad2" x1="0" y1="0.2" x2="1" y2="0">
+          <stop offset="0%" stop-color="#C89CF2" stop-opacity="0" />
+          <stop offset="30%" stop-color="#84E8C4" stop-opacity="0.26" />
+          <stop offset="62%" stop-color="#D9A8F5" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#84E8C4" stop-opacity="0" />
         </linearGradient>
 
         <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
@@ -833,8 +841,9 @@
 
       <g id="layerSky">
         <g id="auroraWash" opacity="0">
-          <path d="M900 120 Q 1250 40, 1580 130 T 2350 95 L 2350 250 Q 1850 290, 1500 220 T 900 260 Z" fill="url(#auroraGrad)" />
-          <path d="M1050 180 Q 1420 110, 1820 175 T 2480 140 L 2480 280 Q 1980 315, 1650 255 T 1050 295 Z" fill="url(#auroraGrad)" opacity="0.7" />
+          <path id="auroraBand1" d="M840 112 Q 1220 26, 1580 122 T 2380 86 L 2380 248 Q 1860 296, 1490 218 T 840 258 Z" fill="url(#auroraGrad)" />
+          <path id="auroraBand2" d="M980 164 Q 1390 88, 1810 162 T 2520 124 L 2520 278 Q 1980 320, 1630 252 T 980 292 Z" fill="url(#auroraGrad2)" opacity="0.82" />
+          <path id="auroraBand3" d="M1080 94 Q 1460 156, 1880 98 T 2460 148 L 2460 224 Q 1940 248, 1540 202 T 1080 198 Z" fill="url(#auroraGrad)" opacity="0.58" />
         </g>
 
         <g id="ambientStars" opacity="0"></g>
@@ -1951,8 +1960,8 @@
         { top: [197, 224, 245], mid: [228, 240, 250], bot: [255, 248, 236], cloud: [255, 252, 248], sun: 1.0,  moon: 0.0, stars: 0.0, aurora: 0.0 },
         { top: [210, 206, 224], mid: [236, 225, 232], bot: [248, 241, 236], cloud: [250, 246, 246], sun: 0.45, moon: 0.0, stars: 0.0, aurora: 0.0 },
         { top: [239, 198, 178], mid: [249, 219, 198], bot: [255, 243, 224], cloud: [255, 246, 236], sun: 0.85, moon: 0.0, stars: 0.0, aurora: 0.0 },
-        { top: [34,  37,  74],  mid: [58,  56,  102], bot: [94,  86,  132], cloud: [78,  74,  118], sun: 0.0,  moon: 0.92, stars: 0.88, aurora: 0.15 },
-        { top: [24,  28,  58],  mid: [45,  50,  90],  bot: [76,  82,  124], cloud: [66,  70,  110], sun: 0.0,  moon: 0.96, stars: 1.0,  aurora: 0.72 }
+        { top: [34,  37,  74],  mid: [58,  56,  102], bot: [94,  86,  132], cloud: [78,  74,  118], sun: 0.0,  moon: 0.92, stars: 0.88, aurora: 0.28 },
+        { top: [24,  28,  58],  mid: [45,  50,  90],  bot: [76,  82,  124], cloud: [66,  70,  110], sun: 0.0,  moon: 0.96, stars: 1.0,  aurora: 0.95 }
       ];
 
       const PET_TARGETS = [
@@ -2038,6 +2047,9 @@
       const moonInner = $('moonInner');
       const ambientStars = $('ambientStars');
       const auroraWash = $('auroraWash');
+      const auroraBand1 = $('auroraBand1');
+      const auroraBand2 = $('auroraBand2');
+      const auroraBand3 = $('auroraBand3');
       const cloudShapes = Array.from($$('.cloud-shape'));
       const cloudWraps = Array.from($$('.cloud-wrap')).map((el, i) => {
         const m = el.getAttribute('transform').match(/translate\(([^,]+),\s*([^)]+)\)/);
@@ -2603,6 +2615,8 @@
       const burstParticles = [];
       const extraFireflies = [];
       const extraSnowflakes = [];
+      const starlightHearts = [];
+      let nightSkyTapCount = 0;
 
       for (let i = 0; i < 64; i++) {
         ambientParticles.push({
@@ -2656,6 +2670,31 @@
       function spawnHearts(worldX, worldY, count = 7, colors = ['#F57A96', '#F6A8BE', '#FFD1DF', '#FFE69A']) {
         const pt = worldToScreen(worldX, worldY);
         spawnScreenBurst(pt.x, pt.y, count, colors, 'heart');
+      }
+
+      function spawnStarlightHeart(sx, sy, scale = 1.75) {
+        if (starlightHearts.length >= 6) starlightHearts.shift();
+        const dots = [];
+        const count = 26;
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count;
+          const hx = 16 * Math.pow(Math.sin(a), 3) * scale;
+          const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * scale;
+          dots.push({
+            dx: hx,
+            dy: hy,
+            r: 1.25 + (i % 3) * 0.45,
+            phase: i * 0.48 + Math.random() * 1.4,
+            color: i % 3 === 0 ? '#F9D5E6' : '#FFF6D6'
+          });
+        }
+        starlightHearts.push({
+          x: sx,
+          y: sy,
+          age: 0,
+          dur: 5.0,
+          dots
+        });
       }
 
       function drawCanvasHeart(ctx, x, y, size) {
@@ -3279,6 +3318,10 @@
             phase: Math.random() * Math.PI * 2
           });
         }
+        nightSkyTapCount++;
+        if (nightSkyTapCount % 2 === 0) {
+          spawnStarlightHeart(fx, fy, (fxCanvas.width || window.innerWidth) < 520 ? 1.3 : 1.65);
+        }
         playChime([783.99, 1046.5], 0.05);
       });
 
@@ -3309,6 +3352,10 @@
           });
         }
         spawnScreenBurst(sx, sy, 8, ['#FFFFFF', '#E2ECFA', '#FFF5D6']);
+        nightSkyTapCount++;
+        if (nightSkyTapCount % 2 === 0) {
+          spawnStarlightHeart(sx, sy, (fxCanvas.width || window.innerWidth) < 520 ? 1.3 : 1.65);
+        }
         playChime([880, 1174.66], 0.055);
       });
 
@@ -3318,6 +3365,10 @@
         treeCascadeUntil = nowTs + 3400;
         playChime([523.25, 659.25, 783.99, 1046.5], 0.07);
         spawnBurst(5500, 270, 24, ['#FFE066', '#FFFBF6', '#F6C6D4']);
+        const w = fxCanvas.width || window.innerWidth;
+        const h = fxCanvas.height || window.innerHeight;
+        spawnStarlightHeart(w * 0.24, Math.max(150, h * 0.28), w < 520 ? 1.35 : 1.75);
+        spawnStarlightHeart(w * 0.76, Math.max(150, h * 0.28), w < 520 ? 1.35 : 1.75);
         pets.mango.hopUntil = nowTs + 800;
         pets.mango.happyUntil = nowTs + 1600;
       });
@@ -3776,6 +3827,8 @@
         treeCascadeUntil = 0;
         treeLights.forEach((bulb) => bulb.classList.remove('rung'));
         extraSnowflakes.length = 0;
+        starlightHearts.length = 0;
+        nightSkyTapCount = 0;
 
         Object.keys(pets).forEach((k) => {
           pets[k].bubble.classList.remove('show');
@@ -3948,7 +4001,18 @@
         celestialSun.setAttribute('opacity', sunOp.toFixed(3));
         celestialMoon.setAttribute('opacity', moonOp.toFixed(3));
         ambientStars.setAttribute('opacity', starsOp.toFixed(3));
-        auroraWash.setAttribute('opacity', (auroraOp * (0.85 + Math.sin(tSec * 0.55) * 0.15)).toFixed(3));
+        auroraWash.setAttribute('opacity', (auroraOp * (0.84 + Math.sin(tSec * 0.55) * 0.16)).toFixed(3));
+        if (auroraOp > 0.01) {
+          const b1x = Math.sin(tSec * 0.22) * 28;
+          const b1y = Math.cos(tSec * 0.31) * 9;
+          const b2x = Math.cos(tSec * 0.19) * -32;
+          const b2y = Math.sin(tSec * 0.27) * 11;
+          const b3x = Math.sin(tSec * 0.26 + 1.4) * 24;
+          const b3y = Math.cos(tSec * 0.23 + 0.8) * 8;
+          if (auroraBand1) auroraBand1.setAttribute('transform', `translate(${b1x.toFixed(1)}, ${b1y.toFixed(1)})`);
+          if (auroraBand2) auroraBand2.setAttribute('transform', `translate(${b2x.toFixed(1)}, ${b2y.toFixed(1)})`);
+          if (auroraBand3) auroraBand3.setAttribute('transform', `translate(${b3x.toFixed(1)}, ${b3y.toFixed(1)})`);
+        }
 
         const snowMix = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
         zone6SnowGround.setAttribute('opacity', snowMix.toFixed(3));
@@ -4374,6 +4438,35 @@
           fxCtx.beginPath();
           fxCtx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
           fxCtx.fill();
+        }
+
+        for (let i = starlightHearts.length - 1; i >= 0; i--) {
+          const sh = starlightHearts[i];
+          sh.age += dt;
+          sh.y -= 7.5 * dt;
+          if (sh.age >= sh.dur) {
+            starlightHearts.splice(i, 1);
+            continue;
+          }
+          const fadeIn = clamp(sh.age / 0.65, 0, 1);
+          const fadeOut = clamp((sh.dur - sh.age) / 1.15, 0, 1);
+          const baseAlpha = fadeIn * fadeOut;
+          const expand = 0.86 + 0.14 * easeOutBack(fadeIn);
+          for (let j = 0; j < sh.dots.length; j++) {
+            const d = sh.dots[j];
+            const px = sh.x + d.dx * expand;
+            const py = sh.y + d.dy * expand;
+            const ef = edgeFadeAlpha(py, h);
+            if (ef <= 0.01) continue;
+            const tw = 0.58 + 0.42 * Math.sin(tSec * 4.4 + d.phase);
+            fxCtx.save();
+            fxCtx.globalAlpha = clamp(baseAlpha * tw * ef, 0, 1);
+            fxCtx.fillStyle = d.color;
+            fxCtx.beginPath();
+            fxCtx.arc(px, py, d.r, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          }
         }
 
         for (let i = burstParticles.length - 1; i >= 0; i--) {
