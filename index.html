@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" id="themeColorMeta" content="#E9D6E8" />
   <title>For Amarita | A Little World</title>
   <meta name="description" content="A quiet little interactive Christmas world made just for you, with Fluffy, Chewy, and Mango." />
   <meta property="og:type" content="website" />
@@ -93,13 +94,13 @@
     }
     #topEdgeTint {
       top: 0;
-      height: max(12px, env(safe-area-inset-top));
+      height: 4px;
       background-color: var(--edge-top, #E9D6E8);
     }
     #botEdgeTint {
       bottom: 0;
-      height: max(14px, env(safe-area-inset-bottom));
-      background-color: var(--edge-bot, #A9CDA6);
+      height: 4px;
+      background-color: var(--edge-bot, #9AC097);
     }
 
     #worldSvg {
@@ -806,6 +807,13 @@
           <stop offset="100%" stop-color="#FFE38E" stop-opacity="0" />
         </radialGradient>
 
+        <linearGradient id="shootingTailGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#FFF4BF" stop-opacity="0" />
+          <stop offset="55%" stop-color="#FFE69A" stop-opacity="0.45" />
+          <stop offset="88%" stop-color="#FFF9E2" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+        </linearGradient>
+
         <linearGradient id="sunbeamGrad" x1="0" y1="0" x2="0.4" y2="1">
           <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.52" />
           <stop offset="100%" stop-color="#FFF7D6" stop-opacity="0" />
@@ -849,6 +857,25 @@
       <g id="layerSky">
         <g id="ambientStars" opacity="0"></g>
 
+        <g class="cloud-wrap clickable" transform="translate(160, 168)">
+          <path class="cloud-shape" d="M-46 12 H46 A16 16 0 0 0 42 -16 A24 24 0 0 0 0 -22 A20 20 0 0 0 -36 -10 A14 14 0 0 0 -46 12 Z" fill="#FFFBF6" opacity="0.92" />
+        </g>
+        <g class="cloud-wrap clickable" transform="translate(520, 134)">
+          <path class="cloud-shape" d="M-38 10 H38 A14 14 0 0 0 34 -14 A20 20 0 0 0 -2 -18 A17 17 0 0 0 -30 -8 A12 12 0 0 0 -38 10 Z" fill="#FFFBF6" opacity="0.88" />
+        </g>
+        <g class="cloud-wrap clickable" transform="translate(910, 195)">
+          <path class="cloud-shape" d="M-50 13 H50 A17 17 0 0 0 44 -17 A26 26 0 0 0 0 -24 A22 22 0 0 0 -40 -11 A15 15 0 0 0 -50 13 Z" fill="#FFFBF6" opacity="0.9" />
+        </g>
+        <g class="cloud-wrap clickable" transform="translate(1280, 152)">
+          <path class="cloud-shape" d="M-42 11 H42 A15 15 0 0 0 38 -15 A22 22 0 0 0 0 -20 A18 18 0 0 0 -33 -9 A13 13 0 0 0 -42 11 Z" fill="#FFFBF6" opacity="0.86" />
+        </g>
+        <g class="cloud-wrap clickable" transform="translate(1680, 215)">
+          <path class="cloud-shape" d="M-46 12 H46 A16 16 0 0 0 42 -16 A24 24 0 0 0 0 -22 A20 20 0 0 0 -36 -10 A14 14 0 0 0 -46 12 Z" fill="#FFFBF6" opacity="0.85" />
+        </g>
+        <g class="cloud-wrap clickable" transform="translate(2060, 162)">
+          <path class="cloud-shape" d="M-40 10 H40 A14 14 0 0 0 36 -14 A21 21 0 0 0 0 -19 A17 17 0 0 0 -32 -8 A12 12 0 0 0 -40 10 Z" fill="#FFFBF6" opacity="0.88" />
+        </g>
+
         <g id="celestialSun" class="clickable" transform="translate(680, 196)" opacity="0.92">
           <g id="sunInner" class="hover-glow">
             <circle cx="0" cy="0" r="95" fill="url(#sunGlow)" />
@@ -883,25 +910,6 @@
             <rect x="-72" y="-14" width="144" height="26" rx="13" fill="#23244A" fill-opacity="0.94" stroke="#E8C37A" stroke-width="1.5" />
             <text x="0" y="4" text-anchor="middle" font-family="Caveat, cursive" font-size="18" font-weight="700" fill="#FFF7E4">always in your corner</text>
           </g>
-        </g>
-
-        <g class="cloud-wrap clickable" transform="translate(160, 168)">
-          <path class="cloud-shape" d="M-46 12 H46 A16 16 0 0 0 42 -16 A24 24 0 0 0 0 -22 A20 20 0 0 0 -36 -10 A14 14 0 0 0 -46 12 Z" fill="#FFFBF6" opacity="0.92" />
-        </g>
-        <g class="cloud-wrap clickable" transform="translate(520, 134)">
-          <path class="cloud-shape" d="M-38 10 H38 A14 14 0 0 0 34 -14 A20 20 0 0 0 -2 -18 A17 17 0 0 0 -30 -8 A12 12 0 0 0 -38 10 Z" fill="#FFFBF6" opacity="0.88" />
-        </g>
-        <g class="cloud-wrap clickable" transform="translate(910, 195)">
-          <path class="cloud-shape" d="M-50 13 H50 A17 17 0 0 0 44 -17 A26 26 0 0 0 0 -24 A22 22 0 0 0 -40 -11 A15 15 0 0 0 -50 13 Z" fill="#FFFBF6" opacity="0.9" />
-        </g>
-        <g class="cloud-wrap clickable" transform="translate(1280, 152)">
-          <path class="cloud-shape" d="M-42 11 H42 A15 15 0 0 0 38 -15 A22 22 0 0 0 0 -20 A18 18 0 0 0 -33 -9 A13 13 0 0 0 -42 11 Z" fill="#FFFBF6" opacity="0.86" />
-        </g>
-        <g class="cloud-wrap clickable" transform="translate(1680, 215)">
-          <path class="cloud-shape" d="M-46 12 H46 A16 16 0 0 0 42 -16 A24 24 0 0 0 0 -22 A20 20 0 0 0 -36 -10 A14 14 0 0 0 -46 12 Z" fill="#FFFBF6" opacity="0.85" />
-        </g>
-        <g class="cloud-wrap clickable" transform="translate(2060, 162)">
-          <path class="cloud-shape" d="M-40 10 H40 A14 14 0 0 0 36 -14 A21 21 0 0 0 0 -19 A17 17 0 0 0 -32 -8 A12 12 0 0 0 -40 10 Z" fill="#FFFBF6" opacity="0.88" />
         </g>
       </g>
 
@@ -1380,9 +1388,12 @@
         <g id="zone5Props">
           <rect id="twilightSkyTap" x="4000" y="-120" width="1000" height="620" fill="transparent" />
 
-          <g id="shootingStar" opacity="0">
-            <line x1="-70" y1="-12" x2="0" y2="0" stroke="#FFF4BF" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
-            <path d="M0 -9 L2.5 -2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5 -2.5 Z" fill="#FFE680" />
+          <g id="shootingStar" opacity="0" pointer-events="none">
+            <path d="M -165 0 L 0 -6.5 L 0 6.5 Z" fill="url(#shootingTailGrad)" opacity="0.52" />
+            <path d="M -130 0 L 0 -2.6 L 0 2.6 Z" fill="url(#shootingTailGrad)" opacity="0.95" />
+            <circle cx="0" cy="0" r="24" fill="url(#starGlow)" opacity="0.9" />
+            <path d="M0 -13 L3.4 -3.4 L13 0 L3.4 3.4 L0 13 L-3.4 3.4 L-13 0 L-3.4 -3.4 Z" fill="#FFFDF5" stroke="#FFE27A" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="3.6" fill="#FFFFFF" />
           </g>
 
           <g id="wishConstellation" opacity="0" clip-path="url(#constellationClip)" pointer-events="none">
@@ -1907,7 +1918,7 @@
       <p>I wanted to make something small and cozy just for you this Christmas, somewhere quiet where you can just relax for a bit with Fluffy and Chewy right beside you.</p>
       <p>I know this year was not easy at times and I am really proud of how you have kept pushing through it. Even on the days you feel tired or overwhelmed, you still stay so genuine and somehow make everyone around you feel better just by being yourself.</p>
       <p>More than anything, I just want you to know how much I care about you and how loved you are, Amarita. You never have to deal with the hard days by yourself, and you never have to pretend you are okay when you just need a break. No matter what next year brings, I am always going to be right here in your corner, looking out for you and cheering you on.</p>
-      <p>I hope tonight brings you the kind of warmth and peace you always bring to everyone else. You deserve so much good coming your way, and I am really grateful to have you in my life.</p>
+      <p>I hope tonight brings you good food, warm cookies, real rest, and a good laugh. You deserve so much good coming your way, and I am really grateful to have you in my life.</p>
       <div class="letter-sign">
         With love,<br />
         Pedrito (and yes, Pedirot too)
@@ -2141,6 +2152,7 @@
       const musicLabel = $('musicLabel');
       const topEdgeTint = $('topEdgeTint');
       const botEdgeTint = $('botEdgeTint');
+      const themeColorMeta = $('themeColorMeta');
       const zone6SnowGround = $('zone6SnowGround');
 
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -2150,7 +2162,7 @@
         const c = document.createElementNS(svgNS, 'circle');
         const baseOp = 0.42 + (i % 5) * 0.12;
         c.setAttribute('cx', (780 + ((i * 149) % 1900)).toFixed(1));
-        c.setAttribute('cy', (-155 + ((i * 97) % 520)).toFixed(1));
+        c.setAttribute('cy', (-340 + ((i * 113) % 710)).toFixed(1));
         c.setAttribute('r', (1.05 + (i % 3) * 0.75).toFixed(1));
         c.setAttribute('fill', i % 4 === 0 ? '#FFE9A8' : '#FFFBF6');
         c.setAttribute('opacity', baseOp.toFixed(2));
@@ -2223,6 +2235,8 @@
       let innoutOpen = false;
       let treeCascadeUntil = 0;
       let shootingStarStart = -1;
+      let lastShootingTrailMs = 0;
+      let shootingStarBurstDone = false;
       let constellationStart = -1;
       let extraHeartSmokeUntil = 0;
       let wateringUntil = 0;
@@ -2602,6 +2616,13 @@
         return viewTop + (viewH - rect.height / scale) / 2;
       }
 
+      function getVisibleBottomY() {
+        const rect = cachedSvgRect;
+        if (!rect.width || !rect.height) return viewTop + viewH;
+        const scale = Math.max(rect.width / viewW, rect.height / viewH);
+        return viewTop + viewH - (viewH - rect.height / scale) / 2;
+      }
+
       let chromeRefreshTimer = null;
       let safariEdgeToggle = false;
 
@@ -2630,22 +2651,17 @@
         document.documentElement.style.setProperty('--edge-top', topHex);
         document.documentElement.style.setProperty('--edge-bot', botHex);
         document.documentElement.style.backgroundColor = topHex;
+        document.body.style.backgroundColor = botHex;
+        if (themeColorMeta) themeColorMeta.setAttribute('content', topHex);
         if (topEdgeTint) topEdgeTint.style.backgroundColor = topHex;
         if (botEdgeTint) botEdgeTint.style.backgroundColor = botHex;
       }
 
       function refreshSafariBars() {
         safariEdgeToggle = !safariEdgeToggle;
-        if (topEdgeTint) {
-          topEdgeTint.style.height = safariEdgeToggle
-            ? 'max(13px, env(safe-area-inset-top))'
-            : 'max(12px, env(safe-area-inset-top))';
-        }
-        if (botEdgeTint) {
-          botEdgeTint.style.height = safariEdgeToggle
-            ? 'max(15px, env(safe-area-inset-bottom))'
-            : 'max(14px, env(safe-area-inset-bottom))';
-        }
+        const h = safariEdgeToggle ? '5px' : '4px';
+        if (topEdgeTint) topEdgeTint.style.height = h;
+        if (botEdgeTint) botEdgeTint.style.height = h;
       }
 
       function scheduleSafariBarRefresh() {
@@ -3284,8 +3300,12 @@
           if (firstDiscovery && discoveredWishes.size === 5) {
             const nowTs = performance.now();
             shootingStarStart = nowTs;
+            shootingStarBurstDone = false;
             constellationStart = nowTs;
             playChime([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.07);
+          } else if (discoveredWishes.size === 5 && idx === 2 && shootingStarStart < 0) {
+            shootingStarStart = performance.now();
+            shootingStarBurstDone = false;
           }
         });
       });
@@ -4050,6 +4070,7 @@
       let lastSkyStarsOp = 0;
       let lastStarTwinkleMs = 0;
       let lastParallaxKey = '';
+      let lastSafariNudgeMs = 0;
 
       function updateSkyAndParallax(tSec, force = false) {
         if (force || Math.abs(camX - lastSkyCamX) > 0.05) {
@@ -4090,12 +4111,14 @@
           const snowMix = clamp((zoneFloat - 4.35) / 0.55, 0, 1);
           zone6SnowGround.setAttribute('opacity', snowMix.toFixed(3));
 
-          const worldUnitsPerPx = cachedSvgRect.height ? (viewH / Math.max(cachedSvgRect.height, 1)) : 1;
-          const visibleTopHex = sampleSkyHexAtY(getVisibleTopY() + 12 * worldUnitsPerPx, topRgb, midRgb, botRgb);
+          const visibleTopHex = sampleSkyHexAtY(getVisibleTopY(), topRgb, midRgb, botRgb);
+          const visBotY = getVisibleBottomY();
+          const grassBot = visBotY >= 748 ? [153.8, 192.4, 151.3] : (visBotY >= 676 ? [162.2, 199.4, 159.2] : [169, 205, 166]);
+          const snowBot = visBotY >= 748 ? [214.5, 224.0, 234.7] : (visBotY >= 676 ? [223.4, 230.5, 239.1] : [232, 237, 242]);
           const groundHex = rgbToHex(
-            lerp(169, 232, snowMix),
-            lerp(205, 237, snowMix),
-            lerp(166, 242, snowMix)
+            lerp(grassBot[0], snowBot[0], snowMix),
+            lerp(grassBot[1], snowBot[1], snowMix),
+            lerp(grassBot[2], snowBot[2], snowMix)
           );
           syncBrowserChrome(visibleTopHex, groundHex);
         }
@@ -4367,16 +4390,43 @@
         }
 
         if (shootingStarStart >= 0 && elShootingStar) {
-          const sp = (now - shootingStarStart) / 1550;
+          const sp = (now - shootingStarStart) / 2400;
           if (sp >= 1) {
             elShootingStar.setAttribute('opacity', '0');
             shootingStarStart = -1;
           } else {
-            const sx = lerp(4140, 4880, easeInOutCubic(sp));
-            const sy = lerp(142, 232, easeInOutCubic(sp));
-            const sop = Math.sin(sp * Math.PI);
+            const e = easeInOutCubic(sp);
+            const sx = lerp(4120, 4885, e);
+            const sy = lerp(138, 224, e) - Math.sin(e * Math.PI) * 34;
+            const prevE = Math.max(0, e - 0.01);
+            const psx = lerp(4120, 4885, prevE);
+            const psy = lerp(138, 224, prevE) - Math.sin(prevE * Math.PI) * 34;
+            const ang = Math.atan2(sy - psy, sx - psx) * 180 / Math.PI;
+            const sop = clamp(Math.min(sp / 0.14, (1 - sp) / 0.22), 0, 1);
+            const sc = 0.85 + Math.sin(sp * Math.PI) * 0.3;
             elShootingStar.setAttribute('opacity', sop.toFixed(3));
-            elShootingStar.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) rotate(8)`);
+            elShootingStar.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sc.toFixed(2)})`);
+            if (now - lastShootingTrailMs >= 32 && sp > 0.06 && sp < 0.92) {
+              lastShootingTrailMs = now;
+              const pt = worldToScreen(sx, sy);
+              for (let k = 0; k < 2; k++) {
+                burstParticles.push({
+                  x: pt.x + (Math.random() - 0.5) * 6,
+                  y: pt.y + (Math.random() - 0.5) * 6,
+                  vx: -18 - Math.random() * 24,
+                  vy: (Math.random() - 0.5) * 18,
+                  r: 1.4 + Math.random() * 2.1,
+                  life: 0.9,
+                  decay: 1.15 + Math.random() * 0.55,
+                  color: k === 0 ? '#FFF6CE' : '#F9D5E6',
+                  shape: 'dot'
+                });
+              }
+            }
+            if (!shootingStarBurstDone && sp >= 0.84) {
+              shootingStarBurstDone = true;
+              spawnBurst(sx, sy, 16, ['#FFF6CE', '#FFE27A', '#F6C6D4', '#FFFFFF']);
+            }
           }
         }
 
@@ -4627,7 +4677,11 @@
 
         updateSkyAndParallax(tSec);
         if (camJustSettled) {
+          lastSafariNudgeMs = now;
           scheduleSafariBarRefresh();
+        } else if (camAnim.active && now - lastSafariNudgeMs >= 220) {
+          lastSafariNudgeMs = now;
+          refreshSafariBars();
         }
         updatePets(now, tSec);
         updateWorldProps(now, tSec);
